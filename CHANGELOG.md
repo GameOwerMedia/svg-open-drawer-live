@@ -9,6 +9,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - Contact points only to GitHub: issues, private vulnerability reporting and the maintainer's profile (`README.md`, `SECURITY.md`, `TRADEMARKS.md`, `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`).
 
 ### Added
+- Live demo on GitHub Pages (<https://gameowermedia.github.io/svg-open-drawer-live/>): a static `index.html` plus `.nojekyll` that opens `player.html` and `grid.html` on the bundled example runs. The viewer pages now load scripts and data by relative paths (they work from any folder, not only from the root of the bundled server) and accept `runs=<relative folder>` to pick the folder with the `<tag>.log.jsonl` files; the page validates the value and still renders every drawing through `sanitizeSvg`.
 - `assets/paint-core.js` (scheduling, ordering, length budgets, hatch geometry) and `SvgCore.drawableSpans`, which lists the painted elements with their position in the stream from the same pass as `sanitizeSvg`. Tests in `tests/paint-core.test.mjs`.
 - `rec=1` and `window.__frame()` on both viewer pages for frame-by-frame recording.
 - Grok 4.7 (`x-ai/grok-4.7`) runs for the rose grid, the single rose and the three 3D flowers, with its numbers in the README tables (0.247 USD for the five runs).

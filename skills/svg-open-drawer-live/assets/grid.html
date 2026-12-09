@@ -12,17 +12,18 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 #t{height:44px;display:flex;align-items:center;justify-content:center;letter-spacing:.3px}
 </style><script>{const t=new URLSearchParams(location.search).get("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}</script></head>
 <body><div id="w"><div id="g"></div><div id="t"></div></div>
-<script src="/svg-core.js"></script>
-<script src="/paint-core.js"></script>
-<script src="/painter.js"></script>
+<script src="svg-core.js"></script>
+<script src="paint-core.js"></script>
+<script src="painter.js"></script>
 <script>
-// /grid.html?tags=a,b,c,d,e,f[&cols=3][&dur=40][&title=<text>][&t=<0..1>][&cursor=1][&rec=1]
+// /grid.html?tags=a,b,c,d,e,f[&cols=3][&dur=40][&title=<text>][&t=<0..1>][&cursor=1][&rec=1][&runs=<relative folder>]
 //   Plays several runs side by side. Every panel is stretched to the same duration (dur seconds), so panels end together.
 //   Each panel is an isolated <img>: inline SVGs in one document share filter and gradient ids and corrupt each other.
 //   cursor=1: a brush cursor paints every element of each drawing, timed by that panel's recorded stream (see painter.js).
 //   title is the only text on screen. t shows a still at that fraction; window.__done is set when drawing has finished.
 //   rec=1 does not play: window.__frame(f) renders fraction f (0..1) and resolves when every panel is on screen.
 const P = new URLSearchParams(location.search), tags = (P.get("tags") || "").split(",").filter(Boolean);
+const RUNS = (() => { const r = P.get("runs"); return r && /^(?:\.\.\/|[\w.-]+\/)+$/.test(r) ? r : "runs/"; })(); // relative folder only, so the pages also work from a static host
 const dur = Number(P.get("dur") || 40), still = P.get("t"), withCursor = P.get("cursor") === "1", rec = P.get("rec") === "1";
 const cols = Number(P.get("cols") || Math.min(3, tags.length)), rows = Math.ceil(tags.length / cols);
 document.getElementById("t").textContent = P.get("title") || "";
@@ -32,7 +33,7 @@ g.style.gridTemplateColumns = `repeat(${cols},1fr)`; g.style.gridTemplateRows = 
   const pan = [];
   for (const tag of tags) {
     const d = document.createElement("div"); d.className = "p"; g.appendChild(d);
-    const log = (await (await fetch(`/runs/${encodeURIComponent(tag)}.log.jsonl`)).text()).split("\n").filter(Boolean).map((l) => JSON.parse(l));
+    const log = (await (await fetch(`${RUNS}${encodeURIComponent(tag)}.log.jsonl`)).text()).split("\n").filter(Boolean).map((l) => JSON.parse(l));
     const tc = log.filter((e) => e.c).map((e) => e.t);
     // Skip the definitions preamble: start shortly before the first visible shape.
     let acc = "", tShape = null; const at = [];

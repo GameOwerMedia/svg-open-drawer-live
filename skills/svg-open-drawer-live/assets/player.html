@@ -13,20 +13,21 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 #bar b{color:var(--acc)}#prog{height:3px;background:rgba(128,128,128,.3)}#prog i{display:block;height:3px;width:0;background:var(--acc)}
 </style><script>{const t=new URLSearchParams(location.search).get("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}</script></head>
 <body><div id="wrap"><div id="stage"><div id="art"></div></div><div id="bar"><div id="l1"></div><div id="l2"></div></div><div id="prog"><i></i></div></div>
-<script src="/svg-core.js"></script>
-<script src="/paint-core.js"></script>
-<script src="/painter.js"></script>
+<script src="svg-core.js"></script>
+<script src="paint-core.js"></script>
+<script src="painter.js"></script>
 <script>
-// /player.html?tag=<tag>[&speed=2][&t=<seconds>][&title=<text>][&cursor=1][&rec=1]
-//   Replays /runs/<tag>.log.jsonl (written by draw.mjs). speed multiplies the original pace.
+// /player.html?tag=<tag>[&speed=2][&t=<seconds>][&title=<text>][&cursor=1][&rec=1][&runs=<relative folder>]
+//   Replays runs/<tag>.log.jsonl (written by draw.mjs; runs= picks another relative folder, e.g. ../../../examples/roses-2026-12-09/). speed multiplies the original pace.
 //   cursor=1: a brush cursor paints every element of the drawing in the order and at the time its tags arrived (see painter.js).
 //   t shows the state at stream time t without animating (for stills); window.__done is set when drawing has finished.
 //   rec=1 does not play: window.__frame(seconds) renders one stream time and resolves when it is on screen (frame-by-frame recording).
 const P = new URLSearchParams(location.search), tag = P.get("tag"), speed = Number(P.get("speed") || 1), only = P.get("t");
 const withCursor = P.get("cursor") === "1", rec = P.get("rec") === "1";
+const RUNS = (() => { const r = P.get("runs"); return r && /^(?:\.\.\/|[\w.-]+\/)+$/.test(r) ? r : "runs/"; })(); // relative folder only, so the pages also work from a static host
 (async () => {
-  const log = (await (await fetch(`/runs/${encodeURIComponent(tag)}.log.jsonl`)).text()).split("\n").filter(Boolean).map((l) => JSON.parse(l));
-  let meta = {}; try { meta = await (await fetch(`/runs/${encodeURIComponent(tag)}.meta.json`)).json(); } catch {}
+  const log = (await (await fetch(`${RUNS}${encodeURIComponent(tag)}.log.jsonl`)).text()).split("\n").filter(Boolean).map((l) => JSON.parse(l));
+  let meta = {}; try { meta = await (await fetch(`${RUNS}${encodeURIComponent(tag)}.meta.json`)).json(); } catch {}
   const last = log.length ? log[log.length - 1].t : 0, art = document.getElementById("art");
   // With the cursor, painting may run a little past the last token: a short tail lets the final elements be painted too.
   const end = withCursor ? last + Math.max(0.8 * speed, 0.03 * last) : last;

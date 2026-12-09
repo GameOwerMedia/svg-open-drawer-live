@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SVG Open Drawer Live: watch models paint</title>
+<meta name="description" content="Replays of language models painting pictures as SVG code, with a painting cursor. Recorded runs, nothing is generated here.">
+<style>
+:root{color-scheme:dark;--bg:#0b0d12;--fg:#e9ecf3;--mut:#9aa3b5;--card:#141824;--line:#232a3b;--acc:#8b7bff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:980px;margin:0 auto;padding:40px 20px 64px}h1{font-size:2rem;margin:0 0 6px}p.lead{color:var(--mut);margin:0 0 28px;max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+a.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;color:inherit;text-decoration:none}
+a.card:hover,a.card:focus-visible{border-color:var(--acc)}a.card div{padding:12px 14px 14px}a.card b{display:block;margin-bottom:2px}a.card span{color:var(--mut);font-size:.9rem}
+h2{font-size:1.1rem;margin:32px 0 8px}ul{color:var(--mut);padding-left:1.2em}li{margin:4px 0}a{color:var(--acc)}
+small{color:var(--mut)}
+</style></head><body><main>
+<h1>SVG Open Drawer Live</h1>
+<p class="lead">A language model writes a picture as SVG code. These pages replay the recorded token streams, so you can watch the drawing take shape. With the painting cursor on, a brush traces each shape and hatches the fills in the order and at the time the model wrote them. Nothing is generated here: every demo replays a log from <code>examples/</code>.</p>
+<div class="grid">
+<a class="card" href="skills/svg-open-drawer-live/assets/grid.html?runs=../../../examples/roses-2026-12-09/&amp;tags=astra,fable,opus,kimi,neon,sol,grok&amp;cols=4&amp;dur=40&amp;cursor=1&amp;theme=dark&amp;title=A%20photorealistic%20red%20rose%20with%20dewdrops"><div><b>Seven models, one rose</b><span>Same prompt, painting cursor on, 40 s. Opens a grid of 7 panels.</span></div></a>
+<a class="card" href="skills/svg-open-drawer-live/assets/grid.html?runs=../../../examples/flowers-3d-2026-12-09/&amp;tags=fable_sunflower,fable_peony,fable_orchid,astra_sunflower,astra_peony,astra_orchid,grok_sunflower,grok_peony,grok_orchid&amp;cols=3&amp;dur=40&amp;cursor=1&amp;theme=dark&amp;title=Sunflower%20-%20Peony%20-%20Orchid"><div><b>Sunflower, peony, orchid</b><span>Three models, nine panels, painting cursor on, 40 s.</span></div></a>
+<a class="card" href="skills/svg-open-drawer-live/assets/player.html?runs=../../../examples/roses-single-2026-12-09/&amp;tag=rose_grok47&amp;speed=4&amp;cursor=1&amp;theme=dark"><div><b>One rose, Grok 4.7</b><span>Single player at 4x speed, painting cursor on (about 33 s).</span></div></a>
+</div>
+<h2>Plain replay (no cursor)</h2>
+<ul>
+<li><a href="skills/svg-open-drawer-live/assets/grid.html?runs=../../../examples/roses-2026-12-09/&amp;tags=astra,fable,opus,kimi,neon,sol,grok&amp;cols=4&amp;dur=40&amp;theme=dark&amp;title=A%20photorealistic%20red%20rose%20with%20dewdrops">Seven roses, grid</a></li>
+<li><a href="skills/svg-open-drawer-live/assets/player.html?runs=../../../examples/roses-single-2026-12-09/&amp;tag=rose_grok47&amp;speed=4&amp;theme=dark">One rose, Grok 4.7</a></li>
+<li>Other single roses: <a href="skills/svg-open-drawer-live/assets/player.html?runs=../../../examples/roses-single-2026-12-09/&amp;tag=rose_gemini_neon&amp;speed=4&amp;cursor=1&amp;theme=dark">Gemini 4 Neon</a>, <a href="skills/svg-open-drawer-live/assets/player.html?runs=../../../examples/roses-single-2026-12-09/&amp;tag=rose_gpt62sol&amp;speed=4&amp;cursor=1&amp;theme=dark">GPT 6.2 Sol</a>, <a href="skills/svg-open-drawer-live/assets/player.html?runs=../../../examples/roses-single-2026-12-09/&amp;tag=rose_kimi_k31&amp;speed=2&amp;cursor=1&amp;theme=dark">Kimi K3.1 Pro</a></li>
+</ul>
+<h2>About</h2>
+<ul>
+<li>Model output is untrusted. Every drawing is rebuilt from an allow-list (<code>sanitizeSvg</code>) before it is shown; the page contains no model markup and runs no model script.</li>
+<li>The viewers run entirely in your browser and send nothing anywhere.</li>
+<li><a href="https://github.com/GameOwerMedia/svg-open-drawer-live#readme">README</a> � <a href="https://github.com/GameOwerMedia/svg-open-drawer-live">Source</a> � <a href="https://github.com/GameOwerMedia/svg-open-drawer-live/issues">Issues</a> � <a href="https://github.com/GameOwerMedia">GitHub profile</a> � Apache-2.0</li>
+</ul>
+</main></body></html>

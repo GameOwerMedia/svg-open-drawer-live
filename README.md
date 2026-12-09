@@ -7,6 +7,8 @@
 
 Watch a language model paint a picture as SVG code, layer by layer, and compare several models on the same subject.
 
+**Live demo: <https://gameowermedia.github.io/svg-open-drawer-live/>** (replays recorded runs in your browser; nothing to install).
+
 [![Seven models paint the same rose, each with its own painting cursor](assets/videos/roses-7-painting.gif)](assets/videos/roses-7-painting.mp4)
 
 *Same prompt, seven models, one sample each, painted by the cursor (`grid.html?...&cursor=1`). Top row: GPT 6.2 Astra, Claude Fable 5.2, Claude Opus 5.5, Kimi K3.1 Pro. Bottom row: Gemini 4 Neon, GPT 6.2 Sol, Grok 4.7. The picture carries no labels. GIF at 2x speed; click it for the 40 s MP4 at 1280x720. Replays `examples/roses-2026-12-09`.*
@@ -155,7 +157,7 @@ For recording, `rec=1` stops the page from playing on its own and exposes `windo
 | `--system-file` | draw, batch | `references/realism.txt` | drawing brief |
 | `--tag` | draw | model id with non-word characters replaced by `_` | output name; letters, digits, `_`, `-`, `.` only |
 | `--port` | serve | 8372 | `0` picks a free port; binds to the loopback interface only |
-| `cursor`, `rec`, `theme`, `dur`, `cols`, `speed`, `t`, `title` | page query | see SKILL.md | viewer options (`cursor=1`: painting cursor; `rec=1`: frame-by-frame recording) |
+| `runs`, `cursor`, `rec`, `theme`, `dur`, `cols`, `speed`, `t`, `title` | page query | see SKILL.md | viewer options (`cursor=1`: painting cursor; `rec=1`: frame-by-frame recording) |
 
 ## Evaluation
 

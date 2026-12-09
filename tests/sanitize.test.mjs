@@ -97,7 +97,13 @@ test("the viewer pages load svg-core.js and paint-core.js before painter.js, and
   assert.ok(!/innerHTML|outerHTML|insertAdjacentHTML|document\.write/.test(painter), "painter.js builds its DOM without HTML strings");
   for (const page of ["player.html", "grid.html"]) {
     const html = fs.readFileSync(path.join(skill, "assets", page), "utf8");
-    const core = html.indexOf("/svg-core.js"), paint = html.indexOf("/paint-core.js"), cursor = html.indexOf("/painter.js");
+    const core = html.indexOf("src=\"svg-core.js\""), paint = html.indexOf("src=\"paint-core.js\""), cursor = html.indexOf("src=\"painter.js\"");
     assert.ok(core >= 0 && core < paint && paint < cursor, page);
+  }
+  // Pages must load their scripts and data by relative paths so they also work from a static host (GitHub Pages).
+  for (const page of ["player.html", "grid.html"]) {
+    const html = fs.readFileSync(path.join(skill, "assets", page), "utf8");
+    assert.ok(!/(?:src=|fetch\()["`]\/[a-z]/.test(html), page + " uses a root-absolute path");
+    assert.ok(html.includes("const RUNS = "), page + " has a runs folder");
   }
 });
