@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SVG Open Drawer Live grid</title>
+<style>
+:root[data-theme=dark]{color-scheme:dark}:root[data-theme=light]{color-scheme:light}
+:root{color-scheme:dark light;--bg:#0d0e11;--fg:#eceef3}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){--bg:#f2f3f5;--fg:#1b1e24}}
+:root[data-theme=light]{--bg:#f2f3f5;--fg:#1b1e24}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--fg);font:18px system-ui,Segoe UI,sans-serif}
+#w{display:flex;flex-direction:column;align-items:center;height:100vh}
+#g{display:grid;gap:6px;height:calc(100vh - 44px);max-width:100vw}
+.p{min-height:0;min-width:0;overflow:hidden;background:var(--bg)}.p img{width:100%;height:100%;display:block;object-fit:contain}
+#t{height:44px;display:flex;align-items:center;justify-content:center;letter-spacing:.3px}
+</style><script>{const t=new URLSearchParams(location.search).get("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}</script></head>
+<body><div id="w"><div id="g"></div><div id="t"></div></div>
+<script src="/svg-core.js"></script>
+<script src="/painter.js"></script>
+<script>
+// /grid.html?tags=a,b,c,d,e,f[&cols=3][&dur=40][&title=<text>][&t=<0..1>][&cursor=1]
+//   Plays several runs side by side. Every panel is stretched to the same duration (dur seconds), so panels end together.
+//   Each panel is an isolated <img>: inline SVGs in one document share filter and gradient ids and corrupt each other.
+//   cursor=1 adds the decorative pointer and typed-script overlay (see painter.js); it is not produced by a real script.
+//   title is the only text on screen. t shows a still at that fraction; window.__done is set when drawing has finished.
+const P = new URLSearchParams(location.search), tags = (P.get("tags") || "").split(",").filter(Boolean);
+const dur = Number(P.get("dur") || 40), still = P.get("t"), withCursor = P.get("cursor") === "1";
+const cols = Number(P.get("cols") || Math.min(3, tags.length)), rows = Math.ceil(tags.length / cols);
+document.getElementById("t").textContent = P.get("title") || "";
+const g = document.getElementById("g");
+g.style.gridTemplateColumns = `repeat(${cols},1fr)`; g.style.gridTemplateRows = `repeat(${rows},1fr)`; g.style.aspectRatio = `${cols}/${rows}`;
+(async () => {
+  const pan = [];
+  for (const tag of tags) {
+    const d = document.createElement("div"); d.className = "p"; g.appendChild(d);
+    const log = (await (await fetch(`/runs/${encodeURIComponent(tag)}.log.jsonl`)).text()).split("\n").filter(Boolean).map((l) => JSON.parse(l));
+    const tc = log.filter((e) => e.c).map((e) => e.t);
+    // Skip the definitions preamble: start shortly before the first visible shape.
+    let acc = "", tShape = null; const at = [];
+    for (const e of log) { if (e.c) { acc += e.c; at.push([acc.length, e.t]); } }
+    const fi = SvgCore.firstShapeIndex(acc); if (fi >= 0) tShape = (at.find((x) => x[0] > fi) || at[at.length - 1])[1];
+    const lo = tc.length ? tc[0] : 0, hi = tc.length ? tc[tc.length - 1] : 1;
+    const start = tShape === null ? lo : Math.max(lo, tShape - Math.min(1.5, 0.04 * (hi - lo)));
+    pan.push({ painter: withCursor ? new Painter(d) : null, d, log, t0: start, t1: hi, i: 0, text: "", html: "", busy: false, u: null });
+  }
+  function show(p, svg, cb) {
+    const im = new Image(), u = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
+    p.busy = true;
+    const fin = () => { p.busy = false; cb && cb(); };
+    im.onload = () => { const o = p.d.querySelector("img"); if (o) o.replaceWith(im); else p.d.prepend(im); if (p.u) URL.revokeObjectURL(p.u); p.u = u; fin(); };
+    im.onerror = () => { URL.revokeObjectURL(u); fin(); };
+    im.src = u;
+  }
+  function update(f, final) {
+    let pending = 0;
+    for (const p of pan) {
+      const tt = p.t0 + (p.t1 - p.t0) * f;
+      while (p.i < p.log.length && p.log[p.i].t <= tt) { if (p.log[p.i].c) p.text += p.log[p.i].c; p.i++; }
+      if (p.busy && !final) continue;
+      const sv = SvgCore.closeSvg(p.text);
+      if (sv && sv !== p.html) { p.html = sv; if (p.painter) p.painter.update(sv, final); pending++; show(p, sv, () => { if (final && --pending === 0) window.__done = true; }); }
+    }
+    if (final && pending === 0) window.__done = true;
+  }
+  if (still !== null) return update(Number(still), true);
+  const a = performance.now();
+  (function tick() { const f = Math.min(1, (performance.now() - a) / 1000 / dur); update(f, f >= 1); if (f < 1) requestAnimationFrame(tick); })();
+})();
+</script></body></html>

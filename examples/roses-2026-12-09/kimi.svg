@@ -1,0 +1,603 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <!-- Atmosphere -->
+    <linearGradient id="bgBase" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3b4530"/>
+      <stop offset=".28" stop-color="#263329"/>
+      <stop offset=".62" stop-color="#15231f"/>
+      <stop offset="1" stop-color="#07110f"/>
+    </linearGradient>
+    <radialGradient id="bgWarm" cx=".2" cy=".1" r=".9">
+      <stop offset="0" stop-color="#c7b779" stop-opacity=".58"/>
+      <stop offset=".23" stop-color="#7c8251" stop-opacity=".3"/>
+      <stop offset=".58" stop-color="#304331" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#0b1614" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bgCool" cx=".88" cy=".48" r=".7">
+      <stop offset="0" stop-color="#52746c" stop-opacity=".3"/>
+      <stop offset=".5" stop-color="#27433d" stop-opacity=".13"/>
+      <stop offset="1" stop-color="#07110f" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bokehGold">
+      <stop offset="0" stop-color="#f2e6b4" stop-opacity=".5"/>
+      <stop offset=".35" stop-color="#b8bd7c" stop-opacity=".25"/>
+      <stop offset=".75" stop-color="#81915f" stop-opacity=".1"/>
+      <stop offset="1" stop-color="#81915f" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bokehGreen">
+      <stop offset="0" stop-color="#92ad7a" stop-opacity=".34"/>
+      <stop offset=".5" stop-color="#658666" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#31544a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bokehDark">
+      <stop offset="0" stop-color="#06110e" stop-opacity=".65"/>
+      <stop offset=".6" stop-color="#10211a" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#10211a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vignette" cx=".49" cy=".43" r=".72">
+      <stop offset=".4" stop-color="#000" stop-opacity="0"/>
+      <stop offset=".72" stop-color="#020807" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#010504" stop-opacity=".72"/>
+    </radialGradient>
+
+    <!-- Foliage -->
+    <linearGradient id="stemGrad" x1="0" y1="0" x2="1" y2=".2">
+      <stop offset="0" stop-color="#a3a76b"/>
+      <stop offset=".16" stop-color="#617b42"/>
+      <stop offset=".42" stop-color="#344f2d"/>
+      <stop offset=".72" stop-color="#183521"/>
+      <stop offset="1" stop-color="#0b2119"/>
+    </linearGradient>
+    <linearGradient id="leafLeft" x1=".12" y1=".05" x2=".9" y2=".95">
+      <stop offset="0" stop-color="#b1b36b"/>
+      <stop offset=".16" stop-color="#71854b"/>
+      <stop offset=".38" stop-color="#3d653d"/>
+      <stop offset=".62" stop-color="#214a32"/>
+      <stop offset=".84" stop-color="#143425"/>
+      <stop offset="1" stop-color="#09231b"/>
+    </linearGradient>
+    <linearGradient id="leafRight" x1=".05" y1=".2" x2=".9" y2=".85">
+      <stop offset="0" stop-color="#9ba36a"/>
+      <stop offset=".2" stop-color="#557a4a"/>
+      <stop offset=".48" stop-color="#2e5a3b"/>
+      <stop offset=".76" stop-color="#153d2d"/>
+      <stop offset="1" stop-color="#08251f"/>
+    </linearGradient>
+    <linearGradient id="leafSheen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef0b3" stop-opacity=".65"/>
+      <stop offset=".25" stop-color="#b8cf8c" stop-opacity=".24"/>
+      <stop offset=".55" stop-color="#6f9a6c" stop-opacity=".06"/>
+      <stop offset="1" stop-color="#1b4c38" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="veinGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d3d29a"/>
+      <stop offset=".45" stop-color="#82975e"/>
+      <stop offset="1" stop-color="#31573a"/>
+    </linearGradient>
+    <linearGradient id="sepalGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a0a66a"/>
+      <stop offset=".25" stop-color="#53713e"/>
+      <stop offset=".62" stop-color="#25472e"/>
+      <stop offset="1" stop-color="#0b241b"/>
+    </linearGradient>
+
+    <!-- Rose pigments -->
+    <linearGradient id="petalOuter" x1=".12" y1="0" x2=".78" y2="1">
+      <stop offset="0" stop-color="#ff9a91"/>
+      <stop offset=".12" stop-color="#f45256"/>
+      <stop offset=".34" stop-color="#cf182f"/>
+      <stop offset=".63" stop-color="#9b0925"/>
+      <stop offset=".84" stop-color="#65051b"/>
+      <stop offset="1" stop-color="#33030f"/>
+    </linearGradient>
+    <linearGradient id="petalRose" x1=".05" y1=".05" x2=".9" y2=".95">
+      <stop offset="0" stop-color="#ffc0ad"/>
+      <stop offset=".1" stop-color="#ff776e"/>
+      <stop offset=".32" stop-color="#e92c42"/>
+      <stop offset=".58" stop-color="#b30c2b"/>
+      <stop offset=".82" stop-color="#79051f"/>
+      <stop offset="1" stop-color="#3b0312"/>
+    </linearGradient>
+    <linearGradient id="petalDeep" x1=".08" y1="0" x2=".85" y2="1">
+      <stop offset="0" stop-color="#f75e60"/>
+      <stop offset=".2" stop-color="#d9213b"/>
+      <stop offset=".46" stop-color="#a00929"/>
+      <stop offset=".72" stop-color="#65051c"/>
+      <stop offset="1" stop-color="#28020d"/>
+    </linearGradient>
+    <linearGradient id="petalLight" x1=".05" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#ffd0ba"/>
+      <stop offset=".12" stop-color="#ff8b7e"/>
+      <stop offset=".32" stop-color="#f0444d"/>
+      <stop offset=".57" stop-color="#c41534"/>
+      <stop offset=".8" stop-color="#8b0824"/>
+      <stop offset="1" stop-color="#4a0315"/>
+    </linearGradient>
+    <linearGradient id="petalCool" x1="0" y1=".1" x2="1" y2=".85">
+      <stop offset="0" stop-color="#ff8b86"/>
+      <stop offset=".22" stop-color="#e83a50"/>
+      <stop offset=".5" stop-color="#b01335"/>
+      <stop offset=".78" stop-color="#730a29"/>
+      <stop offset="1" stop-color="#3b061b"/>
+    </linearGradient>
+    <linearGradient id="petalVelvet" x1=".2" y1="0" x2=".65" y2="1">
+      <stop offset="0" stop-color="#e94952"/>
+      <stop offset=".2" stop-color="#bd1734"/>
+      <stop offset=".48" stop-color="#8b0828"/>
+      <stop offset=".75" stop-color="#54041b"/>
+      <stop offset="1" stop-color="#26020e"/>
+    </linearGradient>
+    <linearGradient id="petalFold" x1="0" y1="0" x2=".6" y2="1">
+      <stop offset="0" stop-color="#ffafa0"/>
+      <stop offset=".16" stop-color="#f56362"/>
+      <stop offset=".45" stop-color="#c7223b"/>
+      <stop offset=".72" stop-color="#7d0926"/>
+      <stop offset="1" stop-color="#380313"/>
+    </linearGradient>
+    <linearGradient id="rimLight" x1="0" y1="0" x2="1" y2=".6">
+      <stop offset="0" stop-color="#ffe0c8"/>
+      <stop offset=".2" stop-color="#ff9e91"/>
+      <stop offset=".55" stop-color="#f4525e"/>
+      <stop offset="1" stop-color="#a91435"/>
+    </linearGradient>
+    <linearGradient id="rimCool" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffb0aa"/>
+      <stop offset=".45" stop-color="#f46f7d"/>
+      <stop offset="1" stop-color="#8d2446"/>
+    </linearGradient>
+    <radialGradient id="heartDark">
+      <stop offset="0" stop-color="#160109"/>
+      <stop offset=".42" stop-color="#350210"/>
+      <stop offset=".75" stop-color="#66051d"/>
+      <stop offset="1" stop-color="#8d0b27"/>
+    </radialGradient>
+    <radialGradient id="petalGlow" cx=".28" cy=".12" r=".9">
+      <stop offset="0" stop-color="#ffd6bd" stop-opacity=".5"/>
+      <stop offset=".22" stop-color="#ff7f73" stop-opacity=".2"/>
+      <stop offset=".65" stop-color="#d71939" stop-opacity=".04"/>
+      <stop offset="1" stop-color="#6a041d" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Water -->
+    <radialGradient id="dewBody" cx=".32" cy=".24" r=".8">
+      <stop offset="0" stop-color="#fff9ed" stop-opacity=".58"/>
+      <stop offset=".16" stop-color="#ffe8df" stop-opacity=".18"/>
+      <stop offset=".43" stop-color="#f7a5a8" stop-opacity=".08"/>
+      <stop offset=".67" stop-color="#651026" stop-opacity=".28"/>
+      <stop offset=".84" stop-color="#260713" stop-opacity=".52"/>
+      <stop offset="1" stop-color="#fbd4cc" stop-opacity=".38"/>
+    </radialGradient>
+    <linearGradient id="dewRim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fffdf0" stop-opacity=".95"/>
+      <stop offset=".28" stop-color="#ffe7dc" stop-opacity=".45"/>
+      <stop offset=".55" stop-color="#8b1831" stop-opacity=".25"/>
+      <stop offset=".8" stop-color="#350714" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#ffd6c8" stop-opacity=".8"/>
+    </linearGradient>
+    <radialGradient id="dewGlass" cx=".3" cy=".2" r=".85">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".8"/>
+      <stop offset=".2" stop-color="#e9f5e9" stop-opacity=".25"/>
+      <stop offset=".55" stop-color="#8aa698" stop-opacity=".08"/>
+      <stop offset=".8" stop-color="#102d25" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#d6e8c7" stop-opacity=".5"/>
+    </radialGradient>
+
+    <!-- Soft optical and material effects -->
+    <filter id="blur40" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="40"/>
+    </filter>
+    <filter id="blur24" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+    <filter id="blur12" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+    <filter id="blur6" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <filter id="blur2" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2"/>
+    </filter>
+    <filter id="petalTexture" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".018 .11" numOctaves="3" seed="17" result="noise"/>
+      <feColorMatrix in="noise" type="matrix" values="1 0 0 0 0  0 .45 0 0 0  0 0 .45 0 0  0 0 0 .18 0" result="grain"/>
+      <feComposite in="grain" in2="SourceAlpha" operator="in" result="grainClip"/>
+      <feBlend in="SourceGraphic" in2="grainClip" mode="soft-light"/>
+    </filter>
+    <filter id="leafTexture" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".035 .16" numOctaves="3" seed="8" result="n"/>
+      <feColorMatrix in="n" type="saturate" values="0" result="mono"/>
+      <feComposite in="mono" in2="SourceAlpha" operator="in" result="tex"/>
+      <feBlend in="SourceGraphic" in2="tex" mode="soft-light"/>
+    </filter>
+    <filter id="softShadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="13" result="b"/>
+      <feOffset in="b" dx="14" dy="20" result="o"/>
+      <feColorMatrix in="o" type="matrix" values="0 0 0 0 .02  0 0 0 0 .01  0 0 0 0 .02  0 0 0 .72 0" result="s"/>
+      <feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="filmGrain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="2" seed="29" result="g"/>
+      <feColorMatrix in="g" type="matrix" values=".7 0 0 0 .1  0 .7 0 0 .1  0 0 .7 0 .1  0 0 0 .16 0"/>
+    </filter>
+
+    <clipPath id="leftLeafClip">
+      <path d="M505 744 C462 684 400 641 326 625 C268 612 213 626 174 660 C198 666 201 677 181 684 C204 691 207 702 188 711 C215 714 220 726 202 738 C230 738 238 750 222 764 C250 761 261 773 248 787 C276 781 290 793 280 807 C308 798 325 809 318 824 C345 813 364 823 360 838 C388 824 408 833 407 848 C435 833 456 839 459 853 C478 824 494 784 505 744Z"/>
+    </clipPath>
+    <clipPath id="rightLeafClip">
+      <path d="M552 780 C598 716 661 677 733 667 C797 658 852 677 890 716 C864 718 859 729 879 738 C854 741 849 753 867 764 C841 764 834 777 850 790 C823 787 814 801 828 816 C801 810 789 824 801 840 C774 831 760 845 769 862 C742 850 726 864 732 881 C705 867 687 880 690 897 C663 880 644 891 644 908 C619 889 599 897 596 913 C574 873 560 827 552 780Z"/>
+    </clipPath>
+
+    <!-- Organic petal modules, each with its own pigment and curvature -->
+    <g id="outerA">
+      <path d="M-34 30 C-75 7-103-45-78-91 C-66-113-43-119-25-135 C-7-151 16-139 29-143 C58-151 91-119 91-86 C92-48 60-7 34 31 C15 57-14 54-34 30Z" fill="url(#petalOuter)" filter="url(#petalTexture)"/>
+      <path d="M-78-91 C-53-108-43-117-25-135 C-7-151 16-139 29-143 C58-151 83-126 91-99 C62-115 47-105 30-112 C9-121-4-111-22-106 C-43-100-54-84-78-91Z" fill="url(#petalLight)" opacity=".72"/>
+      <path d="M-77-92 C-52-110-43-118-25-135 C-7-151 16-139 29-143 C57-150 82-127 90-103" fill="none" stroke="url(#rimLight)" stroke-width="3.2" stroke-linecap="round" opacity=".8"/>
+      <path d="M-55-72 C-37-91-14-90 4-105 M-42-48 C-22-68 2-63 25-88 M-23-18 C-4-41 24-38 48-65" fill="none" stroke="#ff8b80" stroke-width="1.2" opacity=".2"/>
+      <path d="M-30 30 C-15 4-10-35-22-65 C-4-39 8-8 4 42Z" fill="#4b0316" opacity=".22" filter="url(#blur6)"/>
+    </g>
+    <g id="outerB">
+      <path d="M-42 35 C-78 5-101-30-91-67 C-84-94-59-102-48-124 C-35-150-5-147 13-137 C35-151 67-135 77-111 C99-91 91-58 72-31 C54-5 43 29 20 45 C1 58-24 51-42 35Z" fill="url(#petalRose)" filter="url(#petalTexture)"/>
+      <path d="M-90-69 C-70-89-60-105-48-124 C-35-150-5-147 13-137 C35-151 67-135 77-111 C55-119 39-105 20-113 C0-122-15-112-31-105 C-55-94-63-73-90-69Z" fill="url(#petalFold)" opacity=".68"/>
+      <path d="M-89-70 C-69-91-60-105-48-124 C-35-150-5-147 13-137 C35-151 65-135 76-113" fill="none" stroke="url(#rimLight)" stroke-width="2.8" opacity=".82"/>
+      <path d="M-63-54 C-43-72-25-70-10-91 M-47-25 C-28-47-4-43 15-70 M-25 4 C-6-20 19-16 40-45" fill="none" stroke="#ff9a8e" stroke-width="1.1" opacity=".19"/>
+      <path d="M-43 34 C-25 4-22-30-36-58 C-11-32 2 5-4 49Z" fill="#4a0316" opacity=".25" filter="url(#blur6)"/>
+    </g>
+    <g id="outerC">
+      <path d="M-38 37 C-78 17-99-22-84-60 C-73-86-59-106-34-112 C-16-137 12-132 29-119 C52-127 82-107 86-82 C96-49 65-17 48 10 C31 38 4 63-20 51Z" fill="url(#petalCool)" filter="url(#petalTexture)"/>
+      <path d="M-83-61 C-62-82-58-104-34-112 C-16-137 12-132 29-119 C52-127 76-110 84-89 C62-98 46-88 27-96 C7-105-10-94-27-89 C-49-82-59-63-83-61Z" fill="url(#petalRose)" opacity=".58"/>
+      <path d="M-82-62 C-62-83-58-104-34-112 C-16-137 12-132 29-119 C52-127 75-111 83-91" fill="none" stroke="url(#rimCool)" stroke-width="2.5" opacity=".72"/>
+      <path d="M-55-45 C-34-63-17-57 1-79 M-36-16 C-16-37 8-30 28-57 M-13 13 C5-8 27-4 47-30" fill="none" stroke="#f98b91" stroke-width="1" opacity=".18"/>
+    </g>
+    <g id="midA">
+      <path d="M-28 27 C-57 9-75-24-62-55 C-54-75-36-78-29-96 C-19-116 4-113 17-103 C36-112 59-98 65-78 C76-52 55-24 39-2 C23 21 4 46-15 40Z" fill="url(#petalDeep)" filter="url(#petalTexture)"/>
+      <path d="M-61-56 C-45-70-38-82-29-96 C-19-116 4-113 17-103 C36-112 57-99 64-81 C45-88 34-77 18-84 C2-92-10-82-23-78 C-39-72-45-57-61-56Z" fill="url(#petalLight)" opacity=".72"/>
+      <path d="M-60-57 C-44-71-38-82-29-96 C-19-116 4-113 17-103 C36-112 56-100 63-83" fill="none" stroke="url(#rimLight)" stroke-width="2.4" opacity=".85"/>
+      <path d="M-41-39 C-25-54-10-49 3-67 M-27-13 C-11-30 7-24 23-45 M-9 11 C5-5 22-1 37-22" fill="none" stroke="#ff817d" stroke-width=".9" opacity=".23"/>
+    </g>
+    <g id="midB">
+      <path d="M-31 29 C-59 14-72-15-65-41 C-60-64-42-73-36-89 C-27-111-4-115 12-102 C31-111 54-99 61-80 C74-57 61-31 43-10 C26 12 13 42-9 43Z" fill="url(#petalVelvet)" filter="url(#petalTexture)"/>
+      <path d="M-64-42 C-49-59-43-75-36-89 C-27-111-4-115 12-102 C31-111 52-100 60-83 C42-88 30-78 15-85 C-1-93-13-82-26-77 C-43-70-48-48-64-42Z" fill="url(#petalRose)" opacity=".62"/>
+      <path d="M-63-43 C-49-60-43-75-36-89 C-27-111-4-115 12-102 C31-111 51-101 59-85" fill="none" stroke="url(#rimLight)" stroke-width="2.1" opacity=".72"/>
+      <path d="M-45-28 C-29-45-12-39 1-59 M-29-3 C-13-20 5-15 20-35" fill="none" stroke="#ed6570" stroke-width=".9" opacity=".22"/>
+    </g>
+    <g id="innerA">
+      <path d="M-21 22 C-43 9-52-14-43-35 C-37-51-25-57-21-70 C-14-86 4-88 15-77 C30-83 46-72 49-57 C56-38 42-18 30-3 C18 13 5 34-10 33Z" fill="url(#petalDeep)" filter="url(#petalTexture)"/>
+      <path d="M-42-36 C-30-48-26-59-21-70 C-14-86 4-88 15-77 C30-83 44-73 48-59 C34-64 25-55 13-61 C1-67-8-59-18-55 C-30-50-32-38-42-36Z" fill="url(#petalFold)" opacity=".72"/>
+      <path d="M-41-37 C-30-49-26-59-21-70 C-14-86 4-88 15-77 C30-83 43-74 47-61" fill="none" stroke="url(#rimLight)" stroke-width="1.8" opacity=".82"/>
+      <path d="M-28-23 C-16-35-5-31 5-45 M-15-2 C-4-14 9-10 20-26" fill="none" stroke="#fa6f74" stroke-width=".8" opacity=".25"/>
+    </g>
+    <g id="innerB">
+      <path d="M-18 19 C-36 8-43-11-37-28 C-32-43-21-48-18-59 C-12-73 4-75 13-65 C25-71 39-62 42-49 C48-33 36-16 26-3 C16 10 5 28-8 28Z" fill="url(#petalVelvet)" filter="url(#petalTexture)"/>
+      <path d="M-36-29 C-26-40-22-50-18-59 C-12-73 4-75 13-65 C25-71 37-63 41-51 C29-55 22-48 12-53 C1-59-7-51-15-48 C-25-43-27-31-36-29Z" fill="url(#petalRose)" opacity=".65"/>
+      <path d="M-35-30 C-26-41-22-50-18-59 C-12-73 4-75 13-65 C25-71 36-64 40-53" fill="none" stroke="url(#rimLight)" stroke-width="1.5" opacity=".8"/>
+    </g>
+
+    <!-- Dew modules -->
+    <g id="dropLarge">
+      <ellipse cx="3" cy="7" rx="17" ry="12" fill="#240611" opacity=".45" filter="url(#blur2)"/>
+      <path d="M-16 2 C-16-9-8-18 2-18 C13-18 20-9 19 2 C18 13 10 19 0 18 C-10 17-16 12-16 2Z" fill="url(#dewBody)" stroke="url(#dewRim)" stroke-width="1"/>
+      <path d="M-12-4 C-9-12-3-15 4-14 C-2-11-5-7-6-1 C-8 0-11-1-12-4Z" fill="#fffdf1" opacity=".86"/>
+      <ellipse cx="-7" cy="-8" rx="3.2" ry="2.1" fill="#fff" opacity=".95" transform="rotate(-28 -7 -8)"/>
+      <path d="M7 12 C12 10 15 6 16 1 C18 8 13 15 7 16Z" fill="#2a0714" opacity=".62"/>
+      <path d="M-8 13 C-3 16 2 16 6 15 C1 19-6 18-10 14Z" fill="#ffd4b8" opacity=".75"/>
+      <path d="M-4 4 C0 0 7-1 11 2 C7 2 3 5 1 9Z" fill="#ef7d80" opacity=".22"/>
+    </g>
+    <g id="dropMedium">
+      <ellipse cx="2" cy="5" rx="11" ry="8" fill="#260611" opacity=".42" filter="url(#blur2)"/>
+      <path d="M-10 1 C-10-7-5-12 2-12 C9-12 13-6 12 2 C11 9 6 13 0 12 C-7 12-10 8-10 1Z" fill="url(#dewBody)" stroke="url(#dewRim)" stroke-width=".8"/>
+      <path d="M-7-3 C-5-8-1-10 3-9 C-1-7-3-4-3-1Z" fill="#fffdf2" opacity=".9"/>
+      <ellipse cx="-4.5" cy="-6" rx="2" ry="1.4" fill="#fff"/>
+      <path d="M5 8 C8 6 10 3 10 0 C12 5 8 10 4 10Z" fill="#2b0613" opacity=".65"/>
+      <path d="M-5 9 C-1 11 2 11 5 10 C1 13-4 12-7 9Z" fill="#ffcfb5" opacity=".75"/>
+    </g>
+    <g id="dropSmall">
+      <ellipse cx="1.5" cy="3.5" rx="6.5" ry="4.5" fill="#280611" opacity=".38" filter="url(#blur2)"/>
+      <ellipse cx="0" cy="0" rx="6.5" ry="7" fill="url(#dewBody)" stroke="url(#dewRim)" stroke-width=".55"/>
+      <ellipse cx="-2.3" cy="-3.2" rx="1.8" ry="1.2" fill="#fffdf2" opacity=".95" transform="rotate(-30 -2.3 -3.2)"/>
+      <path d="M2 5 C4 4 5 2 5 0 C6 3 4 6 1 6Z" fill="#310713" opacity=".6"/>
+      <path d="M-3 5 Q0 7 3 5" fill="none" stroke="#ffd8bd" stroke-width=".8" opacity=".8"/>
+    </g>
+    <g id="dropLeaf">
+      <ellipse cx="2" cy="4" rx="10" ry="7" fill="#061b14" opacity=".45" filter="url(#blur2)"/>
+      <ellipse rx="10" ry="11" fill="url(#dewGlass)" stroke="#d9e5c5" stroke-opacity=".45" stroke-width=".7"/>
+      <ellipse cx="-3.5" cy="-5" rx="2.8" ry="1.7" fill="#ffffed" opacity=".9" transform="rotate(-30 -3.5 -5)"/>
+      <path d="M4 8 C8 5 8 2 8 0 C11 5 7 10 3 10Z" fill="#09251c" opacity=".65"/>
+      <path d="M-5 8 Q0 11 5 8" fill="none" stroke="#e5e5a9" stroke-width="1" opacity=".75"/>
+    </g>
+  </defs>
+
+  <!-- 1. Macro photographic background -->
+  <rect width="1024" height="1024" fill="url(#bgBase)"/>
+  <rect width="1024" height="1024" fill="url(#bgWarm)"/>
+  <rect width="1024" height="1024" fill="url(#bgCool)"/>
+  <g filter="url(#blur40)">
+    <path d="M-80 180 C90 60 195 85 277 204 C341 297 245 372 89 342 C-24 320-105 280-80 180Z" fill="#9b9b62" opacity=".18"/>
+    <path d="M735-70 C866 4 982 21 1091 151 L1080 381 C938 310 831 274 790 166 C759 86 705 25 735-70Z" fill="#5d7860" opacity=".2"/>
+    <path d="M-75 709 C70 591 170 623 245 725 C311 814 202 946 37 1008 L-80 1004Z" fill="#314f3d" opacity=".35"/>
+    <path d="M773 736 C896 650 1027 705 1101 831 L1080 1080 L805 1081 C737 962 704 840 773 736Z" fill="#0a211c" opacity=".65"/>
+    <ellipse cx="480" cy="110" rx="202" ry="76" fill="#a9a46c" opacity=".1" transform="rotate(-18 480 110)"/>
+  </g>
+  <g filter="url(#blur24)">
+    <circle cx="104" cy="142" r="71" fill="url(#bokehGold)"/>
+    <circle cx="229" cy="82" r="42" fill="url(#bokehGold)" opacity=".65"/>
+    <circle cx="52" cy="337" r="51" fill="url(#bokehGreen)"/>
+    <circle cx="151" cy="416" r="30" fill="url(#bokehGold)" opacity=".5"/>
+    <circle cx="887" cy="142" r="58" fill="url(#bokehGreen)"/>
+    <circle cx="961" cy="296" r="38" fill="url(#bokehGold)" opacity=".45"/>
+    <circle cx="837" cy="349" r="26" fill="url(#bokehGreen)" opacity=".65"/>
+    <circle cx="922" cy="551" r="63" fill="url(#bokehDark)"/>
+    <circle cx="88" cy="591" r="67" fill="url(#bokehDark)"/>
+    <circle cx="124" cy="844" r="45" fill="url(#bokehGreen)" opacity=".45"/>
+    <circle cx="918" cy="887" r="49" fill="url(#bokehGreen)" opacity=".3"/>
+    <circle cx="735" cy="69" r="25" fill="url(#bokehGold)" opacity=".45"/>
+    <circle cx="348" cy="55" r="19" fill="url(#bokehGold)" opacity=".5"/>
+    <circle cx="64" cy="235" r="18" fill="url(#bokehGold)" opacity=".55"/>
+    <circle cx="973" cy="454" r="21" fill="url(#bokehGreen)" opacity=".5"/>
+  </g>
+  <g opacity=".22" filter="url(#blur12)" fill="none" stroke-linecap="round">
+    <path d="M-40 552 C88 492 136 365 176 229" stroke="#809064" stroke-width="18"/>
+    <path d="M828 1024 C827 828 920 674 1057 603" stroke="#3f6650" stroke-width="25"/>
+    <path d="M31 1024 C125 913 136 791 102 700" stroke="#6d7950" stroke-width="13"/>
+  </g>
+
+  <!-- 2. Soft contact and cast shadows -->
+  <ellipse cx="535" cy="915" rx="236" ry="54" fill="#020a07" opacity=".38" filter="url(#blur24)"/>
+  <path d="M502 590 C556 715 553 854 608 1035" fill="none" stroke="#020906" stroke-width="54" opacity=".55" filter="url(#blur24)"/>
+  <path d="M489 743 C392 680 272 672 161 711" fill="none" stroke="#020a07" stroke-width="65" opacity=".38" filter="url(#blur24)"/>
+  <path d="M565 792 C680 718 793 728 914 790" fill="none" stroke="#020a07" stroke-width="70" opacity=".42" filter="url(#blur24)"/>
+  <ellipse cx="527" cy="492" rx="317" ry="275" fill="#050307" opacity=".5" filter="url(#blur40)"/>
+
+  <!-- 3. Stem, leaves and sepals -->
+  <path d="M501 564 C524 653 527 734 548 813 C568 888 579 955 586 1038 L625 1038 C608 933 597 866 576 791 C552 704 552 630 536 554Z" fill="url(#stemGrad)" filter="url(#leafTexture)"/>
+  <path d="M510 580 C532 672 532 746 555 821 C576 892 585 963 593 1024" fill="none" stroke="#c0bd79" stroke-width="3.2" opacity=".48"/>
+  <path d="M532 588 C545 675 545 742 566 811 C588 887 599 958 607 1024" fill="none" stroke="#102b1e" stroke-width="8" opacity=".55"/>
+  <path d="M522 654 C529 681 528 710 535 737 M548 790 C555 817 562 838 565 863 M578 916 C584 944 586 966 589 986" fill="none" stroke="#82945b" stroke-width="1.2" opacity=".45"/>
+  <path d="M536 731 C552 719 564 718 573 724 C558 725 552 735 544 747Z" fill="url(#sepalGrad)"/>
+  <path d="M567 859 C583 845 596 845 605 852 C590 852 583 863 575 875Z" fill="url(#sepalGrad)"/>
+  <path d="M511 674 C493 662 483 663 475 670 C489 669 496 679 514 687Z" fill="url(#sepalGrad)"/>
+
+  <!-- Left leaf, serrated and curved -->
+  <path d="M505 744 C462 684 400 641 326 625 C268 612 213 626 174 660 C198 666 201 677 181 684 C204 691 207 702 188 711 C215 714 220 726 202 738 C230 738 238 750 222 764 C250 761 261 773 248 787 C276 781 290 793 280 807 C308 798 325 809 318 824 C345 813 364 823 360 838 C388 824 408 833 407 848 C435 833 456 839 459 853 C478 824 494 784 505 744Z" fill="url(#leafLeft)" filter="url(#leafTexture)"/>
+  <g clip-path="url(#leftLeafClip)">
+    <path d="M500 746 C413 720 315 692 174 660 C257 619 369 627 438 682Z" fill="url(#leafSheen)" opacity=".68"/>
+    <path d="M501 748 C399 739 295 731 188 711 C277 760 364 801 459 853Z" fill="#071f18" opacity=".25"/>
+    <path d="M498 746 C408 721 300 688 179 663" fill="none" stroke="#102f20" stroke-width="8" opacity=".5"/>
+    <path d="M498 743 C405 716 300 686 179 661" fill="none" stroke="url(#veinGrad)" stroke-width="3.4"/>
+    <path d="M452 729 C434 698 415 677 389 655 M421 719 C394 687 369 663 339 636 M385 707 C355 677 324 650 292 624 M347 695 C318 670 286 649 251 632 M307 683 C280 665 247 650 215 648" fill="none" stroke="url(#veinGrad)" stroke-width="1.8" opacity=".72"/>
+    <path d="M455 731 C432 757 417 786 407 823 M419 720 C391 751 372 779 360 817 M382 708 C351 738 331 767 318 801 M344 696 C313 724 291 751 280 782 M304 684 C275 709 251 733 236 758 M264 675 C238 695 217 714 202 735" fill="none" stroke="url(#veinGrad)" stroke-width="1.7" opacity=".66"/>
+    <g fill="none" stroke="#a4b37b" stroke-width=".65" opacity=".28">
+      <path d="M433 698 C414 700 401 696 385 685 M416 680 C400 683 386 678 372 668 M392 663 C376 665 363 660 350 650"/>
+      <path d="M394 687 C377 690 361 684 346 673 M367 664 C351 668 336 662 322 651 M339 647 C323 650 309 645 295 637"/>
+      <path d="M351 677 C334 679 318 674 303 663 M324 655 C308 659 293 654 278 645 M292 641 C279 644 264 641 250 635"/>
+      <path d="M432 757 C413 752 397 754 381 763 M417 782 C400 775 383 778 368 788 M407 806 C392 800 376 803 363 813"/>
+      <path d="M390 751 C372 746 355 749 340 758 M372 779 C355 772 339 776 325 786 M360 802 C345 797 330 800 318 810"/>
+      <path d="M351 738 C334 733 317 737 303 746 M331 767 C315 761 299 765 286 775 M318 791 C304 786 290 789 279 798"/>
+      <path d="M313 724 C297 720 281 724 267 733 M291 751 C276 746 261 750 248 760 M280 775 C266 771 253 774 242 782"/>
+    </g>
+    <path d="M188 657 C270 620 367 632 433 677" fill="none" stroke="#e2dfa0" stroke-width="2.4" opacity=".55"/>
+    <path d="M188 711 C215 714 220 726 202 738 C230 738 238 750 222 764 C250 761 261 773 248 787 C276 781 290 793 280 807 C308 798 325 809 318 824" fill="none" stroke="#72906a" stroke-width="1.4" opacity=".45"/>
+  </g>
+  <path d="M503 745 C478 746 457 752 438 765" fill="none" stroke="#9aa36a" stroke-width="3" opacity=".5"/>
+
+  <!-- Right leaf -->
+  <path d="M552 780 C598 716 661 677 733 667 C797 658 852 677 890 716 C864 718 859 729 879 738 C854 741 849 753 867 764 C841 764 834 777 850 790 C823 787 814 801 828 816 C801 810 789 824 801 840 C774 831 760 845 769 862 C742 850 726 864 732 881 C705 867 687 880 690 897 C663 880 644 891 644 908 C619 889 599 897 596 913 C574 873 560 827 552 780Z" fill="url(#leafRight)" filter="url(#leafTexture)"/>
+  <g clip-path="url(#rightLeafClip)">
+    <path d="M555 779 C658 750 760 724 890 716 C831 664 738 651 665 687Z" fill="url(#leafSheen)" opacity=".52"/>
+    <path d="M554 782 C663 784 759 789 867 764 C806 824 713 869 596 913Z" fill="#061e18" opacity=".28"/>
+    <path d="M556 782 C657 758 765 733 887 718" fill="none" stroke="#0b2b20" stroke-width="8" opacity=".52"/>
+    <path d="M556 779 C658 754 765 731 887 716" fill="none" stroke="url(#veinGrad)" stroke-width="3.2"/>
+    <path d="M608 766 C626 737 648 714 675 692 M648 756 C671 724 695 700 724 674 M691 745 C716 715 744 690 774 667 M736 735 C762 709 789 691 818 680 M781 726 C805 707 830 696 854 695" fill="none" stroke="url(#veinGrad)" stroke-width="1.8" opacity=".7"/>
+    <path d="M607 767 C627 794 640 823 645 856 M648 756 C673 787 687 817 691 850 M691 745 C718 775 735 805 741 837 M736 735 C763 762 782 789 791 818 M781 726 C807 749 827 772 839 795" fill="none" stroke="url(#veinGrad)" stroke-width="1.7" opacity=".66"/>
+    <g fill="none" stroke="#a8ba86" stroke-width=".65" opacity=".27">
+      <path d="M626 737 C643 740 658 736 673 726 M648 714 C664 718 680 713 695 703 M675 692 C690 696 705 692 719 683"/>
+      <path d="M671 724 C688 728 704 723 719 713 M695 700 C711 704 727 700 742 690 M724 679 C739 682 753 679 767 671"/>
+      <path d="M716 715 C733 719 749 714 764 704 M744 690 C760 694 776 690 791 681 M774 671 C789 674 803 672 816 667"/>
+      <path d="M627 794 C644 789 660 791 675 800 M640 823 C656 817 672 820 686 829 M645 849 C660 844 675 847 688 856"/>
+      <path d="M673 787 C690 782 706 785 721 794 M687 817 C703 811 719 814 733 824 M691 843 C706 838 721 841 734 850"/>
+      <path d="M718 775 C735 770 751 773 766 782 M735 805 C751 799 767 802 781 812 M741 831 C756 826 771 829 784 838"/>
+      <path d="M763 762 C779 758 795 761 809 770 M782 789 C797 784 812 787 825 796 M791 813 C805 809 819 812 831 820"/>
+    </g>
+    <path d="M663 687 C736 650 827 666 883 710" fill="none" stroke="#d5d79b" stroke-width="2.2" opacity=".45"/>
+    <path d="M879 738 C854 741 849 753 867 764 C841 764 834 777 850 790 C823 787 814 801 828 816 C801 810 789 824 801 840 C774 831 760 845 769 862" fill="none" stroke="#638b70" stroke-width="1.4" opacity=".45"/>
+  </g>
+
+  <!-- Sepals behind the corolla -->
+  <g filter="url(#softShadow)">
+    <path d="M425 593 C365 612 310 650 277 704 C329 675 381 661 447 657 C464 634 457 607 425 593Z" fill="url(#sepalGrad)"/>
+    <path d="M439 609 C379 635 332 664 287 695" fill="none" stroke="#a4ad73" stroke-width="2" opacity=".5"/>
+    <path d="M594 586 C661 594 723 626 765 676 C704 650 651 646 584 653 C564 628 568 601 594 586Z" fill="url(#sepalGrad)"/>
+    <path d="M589 607 C650 618 704 641 754 669" fill="none" stroke="#91a16b" stroke-width="2" opacity=".45"/>
+    <path d="M471 618 C443 674 442 725 461 773 C477 720 503 681 526 641 C521 615 494 604 471 618Z" fill="url(#sepalGrad)"/>
+    <path d="M485 630 C469 677 463 720 462 761" fill="none" stroke="#a2a66c" stroke-width="1.8" opacity=".48"/>
+    <path d="M550 619 C584 666 600 716 594 766 C568 719 538 682 511 646 C511 620 532 606 550 619Z" fill="url(#sepalGrad)"/>
+    <path d="M541 633 C564 675 581 716 591 754" fill="none" stroke="#7f9662" stroke-width="1.8" opacity=".45"/>
+    <path d="M382 552 C330 554 282 575 245 610 C302 594 350 598 402 612Z" fill="url(#sepalGrad)"/>
+    <path d="M636 548 C692 545 743 561 786 593 C728 582 681 590 625 610Z" fill="url(#sepalGrad)"/>
+  </g>
+
+  <!-- 4. Rose: many overlapping irregular petals -->
+  <g filter="url(#softShadow)">
+    <!-- Deepest outer silhouette -->
+    <path d="M224 429 C203 370 237 310 291 278 C303 225 369 192 426 201 C467 165 537 164 580 190 C641 176 705 210 727 256 C785 272 819 330 805 382 C842 429 825 495 787 530 C786 590 730 636 675 643 C638 688 568 704 517 681 C459 709 390 682 363 644 C301 638 255 596 253 548 C211 519 197 467 224 429Z" fill="url(#petalVelvet)"/>
+
+    <!-- Outer whorl -->
+    <use href="#outerC" transform="translate(512 438) rotate(-101) translate(0 -151) scale(1.16 1.03)"/>
+    <use href="#outerA" transform="translate(510 432) rotate(-79) translate(0 -157) scale(1.12 1.04)"/>
+    <use href="#outerB" transform="translate(513 429) rotate(-57) translate(0 -161) scale(1.08 1.03)"/>
+    <use href="#outerA" transform="translate(515 428) rotate(-35) translate(0 -164) scale(1.04 1.02)"/>
+    <use href="#outerB" transform="translate(516 428) rotate(-13) translate(0 -166) scale(1.02 1.01)"/>
+    <use href="#outerA" transform="translate(518 430) rotate(10) translate(0 -165) scale(1.05 1.02)"/>
+    <use href="#outerC" transform="translate(519 432) rotate(33) translate(0 -163) scale(1.09 1.04)"/>
+    <use href="#outerB" transform="translate(520 435) rotate(56) translate(0 -159) scale(1.12 1.04)"/>
+    <use href="#outerC" transform="translate(519 438) rotate(79) translate(0 -156) scale(1.15 1.03)"/>
+    <use href="#outerA" transform="translate(517 441) rotate(102) translate(0 -153) scale(1.14 1.05)"/>
+    <use href="#outerB" transform="translate(514 443) rotate(125) translate(0 -153) scale(1.11 1.07)"/>
+    <use href="#outerC" transform="translate(511 444) rotate(148) translate(0 -155) scale(1.08 1.08)"/>
+    <use href="#outerA" transform="translate(508 443) rotate(171) translate(0 -157) scale(1.06 1.09)"/>
+    <use href="#outerB" transform="translate(506 441) rotate(194) translate(0 -158) scale(1.09 1.08)"/>
+    <use href="#outerC" transform="translate(505 438) rotate(217) translate(0 -157) scale(1.13 1.06)"/>
+    <use href="#outerA" transform="translate(506 435) rotate(240) translate(0 -154) scale(1.16 1.04)"/>
+
+    <!-- Broad lower petals, individually shaped -->
+    <path d="M280 474 C250 502 263 553 301 574 C326 588 343 581 361 601 C383 626 421 630 446 609 C419 586 405 552 405 515 C364 531 321 513 280 474Z" fill="url(#petalDeep)" filter="url(#petalTexture)"/>
+    <path d="M280 474 C302 495 331 505 358 502 C331 518 302 511 275 495" fill="url(#petalFold)" opacity=".65"/>
+    <path d="M280 475 C304 496 331 505 358 502" fill="none" stroke="url(#rimLight)" stroke-width="3" opacity=".65"/>
+    <path d="M367 563 C349 604 379 649 421 659 C449 666 466 653 489 665 C519 681 554 666 565 638 C526 620 503 589 495 550 C455 574 410 575 367 563Z" fill="url(#petalRose)" filter="url(#petalTexture)"/>
+    <path d="M368 564 C397 578 427 578 452 567 C431 589 397 590 372 579" fill="url(#petalLight)" opacity=".62"/>
+    <path d="M369 564 C397 578 427 578 452 567" fill="none" stroke="url(#rimLight)" stroke-width="3.2" opacity=".7"/>
+    <path d="M493 565 C493 610 526 653 570 659 C599 663 616 647 640 650 C672 654 700 630 700 600 C656 594 624 570 605 536 C574 563 534 572 493 565Z" fill="url(#petalDeep)" filter="url(#petalTexture)"/>
+    <path d="M495 565 C526 575 556 568 580 553 C563 578 530 586 500 580" fill="url(#petalFold)" opacity=".58"/>
+    <path d="M496 565 C526 575 556 568 580 553" fill="none" stroke="url(#rimCool)" stroke-width="2.8" opacity=".62"/>
+    <path d="M610 527 C631 567 669 590 710 583 C738 578 749 558 770 548 C797 534 805 502 789 478 C752 496 710 490 676 469 C663 500 642 518 610 527Z" fill="url(#petalCool)" filter="url(#petalTexture)"/>
+    <path d="M676 469 C710 490 752 496 789 478 C773 503 739 513 709 502" fill="url(#petalRose)" opacity=".52"/>
+    <path d="M677 469 C711 490 752 496 788 479" fill="none" stroke="url(#rimCool)" stroke-width="2.8" opacity=".68"/>
+
+    <!-- Second whorl -->
+    <use href="#outerB" transform="translate(511 426) rotate(-92) translate(0 -111) scale(.91 .91)"/>
+    <use href="#outerA" transform="translate(512 423) rotate(-64) translate(0 -116) scale(.88 .9)"/>
+    <use href="#midA" transform="translate(514 421) rotate(-36) translate(0 -128) scale(1.18 1.12)"/>
+    <use href="#outerB" transform="translate(516 421) rotate(-8) translate(0 -119) scale(.86 .91)"/>
+    <use href="#midA" transform="translate(518 423) rotate(20) translate(0 -126) scale(1.16 1.12)"/>
+    <use href="#outerC" transform="translate(519 426) rotate(48) translate(0 -116) scale(.89 .92)"/>
+    <use href="#outerB" transform="translate(519 429) rotate(76) translate(0 -112) scale(.91 .93)"/>
+    <use href="#midB" transform="translate(518 432) rotate(104) translate(0 -122) scale(1.22 1.15)"/>
+    <use href="#outerA" transform="translate(516 434) rotate(132) translate(0 -113) scale(.87 .91)"/>
+    <use href="#midA" transform="translate(513 435) rotate(160) translate(0 -121) scale(1.18 1.14)"/>
+    <use href="#outerC" transform="translate(510 434) rotate(188) translate(0 -114) scale(.9 .93)"/>
+    <use href="#midB" transform="translate(508 431) rotate(216) translate(0 -122) scale(1.2 1.14)"/>
+    <use href="#outerB" transform="translate(508 428) rotate(244) translate(0 -112) scale(.91 .92)"/>
+
+    <!-- Middle cup petals -->
+    <use href="#midB" transform="translate(512 417) rotate(-84) translate(0 -79) scale(1.08 1.03)"/>
+    <use href="#midA" transform="translate(513 415) rotate(-51) translate(0 -84) scale(1.04 1.02)"/>
+    <use href="#midB" transform="translate(515 414) rotate(-18) translate(0 -87) scale(1.06 1.04)"/>
+    <use href="#midA" transform="translate(517 415) rotate(15) translate(0 -86) scale(1.03 1.03)"/>
+    <use href="#midB" transform="translate(518 417) rotate(48) translate(0 -84) scale(1.07 1.04)"/>
+    <use href="#midA" transform="translate(518 420) rotate(81) translate(0 -80) scale(1.05 1.03)"/>
+    <use href="#midB" transform="translate(517 423) rotate(114) translate(0 -82) scale(1.09 1.05)"/>
+    <use href="#midA" transform="translate(515 425) rotate(147) translate(0 -84) scale(1.04 1.04)"/>
+    <use href="#midB" transform="translate(512 425) rotate(180) translate(0 -85) scale(1.07 1.04)"/>
+    <use href="#midA" transform="translate(510 423) rotate(213) translate(0 -83) scale(1.04 1.03)"/>
+    <use href="#midB" transform="translate(509 420) rotate(246) translate(0 -80) scale(1.08 1.04)"/>
+
+    <!-- Inner folded whorl -->
+    <use href="#innerA" transform="translate(514 413) rotate(-76) translate(0 -50) scale(1.1 1.06)"/>
+    <use href="#innerB" transform="translate(515 411) rotate(-31) translate(0 -57) scale(1.18 1.12)"/>
+    <use href="#innerA" transform="translate(517 411) rotate(14) translate(0 -55) scale(1.08 1.07)"/>
+    <use href="#innerB" transform="translate(519 413) rotate(59) translate(0 -55) scale(1.17 1.12)"/>
+    <use href="#innerA" transform="translate(519 416) rotate(104) translate(0 -51) scale(1.1 1.07)"/>
+    <use href="#innerB" transform="translate(517 419) rotate(149) translate(0 -55) scale(1.18 1.12)"/>
+    <use href="#innerA" transform="translate(514 420) rotate(194) translate(0 -54) scale(1.09 1.07)"/>
+    <use href="#innerB" transform="translate(512 417) rotate(239) translate(0 -52) scale(1.17 1.12)"/>
+
+    <!-- Tight heart -->
+    <ellipse cx="516" cy="410" rx="55" ry="48" fill="url(#heartDark)"/>
+    <use href="#innerB" transform="translate(516 409) rotate(-62) translate(0 -28) scale(.82 .82)"/>
+    <use href="#innerA" transform="translate(517 408) rotate(13) translate(0 -30) scale(.7 .72)"/>
+    <use href="#innerB" transform="translate(518 410) rotate(88) translate(0 -28) scale(.83 .84)"/>
+    <use href="#innerA" transform="translate(516 412) rotate(163) translate(0 -29) scale(.69 .72)"/>
+    <use href="#innerB" transform="translate(514 411) rotate(238) translate(0 -27) scale(.8 .82)"/>
+    <path d="M493 414 C482 397 491 379 508 378 C524 376 535 387 532 400 C529 412 516 415 509 408 C503 402 507 394 514 394 C520 394 522 399 519 403" fill="none" stroke="#2a020e" stroke-width="12" stroke-linecap="round"/>
+    <path d="M493 410 C485 395 493 382 508 381 C521 380 530 388 528 398 C526 406 518 409 512 405" fill="none" stroke="url(#petalFold)" stroke-width="7" stroke-linecap="round"/>
+    <path d="M493 405 C489 394 496 385 507 384 C516 383 523 387 525 392" fill="none" stroke="#ff8b7d" stroke-width="1.7" stroke-linecap="round" opacity=".85"/>
+    <path d="M535 421 C548 409 548 392 539 382 C552 389 559 405 551 419 C545 430 532 435 521 430" fill="url(#petalDeep)"/>
+    <path d="M537 420 C548 409 548 396 542 387" fill="none" stroke="#f56b69" stroke-width="1.5" opacity=".7"/>
+  </g>
+
+  <!-- Petal translucency and warm upper-left light -->
+  <path d="M270 358 C296 274 385 213 473 208 C396 237 343 294 322 367 C306 421 274 446 239 438 C238 409 249 382 270 358Z" fill="url(#petalGlow)" opacity=".48" style="mix-blend-mode:screen"/>
+  <path d="M349 242 C393 206 450 190 498 197 C450 207 411 230 381 265 C365 284 345 283 329 274Z" fill="#ffd0b5" opacity=".12" filter="url(#blur6)" style="mix-blend-mode:screen"/>
+  <path d="M716 306 C767 340 793 390 786 438 C777 396 755 364 720 342Z" fill="#b9c8d8" opacity=".09" filter="url(#blur6)" style="mix-blend-mode:screen"/>
+
+  <!-- 5. Fine petal creases, curled edges and velvet striations -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M288 344 C310 322 329 307 354 298 M282 360 C307 340 330 328 354 321 M275 380 C300 361 323 352 347 347" stroke="#ff9b8c" stroke-width="1.1" opacity=".25"/>
+    <path d="M360 240 C383 231 407 228 431 230 M374 254 C398 245 422 244 446 247 M393 267 C415 260 438 260 459 264" stroke="#ffc0a7" stroke-width="1" opacity=".26"/>
+    <path d="M470 205 C487 218 496 235 500 254 M489 200 C507 216 516 234 519 253 M514 199 C530 214 539 231 542 249" stroke="#ffad99" stroke-width="1" opacity=".22"/>
+    <path d="M602 218 C591 238 588 258 592 279 M623 225 C611 245 609 264 613 284 M645 236 C633 254 631 273 635 291" stroke="#ff8e88" stroke-width="1" opacity=".2"/>
+    <path d="M719 294 C696 305 680 321 669 341 M739 310 C716 321 699 337 688 356 M755 331 C733 341 716 356 704 375" stroke="#f58b91" stroke-width="1" opacity=".22"/>
+    <path d="M779 409 C754 401 731 402 709 410 M783 431 C757 423 734 425 712 433 M779 453 C755 446 732 448 711 456" stroke="#f68791" stroke-width="1" opacity=".2"/>
+    <path d="M738 543 C715 534 692 535 670 544 M723 560 C700 551 678 553 657 562 M701 577 C681 569 660 571 641 580" stroke="#e9727e" stroke-width="1" opacity=".2"/>
+    <path d="M627 625 C609 607 584 597 559 596 M608 640 C590 621 567 612 543 611 M582 649 C566 632 545 623 523 623" stroke="#f47a78" stroke-width="1" opacity=".22"/>
+    <path d="M470 641 C462 619 445 601 424 590 M447 650 C439 628 423 611 403 600 M420 650 C413 631 399 615 381 606" stroke="#ff8e82" stroke-width="1" opacity=".23"/>
+    <path d="M329 585 C344 565 348 542 343 519 M309 574 C324 554 328 532 323 510 M291 556 C305 538 309 518 305 498" stroke="#e96870" stroke-width="1" opacity=".2"/>
+    <path d="M252 470 C275 465 294 454 309 438 M246 448 C269 443 289 432 304 416 M249 423 C271 418 289 408 304 393" stroke="#ff8b82" stroke-width="1" opacity=".22"/>
+    <path d="M405 362 C424 347 443 341 464 342 M413 378 C432 363 452 358 472 359 M426 393 C444 380 462 375 481 377" stroke="#ff827a" stroke-width=".9" opacity=".25"/>
+    <path d="M574 308 C566 328 566 347 573 365 M591 315 C583 334 584 353 590 370 M609 325 C602 342 602 359 608 375" stroke="#f77c7c" stroke-width=".9" opacity=".22"/>
+    <path d="M638 423 C619 416 601 417 584 425 M641 440 C622 433 604 435 588 443 M634 458 C617 451 600 453 585 461" stroke="#ef6d78" stroke-width=".9" opacity=".23"/>
+    <path d="M548 526 C534 511 515 503 496 503 M534 540 C520 525 502 518 484 518 M515 548 C502 535 486 528 469 529" stroke="#f87678" stroke-width=".9" opacity=".22"/>
+    <path d="M407 493 C424 480 440 475 458 476 M415 508 C432 495 449 491 466 492" stroke="#ff817b" stroke-width=".9" opacity=".22"/>
+  </g>
+  <g fill="none" stroke="url(#rimLight)" stroke-linecap="round">
+    <path d="M303 292 C329 259 361 239 396 228" stroke-width="2.1" opacity=".55"/>
+    <path d="M429 202 C452 190 477 185 501 187" stroke-width="2.4" opacity=".5"/>
+    <path d="M247 386 C254 361 267 339 284 321" stroke-width="2" opacity=".52"/>
+    <path d="M266 527 C278 548 295 563 317 572" stroke-width="1.8" opacity=".42"/>
+    <path d="M382 631 C403 645 426 650 448 646" stroke-width="1.8" opacity=".42"/>
+    <path d="M533 650 C557 657 580 653 599 641" stroke-width="1.7" opacity=".36"/>
+  </g>
+
+  <!-- Dew on petals: refractive bodies, dark crescents, caustics -->
+  <use href="#dropLarge" transform="translate(356 302) rotate(-24) scale(1.05 .88)"/>
+  <use href="#dropMedium" transform="translate(393 278) rotate(-18) scale(.9 .78)"/>
+  <use href="#dropSmall" transform="translate(329 330) rotate(-28) scale(.9 .75)"/>
+  <use href="#dropSmall" transform="translate(375 337) rotate(-12) scale(.72 .66)"/>
+  <use href="#dropMedium" transform="translate(459 235) rotate(8) scale(.88 .72)"/>
+  <use href="#dropSmall" transform="translate(485 260) rotate(12) scale(.8 .68)"/>
+  <use href="#dropSmall" transform="translate(432 251) rotate(-5) scale(.62 .58)"/>
+  <use href="#dropLarge" transform="translate(617 278) rotate(25) scale(.92 .82)"/>
+  <use href="#dropSmall" transform="translate(646 300) rotate(28) scale(.82 .7)"/>
+  <use href="#dropMedium" transform="translate(588 302) rotate(18) scale(.72 .66)"/>
+  <use href="#dropLarge" transform="translate(710 390) rotate(62) scale(1.08 .86)"/>
+  <use href="#dropMedium" transform="translate(735 421) rotate(70) scale(.82 .72)"/>
+  <use href="#dropSmall" transform="translate(690 420) rotate(55) scale(.78 .68)"/>
+  <use href="#dropSmall" transform="translate(753 385) rotate(68) scale(.58 .54)"/>
+  <use href="#dropLarge" transform="translate(665 523) rotate(112) scale(.94 .8)"/>
+  <use href="#dropMedium" transform="translate(627 548) rotate(126) scale(.82 .72)"/>
+  <use href="#dropSmall" transform="translate(687 552) rotate(118) scale(.72 .62)"/>
+  <use href="#dropLarge" transform="translate(500 588) rotate(174) scale(1.12 .9)"/>
+  <use href="#dropSmall" transform="translate(467 607) rotate(168) scale(.86 .72)"/>
+  <use href="#dropMedium" transform="translate(535 612) rotate(182) scale(.74 .66)"/>
+  <use href="#dropSmall" transform="translate(513 638) rotate(176) scale(.58 .52)"/>
+  <use href="#dropMedium" transform="translate(345 526) rotate(-142) scale(.96 .8)"/>
+  <use href="#dropSmall" transform="translate(315 500) rotate(-135) scale(.74 .64)"/>
+  <use href="#dropSmall" transform="translate(370 552) rotate(-150) scale(.62 .56)"/>
+  <use href="#dropMedium" transform="translate(275 424) rotate(-88) scale(.9 .74)"/>
+  <use href="#dropSmall" transform="translate(296 394) rotate(-72) scale(.68 .6)"/>
+  <use href="#dropSmall" transform="translate(260 453) rotate(-96) scale(.56 .52)"/>
+  <use href="#dropMedium" transform="translate(450 433) rotate(-32) scale(.72 .62)"/>
+  <use href="#dropSmall" transform="translate(474 455) rotate(-18) scale(.55 .5)"/>
+  <use href="#dropSmall" transform="translate(573 383) rotate(22) scale(.62 .55)"/>
+  <use href="#dropSmall" transform="translate(594 410) rotate(38) scale(.48 .44)"/>
+  <use href="#dropSmall" transform="translate(407 401) rotate(-40) scale(.48 .43)"/>
+  <use href="#dropSmall" transform="translate(552 493) rotate(142) scale(.55 .48)"/>
+
+  <!-- Dew on foliage -->
+  <use href="#dropLeaf" transform="translate(302 681) rotate(-18) scale(1.05 .82)"/>
+  <use href="#dropLeaf" transform="translate(349 723) rotate(-8) scale(.72 .62)"/>
+  <use href="#dropLeaf" transform="translate(259 714) rotate(-22) scale(.58 .5)"/>
+  <use href="#dropLeaf" transform="translate(395 768) rotate(12) scale(.48 .43)"/>
+  <use href="#dropLeaf" transform="translate(720 724) rotate(16) scale(.92 .76)"/>
+  <use href="#dropLeaf" transform="translate(769 760) rotate(24) scale(.62 .54)"/>
+  <use href="#dropLeaf" transform="translate(674 785) rotate(8) scale(.52 .46)"/>
+  <use href="#dropLeaf" transform="translate(805 711) rotate(28) scale(.42 .38)"/>
+
+  <!-- Minute specular accents -->
+  <g fill="#fff8e8">
+    <circle cx="337" cy="288" r="1.4" opacity=".8"/>
+    <circle cx="407" cy="293" r="1.1" opacity=".7"/>
+    <circle cx="471" cy="222" r="1.2" opacity=".75"/>
+    <circle cx="604" cy="260" r="1.3" opacity=".8"/>
+    <circle cx="699" cy="370" r="1.2" opacity=".75"/>
+    <circle cx="649" cy="507" r="1.1" opacity=".7"/>
+    <circle cx="487" cy="570" r="1.5" opacity=".85"/>
+    <circle cx="333" cy="513" r="1.1" opacity=".75"/>
+    <circle cx="288" cy="673" r="1.2" opacity=".65"/>
+    <circle cx="709" cy="711" r="1.1" opacity=".65"/>
+  </g>
+
+  <!-- Photographic falloff and extremely fine grain -->
+  <rect width="1024" height="1024" fill="url(#vignette)" pointer-events="none"/>
+  <rect width="1024" height="1024" filter="url(#filmGrain)" opacity=".12" style="mix-blend-mode:soft-light" pointer-events="none"/>
+</svg>

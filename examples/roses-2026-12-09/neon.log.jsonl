@@ -1,0 +1,724 @@
+{"t":0.001,"r":187}
+{"t":2.22,"r":251}
+{"t":5.166,"r":258}
+{"t":8.291,"r":325}
+{"t":11.062,"r":305}
+{"t":11.679,"c":"<svg xmlns=\"http"}
+{"t":11.822,"c":"://www.w3.org/2000/svg\" viewBox=\"0 0 1024 102"}
+{"t":11.981,"c":"4\" width=\"1024\" height=\"1024\">\n  <defs>\n    <!-- Blur"}
+{"t":12.142,"c":" Filters -->\n    <filter id=\"bgBlur\" x=\"-30%\" y=\"-30%\" width=\"16"}
+{"t":12.261,"c":"0%\" height=\"160%\">\n      <feGaussianBlur stdDeviation=\"38\"/>\n    </filter"}
+{"t":12.413,"c":">\n    <filter id=\"bokehBlur\" x=\"-30%\" y=\"-30%\" width=\"160%\" height=\"1"}
+{"t":12.545,"c":"60%\">\n      <feGaussianBlur stdDeviation=\"16\"/>\n    </filter>\n    <filter"}
+{"t":12.669,"c":" id=\"medBlur\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"1"}
+{"t":12.798,"c":"40%\">\n      <feGaussianBlur stdDeviation=\"10\"/>\n    </filter>\n    <filter"}
+{"t":12.963,"c":" id=\"softBlur\" x=\"-15%\" y=\"-15%\" width=\"130%\" height=\"130%\">\n      "}
+{"t":13.104,"c":"<feGaussianBlur stdDeviation=\"4.5\"/>\n    </filter>\n    <filter id=\"microBlur"}
+{"t":13.248,"c":"\" x=\"-15%\" y=\"-15%\" width=\"130%\" height=\"130%\">\n      <feGaussian"}
+{"t":13.433,"c":"Blur stdDeviation=\"1.6\"/>\n    </filter>\n    <!-- Velvety Petal Grain -->\n    <filter id=\"velvet"}
+{"t":13.526,"c":"Grain\" x=\"0%\" y=\"0%\" width=\"100%\" height=\"100%\">\n      "}
+{"t":13.697,"c":"<feTurbulence type=\"fractalNoise\" baseFrequency=\"0.65\" numOctaves=\"3\" seed=\"11\" result"}
+{"t":13.84,"c":"=\"noise\"/>\n      <feColorMatrix type=\"matrix\" values=\"0 0 0 0 0.1  "}
+{"t":13.957,"c":"0 0 0 0 0.02  0 0 0 0 0.0"}
+{"t":14.095,"c":"3  0 0 0 0.07 0\" in=\"noise\" result=\"coloredNoise\"/>"}
+{"t":14.24,"c":"\n      <feComposite operator=\"in\" in=\"coloredNoise\" in2=\"SourceGraphic\" result=\"clippedNoise\"/>\n      <"}
+{"t":14.363,"c":"feBlend mode=\"multiply\" in=\"SourceGraphic\" in2=\"clippedNoise\"/>\n    </filter>\n\n    "}
+{"t":14.768,"c":"<!-- Background Gradients -->\n    <radialGradient id=\"bgMain\" cx=\"30%\" cy=\"22%\" r"}
+{"t":14.844,"c":"=\"85%\">\n      <stop offset=\"0%\" stop-color=\"#2c3d28\"/>\n      <stop offset"}
+{"t":15.095,"c":"=\"35%\" stop-color=\"#192519\"/>\n      <stop offset=\"70%\""}
+{"t":15.095,"c":" stop-color=\"#0e1612\"/>\n      <stop offset=\"100%\" stop-color"}
+{"t":15.095,"c":"=\"#060a09\"/>\n    </radialGradient>\n    <radialGradient id=\"warmLight\""}
+{"t":15.329,"c":" cx=\"20%\" cy=\"15%\" r=\"55%\">\n      <stop offset=\"0%\" stop-color=\"#d8e0"}
+{"t":15.551,"c":"9e\" stop-opacity=\"0.28\"/>\n      <stop offset=\"40%\" stop-color=\"#8fa"}
+{"t":15.774,"c":"35e\" stop-opacity=\"0.14\"/>\n      <stop offset=\"75%\" stop-color=\"#"}
+{"t":15.963,"c":"3c522d\" stop-opacity=\"0.05\"/>\n      <stop offset=\"10"}
+{"t":16.218,"c":"0%\" stop-color=\"#000000\" stop-opacity=\"0\"/>\n    </radialGradient>\n    <radialGradient id"}
+{"t":16.476,"c":"=\"coolFill\" cx=\"88%\" cy=\"75%\" r=\"50%\">\n      <stop offset=\"0%\" stop-color=\"#"}
+{"t":16.719,"c":"385b66\" stop-opacity=\"0.22\"/>\n      <stop offset=\"50%\" stop-color=\"#1"}
+{"t":16.967,"c":"e353d\" stop-opacity=\"0.1\"/>\n      <stop offset=\"100%\" stop-color=\"#00"}
+{"t":17.168,"c":"0000\" stop-opacity=\"0\"/>\n    </radialGradient>\n\n    <!-- Stem & Leaf Gr"}
+{"t":17.412,"c":"adients -->\n    <linearGradient id=\"stemGrad\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y"}
+{"t":17.61,"c":"2=\"0%\">\n      <stop offset=\"0%\" stop-color=\"#7c9e45\"/>\n"}
+{"t":17.823,"c":"      <stop offset=\"22%\" stop-color=\"#5a7d32\"/>\n      <stop offset=\"5"}
+{"t":18.019,"c":"5%\" stop-color=\"#34521c\"/>\n      <stop offset=\"85%\" stop-"}
+{"t":18.242,"c":"color=\"#1c3010\"/>\n      <stop offset=\"100%\" stop-color=\"#324f"}
+{"t":18.448,"c":"28\"/>\n    </linearGradient>\n    <linearGradient id=\"leafLeftTop\" x1=\"10"}
+{"t":18.695,"c":"%\" y1=\"10%\" x2=\"90%\" y2=\"90%\">\n      <stop offset=\"0%\" stop-color"}
+{"t":18.932,"c":"=\"#7fa346\"/>\n      <stop offset=\"30%\" stop-color=\"#4e7528\"/>\n      "}
+{"t":19.13,"c":"<stop offset=\"68%\" stop-color=\"#2d4c17\"/>\n      <stop offset=\""}
+{"t":19.329,"c":"100%\" stop-color=\"#192e0d\"/>\n    </linearGradient>\n    <"}
+{"t":19.524,"c":"linearGradient id=\"leafLeftBot\" x1=\"0%\" y1=\"0%\" x2=\"100"}
+{"t":19.725,"c":"%\" y2=\"100%\">\n      <stop offset=\"0%\" stop-color=\"#496b"}
+{"t":19.929,"c":"24\"/>\n      <stop offset=\"40%\" stop-color=\"#2c4a16\"/>\n      "}
+{"t":20.194,"c":"<stop offset=\"80%\" stop-color=\"#172b0c\"/>\n      <stop offset=\"100%\" stop-color"}
+{"t":20.381,"c":"=\"#0e1b08\"/>\n    </linearGradient>\n    <linearGradient id=\"leafRightTop"}
+{"t":20.611,"c":"\" x1=\"0%\" y1=\"15%\" x2=\"100%\" y2=\"85%\">\n      <"}
+{"t":20.849,"c":"stop offset=\"0%\" stop-color=\"#3a591e\"/>\n      <stop offset=\"35%\" stop-color=\"#"}
+{"t":21.064,"c":"4d7328\"/>\n      <stop offset=\"75%\" stop-color=\"#2e4d18"}
+{"t":21.261,"c":"\"/>\n      <stop offset=\"100%\" stop-color=\"#4a6e38\"/>\n    "}
+{"t":21.496,"c":"</linearGradient>\n    <linearGradient id=\"leafRightBot\" x1=\"10%\" y1=\"0%\" x2"}
+{"t":21.688,"c":"=\"95%\" y2=\"100%\">\n      <stop offset=\"0%\" stop-color=\"#1"}
+{"t":21.944,"c":"d330f\"/>\n      <stop offset=\"45%\" stop-color=\"#2c4917\"/>\n      <stop offset"}
+{"t":22.183,"c":"=\"85%\" stop-color=\"#1c3310\"/>\n      <stop offset=\"100%\" stop-color=\"#"}
+{"t":22.38,"c":"36522c\"/>\n    </linearGradient>\n    <linearGradient id=\"sepalGrad\" x"}
+{"t":22.578,"c":"1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\">\n"}
+{"t":22.777,"c":"      <stop offset=\"0%\" stop-color=\"#6b8f38\"/>\n      <stop offset=\""}
+{"t":23.013,"c":"45%\" stop-color=\"#3f5e1f\"/>\n      <stop offset=\"80%\" stop-color=\"#23"}
+{"t":23.218,"c":"3811\"/>\n      <stop offset=\"100%\" stop-color=\"#4c231a"}
+{"t":23.432,"c":"\"/>\n    </linearGradient>\n\n    <!-- Rose Petal Gradients -->\n    <!-- Sunlit Upper-Left Petals -->"}
+{"t":23.678,"c":"\n    <radialGradient id=\"petalSunlit\" cx=\"32%\" cy=\"22%\" r=\"78%\">\n      <stop"}
+{"t":23.909,"c":" offset=\"0%\" stop-color=\"#ff4d5a\"/>\n      <stop offset=\"22%\" stop-color=\"#d"}
+{"t":24.165,"c":"9162d\"/>\n      <stop offset=\"55%\" stop-color=\"#9e081c\"/>\n      <stop offset"}
+{"t":24.363,"c":"=\"82%\" stop-color=\"#5e0310\"/>\n      <stop offset=\"100"}
+{"t":24.561,"c":"%\" stop-color=\"#330108\"/>\n    </radialGradient>\n    <!-- Rich Midtone"}
+{"t":24.815,"c":" Crimson -->\n    <radialGradient id=\"petalMid\" cx=\"42%\" cy=\"28%\" r=\"75%\">\n      <stop"}
+{"t":25.061,"c":" offset=\"0%\" stop-color=\"#e31b33\"/>\n      <stop offset=\"28%\" stop-color=\"#b5"}
+{"t":25.337,"c":"0a20\"/>\n      <stop offset=\"60%\" stop-color=\"#7a0414\"/>\n      <"}
+{"t":25.491,"c":"stop offset=\"88%\" stop-color=\"#45010a\"/>\n      <stop offset=\"1"}
+{"t":25.689,"c":"00%\" stop-color=\"#260005\"/>\n    </radialGradient>\n    <!-- Sh"}
+{"t":25.893,"c":"aded Lower-Right Petals -->\n    <radialGradient id=\"petalShade\" cx=\"65%\" cy=\"3"}
+{"t":26.158,"c":"5%\" r=\"78%\">\n      <stop offset=\"0%\" stop-color=\"#a80d22\"/>\n      <stop offset"}
+{"t":26.354,"c":"=\"32%\" stop-color=\"#780515\"/>\n      <stop offset=\"68%\""}
+{"t":26.57,"c":" stop-color=\"#47020c\"/>\n      <stop offset=\"90%\" stop-color=\"#290"}
+{"t":26.8,"c":"006\"/>\n      <stop offset=\"100%\" stop-color=\"#3d0914\"/>\n    </"}
+{"t":26.997,"c":"radialGradient>\n    <!-- Deep Velvet Core Petals -->\n    <radialGradient id=\"petalCore\" cx=\""}
+{"t":27.217,"c":"50%\" cy=\"25%\" r=\"80%\">\n      <stop offset=\"0%\" stop-color=\"#d4"}
+{"t":27.431,"c":"152b\"/>\n      <stop offset=\"25%\" stop-color=\"#8c0618\"/>\n"}
+{"t":27.626,"c":"      <stop offset=\"58%\" stop-color=\"#4f020d\"/>\n      <stop offset"}
+{"t":27.857,"c":"=\"85%\" stop-color=\"#260005\"/>\n      <stop offset=\"100%\" stop-color"}
+{"t":28.055,"c":"=\"#140003\"/>\n    </radialGradient>\n    <!-- Translucent Backlit Edge -->\n"}
+{"t":28.298,"c":"    <linearGradient id=\"petalRimWarm\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2"}
+{"t":28.524,"c":"=\"100%\">\n      <stop offset=\"0%\" stop-color=\"#ff8a92\" stop-opacity=\"0"}
+{"t":28.722,"c":".85\"/>\n      <stop offset=\"35%\" stop-color=\"#ff3b4d\" stop"}
+{"t":28.919,"c":"-opacity=\"0.55\"/>\n      <stop offset=\"75%\" stop-color=\"#c40"}
+{"t":29.14,"c":"e24\" stop-opacity=\"0.15\"/>\n      <stop offset=\"100%\" stop-color=\"#"}
+{"t":29.389,"c":"800414\" stop-opacity=\"0\"/>\n    </linearGradient>\n    <linearGradient id=\"petalRimCool\""}
+{"t":29.604,"c":" x1=\"100%\" y1=\"0%\" x2=\"0%\" y2=\"100%\">\n      "}
+{"t":29.823,"c":"<stop offset=\"0%\" stop-color=\"#ff6b81\" stop-opacity=\"0.45\"/>\n      "}
+{"t":30.079,"c":"<stop offset=\"40%\" stop-color=\"#b81430\" stop-opacity=\"0.22\"/>\n      <stop"}
+{"t":30.334,"c":" offset=\"100%\" stop-color=\"#4a020e\" stop-opacity=\"0\"/>\n    </linearGradient>\n    "}
+{"t":30.54,"c":"<!-- Cup Inner Shadow -->\n    <radialGradient id=\"cupShadow\" cx=\"50%\" cy=\"75%\""}
+{"t":30.761,"c":" r=\"65%\">\n      <stop offset=\"0%\" stop-color=\"#170003\" stop-opacity"}
+{"t":30.96,"c":"=\"0.88\"/>\n      <stop offset=\"45%\" stop-color=\"#36010"}
+{"t":31.167,"c":"8\" stop-opacity=\"0.55\"/>\n      <stop offset=\"80%\" stop-color=\"#"}
+{"t":31.387,"c":"5e0310\" stop-opacity=\"0.15\"/>\n      <stop offset=\"100%\" stop-"}
+{"t":31.585,"c":"color=\"#5e0310\" stop-opacity=\"0\"/>\n    </radialGradient>\n\n    <!--"}
+{"t":31.794,"c":" Dewdrop Gradients -->\n    <radialGradient id=\"dewBody\" cx=\"35%\" cy=\"30"}
+{"t":31.991,"c":"%\" r=\"70%\">\n      <stop offset=\"0%\" stop-color=\"#240106"}
+{"t":32.186,"c":"\" stop-opacity=\"0.58\"/>\n      <stop offset=\"42%\" stop-color=\"#7"}
+{"t":32.399,"c":"a0918\" stop-opacity=\"0.22\"/>\n      <stop offset=\"72%\" stop-color"}
+{"t":32.638,"c":"=\"#ff4d60\" stop-opacity=\"0.38\"/>\n      <stop offset=\"88%\" stop-color=\"#"}
+{"t":32.853,"c":"ff9ea8\" stop-opacity=\"0.72\"/>\n      <stop offset=\"100%\" stop-"}
+{"t":33.074,"c":"color=\"#ffffff\" stop-opacity=\"0.45\"/>\n    </radialGradient>\n    <radialGradient id=\"dew"}
+{"t":33.286,"c":"LeafBody\" cx=\"35%\" cy=\"30%\" r=\"70%\">\n      <stop offset=\"0%\""}
+{"t":33.487,"c":" stop-color=\"#0d1a07\" stop-opacity=\"0.55\"/>\n      <stop"}
+{"t":33.752,"c":" offset=\"45%\" stop-color=\"#2c4a16\" stop-opacity=\"0.2\"/>\n      <stop offset=\"7"}
+{"t":33.998,"c":"5%\" stop-color=\"#99c75a\" stop-opacity=\"0.45\"/>\n      <stop offset=\"90%\""}
+{"t":34.21,"c":" stop-color=\"#d7f2a7\" stop-opacity=\"0.78\"/>\n      <stop offset=\""}
+{"t":34.406,"c":"100%\" stop-color=\"#ffffff\" stop-opacity=\"0.5\"/>\n    </radialGradient>"}
+{"t":34.612,"c":"\n    <radialGradient id=\"dewCaustic\" cx=\"72%\" cy=\"74%\" r=\"40"}
+{"t":34.809,"c":"%\">\n      <stop offset=\"0%\" stop-color=\"#ffd4d9\" stop-opacity=\"0."}
+{"t":35.04,"c":"9\"/>\n      <stop offset=\"50%\" stop-color=\"#ff6b7a\" stop-opacity=\"0.4"}
+{"t":35.253,"c":"5\"/>\n      <stop offset=\"100%\" stop-color=\"#ff3b4d\" stop-opacity=\""}
+{"t":35.449,"c":"0\"/>\n    </radialGradient>\n    <radialGradient id=\"vignette\" cx=\"50%\" cy"}
+{"t":35.705,"c":"=\"46%\" r=\"65%\">\n      <stop offset=\"55%\" stop-color=\"#000000\" stop-"}
+{"t":35.96,"c":"opacity=\"0\"/>\n      <stop offset=\"85%\" stop-color=\"#050806\" stop-opacity=\"0.3"}
+{"t":36.21,"c":"5\"/>\n      <stop offset=\"100%\" stop-color=\"#020403\" stop-opacity=\"0.7"}
+{"t":36.404,"c":"2\"/>\n    </radialGradient>\n  </defs>\n\n  <!-- LAYER 1: OUT-OF-"}
+{"t":36.627,"c":"FOCUS MACRO BACKGROUND -->\n  <g id=\"layer-bg\">\n    <rect width=\"1024\" height=\""}
+{"t":36.84,"c":"1024\" fill=\"url(#bgMain)\"/>\n    <!-- Soft blurred foliage patches -->\n    <g filter=\""}
+{"t":37.048,"c":"url(#bgBlur)\">\n      <ellipse cx=\"180\" cy=\"180\" rx=\"2"}
+{"t":37.234,"c":"20\" ry=\"170\" fill=\"#465e32\" opacity=\"0.45"}
+{"t":37.45,"c":"\"/>\n      <ellipse cx=\"860\" cy=\"210\" rx=\"210\" ry=\"1"}
+{"t":37.663,"c":"60\" fill=\"#213324\" opacity=\"0.5\"/>\n      <ellipse cx=\"14"}
+{"t":37.864,"c":"0\" cy=\"820\" rx=\"240\" ry=\"180\" fill=\"#1b"}
+{"t":38.065,"c":"2b18\" opacity=\"0.55\"/>\n      <ellipse cx=\"870\" cy=\"8"}
+{"t":38.321,"c":"50\" rx=\"260\" ry=\"200\" fill=\"#17292e\" opacity=\"0.45\"/>"}
+{"t":38.526,"c":"\n      <circle cx=\"310\" cy=\"110\" r=\"110\" fill=\"#8"}
+{"t":38.751,"c":"99e56\" opacity=\"0.22\"/>\n      <circle cx=\"760\" cy=\"3"}
+{"t":38.942,"c":"90\" r=\"130\" fill=\"#3a1c20\" opacity=\"0.24"}
+{"t":39.153,"c":"\"/>\n      <circle cx=\"240\" cy=\"480\" r=\"120\" fill=\"#3"}
+{"t":39.357,"c":"54d27\" opacity=\"0.3\"/>\n      <circle cx=\"620\" cy=\"1"}
+{"t":39.614,"c":"20\" r=\"95\" fill=\"#5e7540\" opacity=\"0.2\"/>\n    </g>\n    <!--"}
+{"t":39.81,"c":" Bokeh light circles -->\n    <g filter=\"url(#bokehBlur)\">\n      <circle cx=\"15"}
+{"t":40.032,"c":"5\" cy=\"135\" r=\"52\" fill=\"#d9e6a8\" opacity=\"0.1"}
+{"t":40.238,"c":"6\"/>\n      <circle cx=\"245\" cy=\"88\" r=\"34\" fill=\"#eef"}
+{"t":40.436,"c":"5c6\" opacity=\"0.18\"/>\n      <circle cx=\"95\" cy=\"26"}
+{"t":40.656,"c":"0\" r=\"42\" fill=\"#a8bd73\" opacity=\"0.13\"/>\n      <circle cx"}
+{"t":40.91,"c":"=\"330\" cy=\"175\" r=\"28\" fill=\"#c7d98c\" opacity=\"0.14"}
+{"t":41.111,"c":"\"/>\n      <circle cx=\"790\" cy=\"145\" r=\"46\" fill=\"#"}
+{"t":41.331,"c":"7aa18c\" opacity=\"0.1\"/>\n      <circle cx=\"885\" cy=\"275"}
+{"t":41.574,"c":"\" r=\"36\" fill=\"#63878c\" opacity=\"0.11\"/>\n      <circle cx=\"1"}
+{"t":41.81,"c":"40\" cy=\"590\" r=\"58\" fill=\"#758f4c\" opacity=\"0.11"}
+{"t":42.008,"c":"\"/>\n      <circle cx=\"880\" cy=\"540\" r=\"48\" fill=\"#"}
+{"t":42.219,"c":"4d6e6e\" opacity=\"0.1\"/>\n      <circle cx=\"745\" cy=\"8"}
+{"t":42.449,"c":"95\" r=\"64\" fill=\"#4f6e5c\" opacity=\"0.1\"/>\n      <circle cx"}
+{"t":42.672,"c":"=\"215\" cy=\"910\" r=\"50\" fill=\"#5c733d\" opacity=\""}
+{"t":42.922,"c":"0.12\"/>\n      <circle cx=\"430\" cy=\"85\" r=\"22\" fill"}
+{"t":43.14,"c":"=\"#e6edb4\" opacity=\"0.13\"/>\n      <circle cx=\"680\" cy=\"220\" r"}
+{"t":43.35,"c":"=\"30\" fill=\"#8fa86a\" opacity=\"0.09\"/>\n      <circle cx=\""}
+{"t":43.588,"c":"920\" cy=\"720\" r=\"38\" fill=\"#587c82\" opacity=\"0.1"}
+{"t":43.815,"c":"\"/>\n      <circle cx=\"80\" cy=\"430\" r=\"26\" fill=\"#9ab366\""}
+{"t":44.062,"c":" opacity=\"0.12\"/>\n    </g>\n    <rect width=\"1024\" height=\"1024\""}
+{"t":44.259,"c":" fill=\"url(#warmLight)\"/>\n    <rect width=\"1024\" height=\"1024"}
+{"t":44.46,"c":"\" fill=\"url(#coolFill)\"/>\n  </g>\n\n  <!-- LAYER 2: SOFT CONTACT & DEPTH"}
+{"t":44.689,"c":" SHADOWS -->\n  <g id=\"layer-shadows\" filter=\"url(#bgBlur)\">\n    <ellipse cx=\"52"}
+{"t":44.901,"c":"5\" cy=\"500\" rx=\"275\" ry=\"260\" fill=\"#0902"}
+{"t":45.099,"c":"04\" opacity=\"0.58\"/>\n    <ellipse cx=\"360\" cy=\"75"}
+{"t":45.335,"c":"5\" rx=\"185\" ry=\"75\" transform=\"rotate(-14 360 755)\""}
+{"t":45.527,"c":" fill=\"#060c05\" opacity=\"0.55\"/>\n    <ellipse cx=\"69"}
+{"t":45.759,"c":"0\" cy=\"745\" rx=\"190\" ry=\"75\" transform=\"rotate(16 69"}
+{"t":45.953,"c":"0 745)\" fill=\"#050b07\" opacity=\"0.55\"/>\n  "}
+{"t":46.15,"c":"</g>\n\n  <!-- LAYER 3: STEM, SEPALS, AND TWO GREEN LEAVES -->\n  <"}
+{"t":46.368,"c":"g id=\"layer-foliage\">\n    <!-- Main Stem -->\n    <path d=\"M494,"}
+{"t":46.575,"c":"615 C490,715 482,840 468,1"}
+{"t":46.781,"c":"024 L506,1024 C516,845 524"}
+{"t":47.015,"c":",720 532,615 Z\" fill=\"url(#stemGrad)\"/>\n    <!-- Stem sunlit highlight & right"}
+{"t":47.237,"c":" rim -->\n    <path d=\"M497,620 C493,720 485"}
+{"t":47.445,"c":",845 473,1024 L481,1024 C49"}
+{"t":47.691,"c":"2,845 500,720 503,620 Z\" fill=\"#a2c46"}
+{"t":47.937,"c":"2\" opacity=\"0.38\" filter=\"url(#microBlur)\"/>\n    <path d=\"M525,620"}
+{"t":48.166,"c":" C518,720 510,845 500,1024 L50"}
+{"t":48.422,"c":"5,1024 C515,845 523,720 530,620 Z"}
+{"t":48.619,"c":"\" fill=\"#6b9470\" opacity=\"0.22\"/>\n    <!-- Thorns on stem"}
+{"t":48.874,"c":" -->\n    <path d=\"M487,785 C474,784 464,778"}
+{"t":49.075,"c":" 458,770 C467,782 474,793"}
+{"t":49.33,"c":" 485,808 Z\" fill=\"#4f3322\"/>\n    <path d=\"M486,7"}
+{"t":49.545,"c":"87 C475,785 466,779 460,77"}
+{"t":49.738,"c":"2 C469,781 477,788 485,797"}
+{"t":49.935,"c":" Z\" fill=\"#8f5d3e\" opacity=\"0.6\"/>\n    <path d=\"M"}
+{"t":50.132,"c":"518,865 C532,866 544,872 "}
+{"t":50.343,"c":"552,882 C540,874 528,874 "}
+{"t":50.558,"c":"516,888 Z\" fill=\"#3b2316\"/>\n    <path d=\"M4"}
+{"t":50.793,"c":"79,925 C467,926 456,920 448,912"}
+{"t":51.03,"c":" C458,925 466,936 477,950 Z\" fill=\"#4"}
+{"t":51.247,"c":"72d1d\"/>\n\n    <!-- LEFT GREEN LEAF (sunlit, detailed veins, serrated edge) -->\n    <"}
+{"t":51.489,"c":"g id=\"leaf-left\">\n      <!-- Petiole / leaf stalk -->\n      <path d=\"M492,722"}
+{"t":51.689,"c":" C462,728 435,734 405,742"}
+{"t":51.916,"c":" L408,751 C438,742 465,736 493"}
+{"t":52.158,"c":",733 Z\" fill=\"#4c6e26\"/>\n      <!-- Upper-half of left leaf (brighter, catching"}
+{"t":52.353,"c":" upper-left light) -->\n      <path d=\"M412,744 C388"}
+{"t":52.593,"c":",708 355,686 324,678 L314,685 L"}
+{"t":52.813,"c":"296,675 L288,683 L266,677 L260"}
+{"t":53.027,"c":",687 L238,686 L234,697 L212,7"}
+{"t":53.234,"c":"02 L211,713 L188,724 L190,73"}
+{"t":53.43,"c":"5 L165,752 C215,755 295,75"}
+{"t":53.628,"c":"2 412,744 Z\" fill=\"url(#leafLeftTop)\"/>\n      <!-- Lower-"}
+{"t":53.883,"c":"half of left leaf (shaded fold) -->\n      <path d=\"M412,744 C295,752"}
+{"t":54.08,"c":" 215,755 165,752 L182,765"}
+{"t":54.294,"c":" L178,775 L202,784 L200,795 L2"}
+{"t":54.536,"c":"26,801 L226,812 L254,813 L257,82"}
+{"t":54.758,"c":"2 L286,818 L292,825 L322,81"}
+{"t":54.952,"c":"4 L331,819 L360,801 C385,786 4"}
+{"t":55.199,"c":"02,766 412,744 Z\" fill=\"url(#leafLeftBot)\"/>\n      <!-- Subtle specular sheen"}
+{"t":55.413,"c":" on upper leaf surface -->\n      <path d=\"M368,706 C322,69"}
+{"t":55.613,"c":"2 268,696 218,722 C264,71"}
+{"t":55.825,"c":"5 316,716 368,728 Z\" fill=\"#b4d97"}
+{"t":56.072,"c":"3\" opacity=\"0.18\" filter=\"url(#softBlur)\"/>\n      <!-- Midrib vein -->\n      <path d=\"M"}
+{"t":56.277,"c":"412,744 C340,747 252,750 1"}
+{"t":56.474,"c":"72,752\" fill=\"none\" stroke=\"#8ab04b\" stroke-width=\"3"}
+{"t":56.729,"c":".2\" stroke-linecap=\"round\"/>\n      <path d=\"M412,746 C340,749"}
+{"t":56.952,"c":" 252,752 172,753\" fill=\"none\" stroke=\"#1e33"}
+{"t":57.156,"c":"0e\" stroke-width=\"1.4\" opacity=\"0.7\"/>\n      <!-- Lateral veins (upper"}
+{"t":57.364,"c":" half) -->\n      <g fill=\"none\" stroke=\"#7da340\" stroke-width=\"1.4"}
+{"t":57.561,"c":"\" opacity=\"0.65\" stroke-linecap=\"round\">\n        <path d=\"M380"}
+{"t":57.79,"c":",745 C365,722 346,702 325,688"}
+{"t":58.132,"c":"\"/>\n        <path d=\"M350,746 C334,721 312,701"}
+{"t":58.248,"c":" 290,686\"/>\n        <path d=\"M318,747 C"}
+{"t":58.498,"c":"302,723 280,704 256,692\"/>\n        <path d=\"M"}
+{"t":58.743,"c":"286,748 C270,727 248,712 22"}
+{"t":58.913,"c":"4,704\"/>\n        <path d=\"M252,749 C238"}
+{"t":59.137,"c":",732 220,722 198,720\"/>\n        <path d=\""}
+{"t":59.354,"c":"M218,750 C206,740 194,734 17"}
+{"t":59.561,"c":"8,736\"/>\n      </g>\n      <!-- Lateral veins (lower half) -->\n      <"}
+{"t":59.788,"c":"g fill=\"none\" stroke=\"#4f7325\" stroke-width=\"1.3\" opacity=\"0.65\""}
+{"t":60.043,"c":" stroke-linecap=\"round\">\n        <path d=\"M378,746 C362,768 34"}
+{"t":60.241,"c":"5,786 325,802\"/>\n        <path d=\"M346"}
+{"t":60.462,"c":",747 C330,770 310,790 288,80"}
+{"t":60.718,"c":"8\"/>\n        <path d=\"M312,748 C295,771 275,79"}
+{"t":61.066,"c":"2 252,806\"/>\n        <path d=\"M278,749"}
+{"t":61.119,"c":" C262,770 242,786 220,795"}
+{"t":61.346,"c":"\"/>\n        <path d=\"M244,750 C230,766 214"}
+{"t":61.576,"c":",776 196,780\"/>\n        <path d=\"M210,751 C1"}
+{"t":61.82,"c":"98,760 188,765 176,766\"/>\n      </g>\n      "}
+{"t":62.06,"c":"<!-- Cast shadow from rose onto left leaf base -->\n      <path d=\"M412,744 C385"}
+{"t":62.285,"c":",708 355,688 326,680 C340,715"}
+{"t":62.513,"c":" 352,755 362,798 C388,782 404"}
+{"t":62.937,"c":",764 412,744 Z\" fill=\"#0d1706\" opacity=\"0.42"}
+{"t":63.114,"c":"\" filter=\"url(#softBlur)\"/>\n    </g>\n\n    <!-- RIGHT GREEN LEAF (angled, cool rim light, rose"}
+{"t":63.178,"c":" shadow) -->\n    <g id=\"leaf-right\">\n      <!-- Petiole -->\n      <path d=\""}
+{"t":63.374,"c":"M522,748 C552,746 580,748"}
+{"t":63.572,"c":" 612,754 L610,763 C578,758"}
+{"t":63.77,"c":" 550,756 520,758 Z\" fill=\"#2f4a"}
+{"t":64.024,"c":"18\"/>\n      <!-- Upper-half of right leaf -->\n      <path d=\"M606,755 C634"}
+{"t":64.245,"c":",714 670,688 706,676 L716,68"}
+{"t":64.453,"c":"3 L736,672 L744,681 L766,674"}
+{"t":64.65,"c":" L773,685 L796,683 L800,695"}
+{"t":64.88,"c":" L824,699 L825,712 L848,722 L846"}
+{"t":65.076,"c":",734 L872,752 C818,758 730"}
+{"t":65.324,"c":",758 606,755 Z\" fill=\"url(#leafRightTop)\"/>\n      <!-- Lower-half of right"}
+{"t":65.521,"c":" leaf -->\n      <path d=\"M606,755 C730,758"}
+{"t":65.752,"c":" 818,758 872,752 L852,768 L856"}
+{"t":65.949,"c":",778 L830,789 L832,800 L804"}
+{"t":66.152,"c":",807 L802,818 L774,820 L770"}
+{"t":66.392,"c":",830 L738,826 L732,834 L700,822 L6"}
+{"t":66.623,"c":"90,828 L658,808 C632,792 616,7"}
+{"t":67.201,"c":"74 606,755 Z\" fill=\"url(#leafRightBot)\"/>\n      <!-- Cool rim highlight"}
+{"t":67.216,"c":" on right outer edge -->\n      <path d=\"M744,681 C782,6"}
+{"t":67.273,"c":"84 824,704 868,750 C835,716 "}
+{"t":67.513,"c":"792,692 744,681 Z\" fill=\"#8cc296\" opacity=\"0.2"}
+{"t":67.71,"c":"8\" filter=\"url(#microBlur)\"/>\n      <!-- Midrib -->\n      <path d=\"M60"}
+{"t":67.914,"c":"6,755 C684,757 776,756 864"}
+{"t":68.112,"c":",752\" fill=\"none\" stroke=\"#648a34\" stroke-width=\"3\""}
+{"t":68.309,"c":" stroke-linecap=\"round\"/>\n      <path d=\"M606,757 C684"}
+{"t":68.54,"c":",759 776,758 864,754\" fill=\"none\" stroke=\"#1"}
+{"t":68.765,"c":"32109\" stroke-width=\"1.4\" opacity=\"0.75\"/>\n      <!-- Lateral veins -->"}
+{"t":68.959,"c":"\n      <g fill=\"none\" stroke=\"#5d8230\" stroke-width=\"1.3"}
+{"t":69.158,"c":"5\" opacity=\"0.6\" stroke-linecap=\"round\">\n        <path d=\"M640"}
+{"t":69.404,"c":",756 C656,728 678,704 702,686\"/>\n"}
+{"t":69.643,"c":"        <path d=\"M674,756 C692,728 716,704"}
+{"t":69.841,"c":" 740,686\"/>\n        <path d=\"M708,756 C"}
+{"t":70.063,"c":"726,729 750,708 775,692\"/>\n        <"}
+{"t":70.508,"c":"path d=\"M744,756 C762,733 785,716"}
+{"t":70.51,"c":" 810,705\"/>\n        <path d=\"M780,755 C7"}
+{"t":70.737,"c":"96,738 815,726 838,722\"/>\n        <path d=\"M"}
+{"t":70.996,"c":"816,754 C828,743 842,738 858,73"}
+{"t":71.336,"c":"8\"/>\n      </g>\n      <g fill=\"none\" stroke=\"#3c591c\" stroke-width=\"1.2"}
+{"t":71.45,"c":"5\" opacity=\"0.6\" stroke-linecap=\"round\">\n        <path d=\"M644"}
+{"t":71.766,"c":",757 C662,780 682,798 704,812"}
+{"t":71.88,"c":"\"/>\n        <path d=\"M680,757 C698,782 72"}
+{"t":72.119,"c":"0,802 744,818\"/>\n        <path d=\"M716,757 C"}
+{"t":72.315,"c":"734,782 756,802 780,814\"/>"}
+{"t":72.513,"c":"\n        <path d=\"M752,756 C770,778 7"}
+{"t":72.762,"c":"90,794 812,802\"/>\n        <path d=\"M788,755"}
+{"t":72.986,"c":" C804,772 820,782 840,786\"/>\n      "}
+{"t":73.205,"c":"</g>\n      <!-- Cast shadow from rose bloom -->\n      <path d=\"M606,755 C6"}
+{"t":73.442,"c":"36,712 672,688 710,676 C694,71"}
+{"t":73.705,"c":"8 680,762 666,812 C636,794 618,7"}
+{"t":73.91,"c":"75 606,755 Z\" fill=\"#081205\" opacity=\"0"}
+{"t":74.108,"c":".48\" filter=\"url(#softBlur)\"/>\n    </g>\n\n    <!-- Sepals peeking beneath the rose -->"}
+{"t":74.307,"c":"\n    <g id=\"sepals\">\n      <path d=\"M475,610 C"}
+{"t":74.523,"c":"442,638 408,656 368,662 C40"}
+{"t":74.771,"c":"6,668 446,662 485,638 Z\" fill=\"url(#sepalGrad)\"/>"}
+{"t":75.014,"c":"\n      <path d=\"M548,608 C584,634 622,652"}
+{"t":75.268,"c":" 664,655 C626,664 584,660 542,63"}
+{"t":75.467,"c":"6 Z\" fill=\"url(#sepalGrad)\"/>\n      <path d=\"M502,620"}
+{"t":75.721,"c":" C495,656 485,686 472,714 C495,69"}
+{"t":75.921,"c":"2 512,664 522,625 Z\" fill=\"url(#sepal"}
+{"t":76.156,"c":"Grad)\"/>\n    </g>\n  </g>\n\n  <!-- LAYER 4: THE PHOTOREALISTIC RED ROSE IN FULL BLOOM"}
+{"t":76.354,"c":" -->\n  <g id=\"layer-rose\" filter=\"url(#velvetGrain)\">\n\n    <!-- RING "}
+{"t":76.61,"c":"1: OUTERMOST REFLEXED PETALS (8 large petals) -->\n    <g id=\"ring-1\">\n      <!-- Outer Top-"}
+{"t":76.806,"c":"Left -->\n      <path d=\"M465,335 C380,220"}
+{"t":77.036,"c":" 265,245 250,340 C238,415 310"}
+{"t":77.277,"c":",485 425,475 Z\" fill=\"url(#petalSunlit)\"/>\n      <path d=\"M"}
+{"t":77.473,"c":"465,335 C380,220 265,245 "}
+{"t":77.68,"c":"250,340 C272,272 365,248 4"}
+{"t":77.876,"c":"55,332 Z\" fill=\"url(#petalRimWarm)\"/>\n      <path d=\"M4"}
+{"t":78.108,"c":"30,455 C355,445 305,395 288,3"}
+{"t":78.338,"c":"35\" fill=\"none\" stroke=\"#ff7a85\" stroke-width=\"1.2\" opacity=\"0.2"}
+{"t":78.698,"c":"2\"/>\n      <!-- Outer Top -->\n      <path d=\"M420,310 C43"}
+{"t":78.741,"c":"5,175 565,155 628,242 C67"}
+{"t":79.339,"c":"5,308 610,400 490,395 Z\" fill=\""}
+{"t":79.34,"c":"url(#petalSunlit)\"/>\n      <path d=\"M420,310 C435,175 "}
+{"t":79.431,"c":"565,155 628,242 C572,180 462,19"}
+{"t":79.67,"c":"5 432,308 Z\" fill=\"url(#petalRimWarm)\"/>\n      <!-- Outer Top-Right -->\n      "}
+{"t":79.915,"c":"<path d=\"M565,320 C675,215 785,265 7"}
+{"t":80.121,"c":"80,368 C776,450 685,505 57"}
+{"t":80.318,"c":"0,475 Z\" fill=\"url(#petalMid)\"/>\n      <path d=\"M565"}
+{"t":80.517,"c":",320 C675,215 785,265 780"}
+{"t":80.751,"c":",368 C768,288 672,240 572,324"}
+{"t":80.943,"c":" Z\" fill=\"url(#petalRimCool)\"/>\n      <!-- Outer Right -->\n      <path d=\"M5"}
+{"t":81.157,"c":"95,435 C740,390 820,475 780"}
+{"t":81.38,"c":",572 C742,662 622,660 545,57"}
+{"t":81.58,"c":"5 Z\" fill=\"url(#petalShade)\"/>\n      <path d=\"M595,435"}
+{"t":81.776,"c":" C740,390 820,475 780,572"}
+{"t":81.973,"c":" C795,492 728,418 602,442"}
+{"t":82.169,"c":" Z\" fill=\"url(#petalRimCool)\"/>\n      <!-- Outer Bottom-Right -->\n      <path d=\""}
+{"t":82.4,"c":"M555,515 C680,555 715,675 630"}
+{"t":82.599,"c":",722 C548,768 452,705 460"}
+{"t":82.805,"c":",590 Z\" fill=\"url(#petalShade)\"/>\n      <path d=\"M680,6"}
+{"t":83.016,"c":"55 C648,712 565,738 498,700"}
+{"t":83.239,"c":" C562,722 638,700 680,655 Z\" fill"}
+{"t":83.438,"c":"=\"url(#petalRimCool)\" opacity=\"0.6\"/>\n      <!-- Outer Bottom -->\n      <path d"}
+{"t":83.681,"c":"=\"M485,540 C545,675 460,765 36"}
+{"t":83.864,"c":"5,725 C282,690 278,582 38"}
+{"t":84.071,"c":"0,520 Z\" fill=\"url(#petalMid)\"/>\n      <path d=\"M365,"}
+{"t":84.306,"c":"725 C305,692 292,612 355,548 C"}
+{"t":84.498,"c":"312,612 325,682 375,716 Z"}
+{"t":84.745,"c":"\" fill=\"url(#petalRimWarm)\" opacity=\"0.45\"/>\n      <!-- Outer Bottom-Left -->\n      <path d=\""}
+{"t":84.975,"c":"M425,495 C305,595 210,555 215"}
+{"t":85.172,"c":",455 C220,365 320,335 435"}
+{"t":85.41,"c":",415 Z\" fill=\"url(#petalSunlit)\"/>\n      <path d=\"M215,455 C"}
+{"t":85.633,"c":"220,378 302,350 402,400 C312"}
+{"t":85.83,"c":",366 238,395 224,462 Z\" fill=\""}
+{"t":86.029,"c":"url(#petalRimWarm)\" opacity=\"0.7\"/>\n      <!-- Outer Left -->\n      <path d=\""}
+{"t":86.273,"c":"M430,395 C300,340 225,415 245,5"}
+{"t":86.479,"c":"05 C265,590 368,605 462,53"}
+{"t":86.688,"c":"0 Z\" fill=\"url(#petalMid)\"/>\n      <path d=\"M245,505 C"}
+{"t":86.899,"c":"235,432 295,368 405,398 C31"}
+{"t":87.106,"c":"0,382 255,435 256,502 Z\" fill=\""}
+{"t":87.303,"c":"url(#petalRimWarm)\" opacity=\"0.55\"/>\n    </g>\n\n    <!-- Soft ambient occlusion"}
+{"t":87.5,"c":" shadow between Ring 1 and Ring 2 -->\n    <ellipse cx=\"512\" cy=\"46"}
+{"t":87.756,"c":"5\" rx=\"205\" ry=\"195\" fill=\"url(#cupShadow)\" filter=\"url(#medBlur)\"/>\n\n    <!--"}
+{"t":88.002,"c":" RING 2: LARGE FULL OUTER-MID PETALS (9 petals) -->\n    <g id=\"ring-2\">\n      <!-- R"}
+{"t":88.236,"c":"2 Top-Left -->\n      <path d=\"M485,355 C415,245 "}
+{"t":88.445,"c":"305,275 305,368 C305,442 38"}
+{"t":88.686,"c":"2,495 478,468 Z\" fill=\"url(#petalSunlit)\"/>\n      <path d=\""}
+{"t":88.881,"c":"M485,355 C415,245 305,275"}
+{"t":89.104,"c":" 305,368 C322,295 410,268 48"}
+{"t":89.303,"c":"0,352 Z\" fill=\"url(#petalRimWarm)\"/>\n      <!-- R2 Top -->\n      "}
+{"t":89.549,"c":"<path d=\"M450,335 C475,212 595,205 6"}
+{"t":89.747,"c":"32,292 C662,362 595,435 4"}
+{"t":89.993,"c":"95,418 Z\" fill=\"url(#petalSunlit)\"/>\n      <path d=\"M450,335"}
+{"t":90.194,"c":" C475,212 595,205 632,292"}
+{"t":90.446,"c":" C588,225 490,232 458,332 Z\" fill=\"url(#petal"}
+{"t":90.642,"c":"RimWarm)\"/>\n      <!-- R2 Top-Right -->\n      <path d=\"M555,3"}
+{"t":90.934,"c":"45 C655,260 742,315 728,408 C715"}
+{"t":91.142,"c":",485 628,522 540,480 Z\" fill=\"url(#petalMid"}
+{"t":91.447,"c":")\"/>\n      <path d=\"M555,345 C655,260 "}
+{"t":91.53,"c":"742,315 728,408 C725,332 65"}
+{"t":91.727,"c":"2,282 562,348 Z\" fill=\"url(#petalRimCool)\"/>\n"}
+{"t":91.924,"c":"      <!-- R2 Right -->\n      <path d=\"M578,438 C698"}
+{"t":92.157,"c":",415 758,495 712,578 C668,655"}
+{"t":92.354,"c":" 568,645 515,560 Z\" fill=\"url(#petalShade"}
+{"t":92.55,"c":")\"/>\n      <path d=\"M578,438 C698,415 "}
+{"t":92.766,"c":"758,495 712,578 C734,508 68"}
+{"t":93.042,"c":"8,438 584,445 Z\" fill=\"url(#petalRimCool)\"/>\n      <!-- R2 Bottom"}
+{"t":93.202,"c":"-Right -->\n      <path d=\"M538,505 C640,54"}
+{"t":93.438,"c":"8 655,652 575,688 C498,722 425"}
+{"t":93.669,"c":",658 448,562 Z\" fill=\"url(#petalShade)\"/>\n      <path d=\"M"}
+{"t":93.875,"c":"622,625 C592,678 518,698 4"}
+{"t":94.113,"c":"65,658 C518,682 585,668 622,62"}
+{"t":94.311,"c":"5 Z\" fill=\"url(#petalRimCool)\" opacity=\"0.5\"/>\n      <!-- R2 Bottom -->"}
+{"t":94.54,"c":"\n      <path d=\"M485,522 C522,638 438,7"}
+{"t":94.746,"c":"12 358,672 C288,638 298,54"}
+{"t":95.003,"c":"2 392,495 Z\" fill=\"url(#petalMid)\"/>\n      <path d=\"M358,67"}
+{"t":95.241,"c":"2 C308,642 308,568 372,515 C325"}
+{"t":95.47,"c":",568 328,635 368,664 Z\" fill=\"url(#petalRim"}
+{"t":95.735,"c":"Warm)\" opacity=\"0.45\"/>\n      <!-- R2 Bottom-Left -->\n      <path d=\"M438,48"}
+{"t":95.922,"c":"8 C332,568 258,525 272,43"}
+{"t":96.129,"c":"8 C285,362 372,345 458,418"}
+{"t":96.326,"c":" Z\" fill=\"url(#petalSunlit)\"/>\n      <path d=\"M272,438"}
+{"t":96.523,"c":" C285,375 358,360 438,410"}
+{"t":96.72,"c":" C364,375 298,392 282,444"}
+{"t":96.976,"c":" Z\" fill=\"url(#petalRimWarm)\" opacity=\"0.72\"/>\n      <!-- R2 Left-Mid -->\n      <path d"}
+{"t":97.172,"c":"=\"M448,408 C345,358 282,41"}
+{"t":97.404,"c":"8 302,495 C322,568 408,582 48"}
+{"t":97.649,"c":"0,515 Z\" fill=\"url(#petalMid)\"/>\n      <path d=\"M302,495 C2"}
+{"t":97.891,"c":"92,432 342,380 432,408 C355,3"}
+{"t":98.139,"c":"94 308,438 312,492 Z\" fill=\"url(#petalRimWarm)\" opacity=\""}
+{"t":98.358,"c":"0.55\"/>\n    </g>\n\n    <!-- Cup shadow between Ring 2 and Ring 3 -->\n    <ellipse"}
+{"t":98.596,"c":" cx=\"512\" cy=\"458\" rx=\"168\" ry=\"158\" fill=\"url(#cup"}
+{"t":98.851,"c":"Shadow)\" filter=\"url(#medBlur)\"/>\n\n    <!-- RING 3: CUPPING MID PETALS (8 petals) -->\n    <g id"}
+{"t":99.05,"c":"=\"ring-3\">\n      <!-- R3 Top-Left -->\n      <path d=\"M495"}
+{"t":99.263,"c":",375 C442,282 348,308 352,3"}
+{"t":99.508,"c":"88 C355,452 422,492 498,465 Z\" fill=\""}
+{"t":99.707,"c":"url(#petalSunlit)\"/>\n      <path d=\"M495,375 C442"}
+{"t":99.904,"c":",282 348,308 352,388 C366"}
+{"t":100.1,"c":",326 438,304 492,372 Z\" fill=\""}
+{"t":100.299,"c":"url(#petalRimWarm)\"/>\n      <!-- R3 Top -->\n      <path d=\"M468,"}
+{"t":100.495,"c":"358 C495,255 595,252 622,"}
+{"t":100.75,"c":"328 C642,388 582,445 502,428 Z\" fill=\""}
+{"t":100.951,"c":"url(#petalSunlit)\"/>\n      <path d=\"M468,358 C495"}
+{"t":101.145,"c":",255 595,252 622,328 C586"}
+{"t":101.378,"c":",272 505,274 475,356 Z\" fill=\"url(#petalRim"}
+{"t":101.586,"c":"Warm)\"/>\n      <!-- R3 Top-Right -->\n      <path d=\"M548,36"}
+{"t":101.77,"c":"8 C632,302 702,352 685,43"}
+{"t":101.968,"c":"2 C670,498 595,522 528,48"}
+{"t":102.166,"c":"2 Z\" fill=\"url(#petalMid)\"/>\n      <path d=\"M548,368"}
+{"t":102.364,"c":" C632,302 702,352 685,432"}
+{"t":102.619,"c":" C682,366 628,322 554,370 Z\" fill=\"url(#petal"}
+{"t":102.816,"c":"RimCool)\"/>\n      <!-- R3 Right -->\n      <path d=\"M565,445"}
+{"t":103.015,"c":" C662,432 705,502 662,568"}
+{"t":103.212,"c":" C622,628 538,615 500,542"}
+{"t":103.412,"c":" Z\" fill=\"url(#petalShade)\"/>\n      <path d=\"M565,445 C"}
+{"t":103.607,"c":"662,432 705,502 662,568 C"}
+{"t":103.818,"c":"682,510 648,452 570,450 Z\" fill"}
+{"t":104.02,"c":"=\"url(#petalRimCool)\"/>\n      <!-- R3 Bottom-Right -->\n      <path d=\"M5"}
+{"t":104.231,"c":"28,498 C608,538 612,622 542"}
+{"t":104.427,"c":",648 C478,672 422,615 448"}
+{"t":104.626,"c":",538 Z\" fill=\"url(#petalMid)\"/>\n      <!-- R3 Bottom -->\n      <path"}
+{"t":104.831,"c":" d=\"M482,508 C508,602 435,65"}
+{"t":105.037,"c":"8 372,622 C318,590 332,512"}
+{"t":105.234,"c":" 408,478 Z\" fill=\"url(#petalMid)\"/>\n      <path d=\"M"}
+{"t":105.449,"c":"372,622 C332,595 338,535 39"}
+{"t":105.678,"c":"2,492 C352,535 352,590 382,61"}
+{"t":105.876,"c":"5 Z\" fill=\"url(#petalRimWarm)\" opacity=\"0.5\"/>\n      <!-- R3 Bottom-"}
+{"t":106.097,"c":"Left -->\n      <path d=\"M448,478 C365,538 30"}
+{"t":106.352,"c":"8,498 325,428 C340,368 412,358 4"}
+{"t":106.593,"c":"75,422 Z\" fill=\"url(#petalSunlit)\"/>\n      <path d=\"M325,42"}
+{"t":106.788,"c":"8 C338,378 398,370 462,41"}
+{"t":107.029,"c":"6 C402,382 348,392 334,434 Z\" fill=\""}
+{"t":107.225,"c":"url(#petalRimWarm)\" opacity=\"0.75\"/>\n      <!-- R3 Left -->\n      <path"}
+{"t":107.422,"c":" d=\"M458,418 C378,378 332,4"}
+{"t":107.663,"c":"25 348,488 C365,548 432,558 49"}
+{"t":107.875,"c":"2,502 Z\" fill=\"url(#petalMid)\"/>\n    </g>\n\n    <!-- Deep inner shadow before"}
+{"t":108.079,"c":" Ring 4 -->\n    <ellipse cx=\"510\" cy=\"454\" rx=\"130"}
+{"t":108.32,"c":"\" ry=\"122\" fill=\"url(#cupShadow)\" filter=\"url(#softBlur)\"/>\n\n    <!-- RING 4: INNER"}
+{"t":108.516,"c":"-MID CURLING PETALS (7 petals) -->\n    <g id=\"ring-4\">\n      <!--"}
+{"t":108.714,"c":" R4 Top-Left -->\n      <path d=\"M502,392 C462"}
+{"t":108.927,"c":",318 388,342 392,408 C396,4"}
+{"t":109.141,"c":"62 452,492 508,466 Z\" fill=\"url(#petalSun"}
+{"t":109.34,"c":"lit)\"/>\n      <path d=\"M502,392 C462,318"}
+{"t":109.536,"c":" 388,342 392,408 C406,356"}
+{"t":109.734,"c":" 460,338 500,390 Z\" fill=\"url(#petalRim"}
+{"t":109.947,"c":"Warm)\"/>\n      <!-- R4 Top -->\n      <path d=\"M482,378 C50"}
+{"t":110.186,"c":"8,298 592,300 610,362 C625,412"}
+{"t":110.409,"c":" 572,455 508,438 Z\" fill=\"url(#petalMid)\"/>\n      "}
+{"t":110.606,"c":"<path d=\"M482,378 C508,298 592"}
+{"t":110.803,"c":",300 610,362 C582,318 515"}
+{"t":111.052,"c":",316 488,376 Z\" fill=\"url(#petalRimWarm)\" opacity=\"0.8\"/>\n      "}
+{"t":111.297,"c":"<!-- R4 Right -->\n      <path d=\"M542,392 C612,345 66"}
+{"t":111.527,"c":"0,392 640,458 C622,512 558,52"}
+{"t":111.724,"c":"5 512,482 Z\" fill=\"url(#petalCore)\"/>\n      <path d=\""}
+{"t":111.922,"c":"M542,392 C612,345 660,392"}
+{"t":112.153,"c":" 640,458 C640,404 604,362 546"}
+{"t":112.376,"c":",394 Z\" fill=\"url(#petalRimCool)\" opacity=\"0.85\"/>\n      <!-- R4 Bottom"}
+{"t":112.6,"c":"-Right -->\n      <path d=\"M542,458 C615,465 6"}
+{"t":112.818,"c":"32,535 582,575 C532,612 468"}
+{"t":113.019,"c":",582 472,515 Z\" fill=\"url(#petalCore)\"/>\n      <"}
+{"t":113.229,"c":"path d=\"M598,552 C565,588 505,592"}
+{"t":113.46,"c":" 480,552 C512,578 562,578 598"}
+{"t":113.657,"c":",552 Z\" fill=\"url(#petalRimCool)\" opacity=\"0.5\"/>\n      <!-- R"}
+{"t":113.887,"c":"4 Bottom -->\n      <path d=\"M492,492 C515,568 45"}
+{"t":114.094,"c":"5,612 402,578 C358,548 372"}
+{"t":114.29,"c":",482 432,462 Z\" fill=\"url(#petalMid)\"/>\n      <"}
+{"t":114.512,"c":"path d=\"M402,578 C370,552 378,500"}
+{"t":114.743,"c":" 422,472 C388,502 386,548 410"}
+{"t":114.982,"c":",570 Z\" fill=\"url(#petalRimWarm)\" opacity=\"0.6\"/>\n      <!-- R4 Left -->\n"}
+{"t":115.204,"c":"      <path d=\"M465,468 C398,508 358,47"}
+{"t":115.4,"c":"2 375,418 C392,372 448,37"}
+{"t":115.599,"c":"2 492,425 Z\" fill=\"url(#petalSunlit)\"/>\n      <path d"}
+{"t":115.805,"c":"=\"M375,418 C390,382 438,380"}
+{"t":116.034,"c":" 482,420 C438,392 396,396 382"}
+{"t":116.232,"c":",424 Z\" fill=\"url(#petalRimWarm)\" opacity=\"0.85\"/>\n    </"}
+{"t":116.47,"c":"g>\n\n    <!-- Deep velvet shadow before Ring 5 -->\n    <ellipse cx=\"508\" cy=\"452\""}
+{"t":116.667,"c":" rx=\"95\" ry=\"90\" fill=\"#170003\" opacity=\"0.6"}
+{"t":116.865,"c":"5\" filter=\"url(#softBlur)\"/>\n\n    <!-- RING 5: TIGHT INNER PETALS (6 petals"}
+{"t":117.063,"c":") -->\n    <g id=\"ring-5\">\n      <!-- R5 Top-Left -->\n      <"}
+{"t":117.319,"c":"path d=\"M506,408 C476,356 422,374 426"}
+{"t":117.567,"c":",422 C430,462 472,482 512,462 Z\""}
+{"t":117.811,"c":" fill=\"url(#petalMid)\"/>\n      <path d=\"M506,408 C476,356 "}
+{"t":118.032,"c":"422,374 426,422 C438,384 475"}
+{"t":118.28,"c":",370 504,406 Z\" fill=\"url(#petalRimWarm)\" opacity=\"0.9\"/>\n      "}
+{"t":118.527,"c":"<!-- R5 Top-Right -->\n      <path d=\"M495,396 C522,344 "}
+{"t":118.724,"c":"585,352 592,402 C598,442 "}
+{"t":118.938,"c":"555,472 508,452 Z\" fill=\"url(#petalCore)\"/>\n      "}
+{"t":119.134,"c":"<path d=\"M495,396 C522,344 585"}
+{"t":119.366,"c":",352 592,402 C574,364 526,358"}
+{"t":119.621,"c":" 500,396 Z\" fill=\"url(#petalRimWarm)\" opacity=\"0.65\"/>\n      <!-- R5 Right"}
+{"t":119.834,"c":" -->\n      <path d=\"M535,418 C588,392 61"}
+{"t":120.033,"c":"8,432 595,480 C575,522 52"}
+{"t":120.262,"c":"2,522 498,482 Z\" fill=\"url(#petalCore)\"/>\n      <path d=\""}
+{"t":120.51,"c":"M535,418 C588,392 618,432 595,4"}
+{"t":120.706,"c":"80 C602,438 580,406 538,4"}
+{"t":120.904,"c":"20 Z\" fill=\"url(#petalRimCool)\" opacity=\"0.75\"/>\n      <!-- R5"}
+{"t":121.159,"c":" Bottom -->\n      <path d=\"M518,468 C552,518 502,56"}
+{"t":121.39,"c":"2 452,535 C412,512 418,462 46"}
+{"t":121.594,"c":"8,452 Z\" fill=\"url(#petalCore)\"/>\n      <path d=\"M452,"}
+{"t":121.809,"c":"535 C422,515 426,475 462,45"}
+{"t":122.052,"c":"8 C436,478 434,512 458,528 Z\" fill"}
+{"t":122.247,"c":"=\"url(#petalRimWarm)\" opacity=\"0.55\"/>\n      <!-- R5 Left -->\n      <"}
+{"t":122.566,"c":"path d=\"M478,462 C432,488 402,458 418"}
+{"t":122.716,"c":",418 C432,385 475,390 502,43"}
+{"t":122.911,"c":"2 Z\" fill=\"url(#petalSunlit)\"/>\n      <path d=\"M418,41"}
+{"t":123.152,"c":"8 C432,392 468,396 496,428 C466"}
+{"t":123.347,"c":",404 436,404 424,424 Z\" fill=\""}
+{"t":123.546,"c":"url(#petalRimWarm)\" opacity=\"0.9\"/>\n    </g>\n\n    <!-- Deep core cavity shadow"}
+{"t":123.777,"c":" -->\n    <circle cx=\"508\" cy=\"448\" r=\"62\" fill=\"#1200"}
+{"t":123.977,"c":"02\" opacity=\"0.82\" filter=\"url(#softBlur)\"/>\n\n    <!-- RING 6:"}
+{"t":124.201,"c":" SPIRAL HEART / CORE OF THE ROSE -->\n    <g id=\"ring-6\">\n      <path d=\"M50"}
+{"t":124.41,"c":"8,418 C484,386 448,402 454"}
+{"t":124.63,"c":",436 C460,466 494,478 522,45"}
+{"t":125.071,"c":"8 Z\" fill=\"url(#petalCore)\"/>\n      <path d=\"M508,418 C"}
+{"t":125.072,"c":"484,386 448,402 454,436 C"}
+{"t":125.288,"c":"462,408 486,398 506,418 Z\" fill=\"url(#petalRim"}
+{"t":125.539,"c":"Warm)\" opacity=\"0.9\"/>\n\n      <path d=\"M502,412 C526,382"}
+{"t":126.01,"c":" 565,396 562,432 C560,462 526"}
+{"t":126.024,"c":",478 498,458 Z\" fill=\"url(#petalCore)\"/>\n      <path d=\"M5"}
+{"t":126.2,"c":"02,412 C526,382 565,396 5"}
+{"t":126.448,"c":"62,432 C554,404 526,394 505,412"}
+{"t":126.646,"c":" Z\" fill=\"url(#petalRimWarm)\" opacity=\"0.7\"/>\n\n      <path d=\"M5"}
+{"t":126.891,"c":"24,432 C558,425 568,460 542,484"}
+{"t":127.123,"c":" C518,505 482,492 482,462 Z\" fill=\""}
+{"t":127.321,"c":"url(#petalCore)\"/>\n      <path d=\"M524,432 C558,"}
+{"t":127.518,"c":"425 568,460 542,484 C554,"}
+{"t":127.738,"c":"462 548,436 526,435 Z\" fill=\"url(#petalRim"}
+{"t":127.937,"c":"Cool)\" opacity=\"0.65\"/>\n\n      <path d=\"M498,462 C"}
+{"t":128.158,"c":"472,486 448,462 462,435 C474"}
+{"t":128.39,"c":",412 505,418 518,442 Z\" fill=\"url(#petalMid"}
+{"t":128.594,"c":")\"/>\n      <path d=\"M462,435 C474,418 4"}
+{"t":128.841,"c":"98,422 512,440 C496,426 476,426"}
+{"t":129.097,"c":" 466,438 Z\" fill=\"url(#petalRimWarm)\" opacity=\"0.95\"/>\n\n      <!-- Innermost tight"}
+{"t":129.301,"c":" spiral bud -->\n      <circle cx=\"508\" cy=\"446\" r=\"24\" fill"}
+{"t":129.499,"c":"=\"#170003\"/>\n      <path d=\"M508,426 C5"}
+{"t":129.713,"c":"26,426 534,444 522,458 C510"}
+{"t":129.951,"c":",470 490,464 488,448 C486,434 "}
+{"t":130.166,"c":"500,426 512,432 C522,438 52"}
+{"t":130.372,"c":"2,452 512,456 C502,460 494"}
+{"t":130.578,"c":",450 498,442\" fill=\"none\" stroke=\"#c91229"}
+{"t":130.823,"c":"\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\n      <path d=\"M508,426 C"}
+{"t":131.037,"c":"524,426 532,442 522,456\""}
+{"t":131.221,"c":" fill=\"none\" stroke=\"#ff6b78\" stroke-width=\"1.8\" stroke-linecap=\""}
+{"t":131.415,"c":"round\" opacity=\"0.85\"/>\n      <path d=\"M488,448 C"}
+{"t":131.663,"c":"486,435 498,426 512,432\" fill=\"none\" stroke=\"#"}
+{"t":131.861,"c":"ff7a85\" stroke-width=\"1.6\" stroke-linecap=\"round\" opacity=\"0."}
+{"t":132.057,"c":"9\"/>\n      <circle cx=\"507\" cy=\"445\" r=\"7\" fill=\"#"}
+{"t":132.263,"c":"140002\"/>\n    </g>\n\n    <!-- Fine Petal Creases & Translucent Veining Acc"}
+{"t":132.502,"c":"ents -->\n    <g fill=\"none\" stroke-linecap=\"round\" opacity=\"0.22\">\n      <path d"}
+{"t":132.716,"c":"=\"M325,315 C355,342 385,375 4"}
+{"t":132.962,"c":"12,415\" stroke=\"#ff8a94\" stroke-width=\"1.4\"/>\n      <path d=\"M"}
+{"t":133.186,"c":"525,210 C522,252 518,295 512"}
+{"t":133.382,"c":",338\" stroke=\"#ff8a94\" stroke-width=\"1.3\"/>\n      <"}
+{"t":133.597,"c":"path d=\"M685,312 C652,345 620,37"}
+{"t":133.801,"c":"8 588,412\" stroke=\"#ff6b7d\" stroke-width=\"1.2"}
+{"t":134.017,"c":"\"/>\n      <path d=\"M725,525 C680,522 63"}
+{"t":134.27,"c":"8,518 595,512\" stroke=\"#ff6b7d\" stroke-width=\"1.2\"/>\n"}
+{"t":134.476,"c":"      <path d=\"M385,685 C405,642 425"}
+{"t":134.706,"c":",602 442,560\" stroke=\"#ff8a94\" stroke-width=\"1.3"}
+{"t":134.954,"c":"\"/>\n      <path d=\"M265,455 C308,458 352,46"}
+{"t":135.153,"c":"2 395,468\" stroke=\"#ff8a94\" stroke-width=\"1."}
+{"t":135.381,"c":"4\"/>\n    </g>\n  </g>\n\n  <!-- LAYER 5: PHOTOREALISTIC DEWDROPS &"}
+{"t":135.585,"c":" MACRO FINISH -->\n  <g id=\"layer-dewdrops\">\n    <!-- Dewdrop 1: Large prominent"}
+{"t":135.792,"c":" drop on sunlit upper-left outer petal -->\n    <g transform=\"translate(328, 324"}
+{"t":136.016,"c":")\">\n      <ellipse cx=\"3\" cy=\"5\" rx=\"13\" ry=\"11\" fill=\"#1a"}
+{"t":136.212,"c":"0004\" opacity=\"0.58\" filter=\"url(#microBlur)\"/>\n      <ellipse cx"}
+{"t":136.411,"c":"=\"0\" cy=\"0\" rx=\"12\" ry=\"10.5\" fill=\"url(#dew"}
+{"t":136.666,"c":"Body)\"/>\n      <ellipse cx=\"2\" cy=\"2\" rx=\"10\" ry=\"8.5\" fill=\"url(#dewCa"}
+{"t":136.862,"c":"ustic)\"/>\n      <ellipse cx=\"-4.2\" cy=\"-3.8\" rx=\"3.4\""}
+{"t":137.093,"c":" ry=\"2.2\" transform=\"rotate(-28 -4.2 -3.8)\" fill=\"#ffffff\" opacity=\"0"}
+{"t":137.314,"c":".94\"/>\n      <circle cx=\"4.8\" cy=\"4.2\" r=\"1.4\" fill"}
+{"t":137.535,"c":"=\"#ffd9de\" opacity=\"0.85\"/>\n    </g>\n\n    <!-- Dewdrop 2: Medium drop"}
+{"t":137.758,"c":" on upper sunlit petal -->\n    <g transform=\"translate(495, 248)\">\n      <ellipse cx"}
+{"t":137.956,"c":"=\"2.5\" cy=\"4\" rx=\"10.5\" ry=\"9\" fill=\"#1a"}
+{"t":138.153,"c":"0004\" opacity=\"0.55\" filter=\"url(#microBlur)\"/>\n      <ellipse cx"}
+{"t":138.349,"c":"=\"0\" cy=\"0\" rx=\"9.5\" ry=\"8.5\" fill=\"url(#dew"}
+{"t":138.589,"c":"Body)\"/>\n      <ellipse cx=\"1.8\" cy=\"1.8\" rx=\"8\" ry=\"7\" fill=\"url"}
+{"t":138.786,"c":"(#dewCaustic)\"/>\n      <ellipse cx=\"-3.4\" cy=\"-3\" rx=\"2.8"}
+{"t":138.984,"c":"\" ry=\"1.8\" transform=\"rotate(-25 -3.4 -3)\" fill=\"#ffffff\""}
+{"t":139.214,"c":" opacity=\"0.95\"/>\n      <circle cx=\"3.8\" cy=\"3.4\" r=\"1.1"}
+{"t":139.453,"c":"\" fill=\"#ffd9de\" opacity=\"0.8\"/>\n    </g>\n\n    <!-- Dewdrop 3: Large drop on"}
+{"t":139.684,"c":" left-mid petal -->\n    <g transform=\"translate(342, 468)\">\n      <ellipse cx=\""}
+{"t":139.938,"c":"3\" cy=\"5\" rx=\"14\" ry=\"11.5\" fill=\"#1a0004\" opacity=\"0."}
+{"t":140.135,"c":"6\" filter=\"url(#microBlur)\"/>\n      <ellipse cx=\"0\" cy=\"0\" rx=\"1"}
+{"t":140.333,"c":"2.5\" ry=\"10.5\" fill=\"url(#dewBody)\"/>\n      <ellipse cx=\""}
+{"t":140.564,"c":"2.2\" cy=\"2.2\" rx=\"10.5\" ry=\"8.5\" fill=\"url(#dew"}
+{"t":140.761,"c":"Caustic)\"/>\n      <ellipse cx=\"-4.5\" cy=\"-3.8\" rx=\"3.6"}
+{"t":140.991,"c":"\" ry=\"2.2\" transform=\"rotate(-22 -4.5 -3.8)\" fill=\"#ffffff\" opacity=\""}
+{"t":141.204,"c":"0.95\"/>\n      <circle cx=\"5\" cy=\"4.2\" r=\"1.5\" fill"}
+{"t":141.402,"c":"=\"#ffd9de\" opacity=\"0.85\"/>\n    </g>\n\n    <!-- Dewdrop 4"}
+{"t":141.599,"c":": Medium drop on top-right mid petal -->\n    <g transform=\"translate(652, 3"}
+{"t":141.797,"c":"38)\">\n      <ellipse cx=\"2.5\" cy=\"4\" rx=\"10\" ry=\""}
+{"t":141.998,"c":"8.8\" fill=\"#140003\" opacity=\"0.58\" filter=\"url(#"}
+{"t":142.251,"c":"microBlur)\"/>\n      <ellipse cx=\"0\" cy=\"0\" rx=\"9\" ry=\"8\" fill=\"url(#dewBody)\"/>\n"}
+{"t":142.447,"c":"      <ellipse cx=\"1.6\" cy=\"1.6\" rx=\"7.5\" ry=\"6"}
+{"t":142.644,"c":".5\" fill=\"url(#dewCaustic)\"/>\n      <ellipse cx=\"-3.2\" cy=\"-2"}
+{"t":142.842,"c":".8\" rx=\"2.6\" ry=\"1.7\" transform=\"rotate(-25 -3."}
+{"t":143.041,"c":"2 -2.8)\" fill=\"#ffffff\" opacity=\"0.9\"/>\n      <circle cx=\"3."}
+{"t":143.244,"c":"5\" cy=\"3.2\" r=\"1.1\" fill=\"#ffd9de\" opacity=\"0.7"}
+{"t":143.441,"c":"5\"/>\n    </g>\n\n    <!-- Dewdrop 5: Medium-large drop on right outer petal -->"}
+{"t":143.664,"c":"\n    <g transform=\"translate(714, 512)\">\n      <ellipse cx=\"3\" cy=\""}
+{"t":143.863,"c":"4.5\" rx=\"11.5\" ry=\"9.8\" fill=\"#14000"}
+{"t":144.06,"c":"3\" opacity=\"0.6\" filter=\"url(#microBlur)\"/>\n      <ellipse cx=\"0\" cy"}
+{"t":144.256,"c":"=\"0\" rx=\"10.5\" ry=\"9\" fill=\"url(#dewBody)\"/>\n      <"}
+{"t":144.453,"c":"ellipse cx=\"2\" cy=\"2\" rx=\"8.5\" ry=\"7.2\" fill=\"url"}
+{"t":144.699,"c":"(#dewCaustic)\"/>\n      <ellipse cx=\"-3.8\" cy=\"-3.2\" rx=\"3\" ry=\"1.9"}
+{"t":144.955,"c":"\" transform=\"rotate(-26 -3.8 -3.2)\" fill=\"#ffffff\" opacity=\"0.88\"/>\n      <circle"}
+{"t":145.194,"c":" cx=\"4.2\" cy=\"3.6\" r=\"1.2\" fill=\"#ffd9de\" opacity=\"0.7"}
+{"t":145.391,"c":"5\"/>\n    </g>\n\n    <!-- Dewdrop 6: Large clinging drop near bottom-left petal edge"}
+{"t":145.597,"c":" -->\n    <g transform=\"translate(382, 618)\">\n      <ellipse cx=\"3"}
+{"t":145.793,"c":"\" cy=\"5.5\" rx=\"13.5\" ry=\"12\" fill=\"#1a0"}
+{"t":146.041,"c":"004\" opacity=\"0.62\" filter=\"url(#microBlur)\"/>\n      <ellipse cx=\"0\" cy=\"0\""}
+{"t":146.239,"c":" rx=\"12\" ry=\"11\" fill=\"url(#dewBody)\"/>\n      <ellipse cx=\"2"}
+{"t":146.485,"c":"\" cy=\"2.5\" rx=\"10\" ry=\"9\" fill=\"url(#dewCaustic)\"/>\n      <ellipse cx=\"-"}
+{"t":146.74,"c":"4.2\" cy=\"-4\" rx=\"3.4\" ry=\"2.2\" transform=\"rotate(-30 -4.2 -"}
+{"t":146.937,"c":"4)\" fill=\"#ffffff\" opacity=\"0.94\"/>\n      <circle cx=\"4.5\" cy"}
+{"t":147.168,"c":"=\"4.8\" r=\"1.4\" fill=\"#ffd9de\" opacity=\"0.85\"/>\n    </g"}
+{"t":147.862,"c":">\n\n    <!-- Dewdrop 7: Medium drop on bottom-right petal -->\n    <g transform=\"translate"}
+{"t":147.866,"c":"(572, 635)\">\n      <ellipse cx=\"2.5\" cy=\"4\""}
+{"t":147.869,"c":" rx=\"10\" ry=\"8.5\" fill=\"#120002\" opacity=\"0.6\" filter"}
+{"t":147.982,"c":"=\"url(#microBlur)\"/>\n      <ellipse cx=\"0\" cy=\"0\" rx=\"9\" ry=\""}
+{"t":148.212,"c":"7.8\" fill=\"url(#dewBody)\"/>\n      <ellipse cx=\"1.8\" cy=\"1.8\" rx"}
+{"t":148.411,"c":"=\"7.5\" ry=\"6.2\" fill=\"url(#dewCaustic)\"/>\n      <ellipse cx"}
+{"t":148.609,"c":"=\"-3.2\" cy=\"-2.8\" rx=\"2.6\" ry=\"1.6\" transform"}
+{"t":148.805,"c":"=\"rotate(-24 -3.2 -2.8)\" fill=\"#ffffff\" opacity=\"0.88"}
+{"t":149.061,"c":"\"/>\n      <circle cx=\"3.6\" cy=\"3\" r=\"1\" fill=\"#ffd9de\" opacity=\"0.75"}
+{"t":149.281,"c":"\"/>\n    </g>\n\n    <!-- Dewdrop 8: Small crisp drop on inner-mid petal -->\n    <"}
+{"t":149.475,"c":"g transform=\"translate(445, 362)\">\n      <ellipse cx=\"2\" cy=\""}
+{"t":149.671,"c":"3\" rx=\"7.5\" ry=\"6.5\" fill=\"#1a0004\" opacity"}
+{"t":149.923,"c":"=\"0.55\" filter=\"url(#microBlur)\"/>\n      <ellipse cx=\"0\" cy=\"0\" rx=\"6.8\""}
+{"t":150.122,"c":" ry=\"6\" fill=\"url(#dewBody)\"/>\n      <ellipse cx=\"1.2\" cy=\"1"}
+{"t":150.319,"c":".2\" rx=\"5.5\" ry=\"4.8\" fill=\"url(#dewCaustic)\"/>\n"}
+{"t":150.515,"c":"      <ellipse cx=\"-2.4\" cy=\"-2.2\" rx=\"2\" ry=\"1.3"}
+{"t":150.724,"c":"\" transform=\"rotate(-25 -2.4 -2.2)\" fill=\"#ffffff\" opacity=\"0."}
+{"t":150.912,"c":"95\"/>\n    </g>\n\n    <!-- Dewdrop 9: Small crisp drop near inner curl -->\n"}
+{"t":151.151,"c":"    <g transform=\"translate(568, 412)\">\n      <ellipse cx=\"2\" cy=\"3\" rx"}
+{"t":151.347,"c":"=\"7\" ry=\"6.2\" fill=\"#140003\" opacity=\"0.55"}
+{"t":151.545,"c":"\" filter=\"url(#microBlur)\"/>\n      <ellipse cx=\"0\" cy=\"0\" rx=\"6."}
+{"t":151.749,"c":"2\" ry=\"5.5\" fill=\"url(#dewBody)\"/>\n      <ellipse cx=\"1.2\""}
+{"t":152.004,"c":" cy=\"1.2\" rx=\"5\" ry=\"4.4\" fill=\"url(#dewCaustic)\"/>\n      <ellipse cx=\"-2"}
+{"t":152.202,"c":".2\" cy=\"-2\" rx=\"1.8\" ry=\"1.2\" transform=\"rotate(-2"}
+{"t":152.399,"c":"5 -2.2 -2)\" fill=\"#ffffff\" opacity=\"0.92\"/>\n    </g>"}
+{"t":152.646,"c":"\n\n    <!-- Dewdrop 10: Tiny beads cluster on sunlit upper-left petal -->\n    <g transform=\"translate(302"}
+{"t":152.884,"c":", 348)\">\n      <circle cx=\"1\" cy=\"2\" r=\"4.5\" fill=\"#1a0"}
+{"t":153.098,"c":"004\" opacity=\"0.5\"/>\n      <circle cx=\"0\" cy=\"0\" r=\"4."}
+{"t":153.295,"c":"2\" fill=\"url(#dewBody)\"/>\n      <circle cx=\"-1.5\" cy=\"-1.5"}
+{"t":153.544,"c":"\" r=\"1.3\" fill=\"#ffffff\" opacity=\"0.95\"/>\n    </g>\n    <g transform=\"translate"}
+{"t":153.783,"c":"(352, 305)\">\n      <circle cx=\"1\" cy=\"1.8\" r=\"3.8"}
+{"t":153.978,"c":"\" fill=\"#1a0004\" opacity=\"0.5\"/>\n      <circle cx=\"0\""}
+{"t":154.177,"c":" cy=\"0\" r=\"3.5\" fill=\"url(#dewBody)\"/>\n      <circle cx=\"-1"}
+{"t":154.373,"c":".2\" cy=\"-1.2\" r=\"1.1\" fill=\"#ffffff\" opacity=\"0.9"}
+{"t":154.587,"c":"5\"/>\n    </g>\n    <g transform=\"translate(468, 268)\">\n      "}
+{"t":154.785,"c":"<circle cx=\"1\" cy=\"1.8\" r=\"4.2\" fill=\"#1a00"}
+{"t":154.985,"c":"04\" opacity=\"0.5\"/>\n      <circle cx=\"0\" cy=\"0\" r=\"3"}
+{"t":155.178,"c":".8\" fill=\"url(#dewBody)\"/>\n      <circle cx=\"-1.3\" cy=\"-1."}
+{"t":155.379,"c":"3\" r=\"1.2\" fill=\"#ffffff\" opacity=\"0.95\"/>\n    </g>"}
+{"t":155.632,"c":"\n    <g transform=\"translate(538, 232)\">\n      <circle cx=\"1.2\" cy=\"2\""}
+{"t":155.83,"c":" r=\"5\" fill=\"#1a0004\" opacity=\"0.5\"/>\n      <circle cx"}
+{"t":156.027,"c":"=\"0\" cy=\"0\" r=\"4.6\" fill=\"url(#dewBody)\"/>\n      <circle"}
+{"t":156.225,"c":" cx=\"-1.6\" cy=\"-1.6\" r=\"1.4\" fill=\"#ffffff\" opacity=\""}
+{"t":156.423,"c":"0.95\"/>\n    </g>\n    <g transform=\"translate(618, 3"}
+{"t":156.631,"c":"65)\">\n      <circle cx=\"1\" cy=\"1.8\" r=\"4\" fill=\"#1"}
+{"t":156.823,"c":"40003\" opacity=\"0.5\"/>\n      <circle cx=\"0\" cy=\"0\""}
+{"t":157.013,"c":" r=\"3.6\" fill=\"url(#dewBody)\"/>\n      <circle cx=\"-1.2\" cy"}
+{"t":157.211,"c":"=\"-1.2\" r=\"1.1\" fill=\"#ffffff\" opacity=\"0.9\"/>\n    </"}
+{"t":157.409,"c":"g>\n    <g transform=\"translate(678, 488)\">\n      <circle cx"}
+{"t":157.655,"c":"=\"1.2\" cy=\"2\" r=\"4.8\" fill=\"#140003\" opacity=\"0.55"}
+{"t":157.854,"c":"\"/>\n      <circle cx=\"0\" cy=\"0\" r=\"4.4\" fill=\"url(#dew"}
+{"t":158.108,"c":"Body)\"/>\n      <circle cx=\"-1.5\" cy=\"-1.5\" r=\"1.3\" fill=\"#ffffff\" opacity=\"0"}
+{"t":158.364,"c":".9\"/>\n    </g>\n    <g transform=\"translate(415, 588)\">\n      <circle cx=\""}
+{"t":158.585,"c":"1\" cy=\"2\" r=\"4.6\" fill=\"#1a0004\" opacity=\"0.52"}
+{"t":158.783,"c":"\"/>\n      <circle cx=\"0\" cy=\"0\" r=\"4.2\" fill=\"url(#dew"}
+{"t":158.979,"c":"Body)\"/>\n      <circle cx=\"-1.4\" cy=\"-1.4\" r=\"1.3\""}
+{"t":159.178,"c":" fill=\"#ffffff\" opacity=\"0.92\"/>\n    </g>\n    <g transform=\"translate("}
+{"t":159.423,"c":"278, 438)\">\n      <circle cx=\"1.2\" cy=\"2.2\" r=\"5.5"}
+{"t":159.622,"c":"\" fill=\"#1a0004\" opacity=\"0.52\"/>\n      <circle cx=\"0"}
+{"t":159.819,"c":"\" cy=\"0\" r=\"5.2\" fill=\"url(#dewBody)\"/>\n      <circle cx=\"-"}
+{"t":160.016,"c":"1.8\" cy=\"-1.8\" r=\"1.6\" fill=\"#ffffff\" opacity=\"0."}
+{"t":160.213,"c":"95\"/>\n    </g>\n    <g transform=\"translate(505, 532"}
+{"t":160.412,"c":")\">\n      <circle cx=\"1\" cy=\"1.8\" r=\"4.2\" fill=\"#1"}
+{"t":160.608,"c":"40003\" opacity=\"0.52\"/>\n      <circle cx=\"0\" cy=\"0"}
+{"t":160.806,"c":"\" r=\"3.8\" fill=\"url(#dewBody)\"/>\n      <circle cx=\"-1.3\""}
+{"t":161.003,"c":" cy=\"-1.3\" r=\"1.2\" fill=\"#ffffff\" opacity=\"0.9\"/>\n    "}
+{"t":161.226,"c":"</g>\n\n    <!-- Dewdrops on the green leaves -->\n    <g transform=\"translate(278, 7"}
+{"t":161.472,"c":"22)\">\n      <ellipse cx=\"2.5\" cy=\"4\" rx=\"10\" ry=\"8\" fill=\"#08"}
+{"t":161.685,"c":"1204\" opacity=\"0.55\" filter=\"url(#microBlur)\"/>\n      <ellipse cx=\"0"}
+{"t":161.884,"c":"\" cy=\"0\" rx=\"9\" ry=\"7.2\" fill=\"url(#dewLeafBody)\"/>\n"}
+{"t":162.098,"c":"      <ellipse cx=\"-3.2\" cy=\"-2.4\" rx=\"2.6\" ry=\"1.6"}
+{"t":162.344,"c":"\" transform=\"rotate(-22 -3.2 -2.4)\" fill=\"#ffffff\" opacity=\"0.92\"/>\n      <"}
+{"t":162.55,"c":"circle cx=\"3.6\" cy=\"2.6\" r=\"1.1\" fill=\"#e6f7"}
+{"t":162.756,"c":"c6\" opacity=\"0.8\"/>\n    </g>\n    <g transform=\"translate(232"}
+{"t":163.009,"c":", 742)\">\n      <circle cx=\"1.2\" cy=\"2\" r=\"4.8\" fill=\"#081"}
+{"t":163.208,"c":"204\" opacity=\"0.5\"/>\n      <circle cx=\"0\" cy=\"0\" r=\""}
+{"t":163.406,"c":"4.4\" fill=\"url(#dewLeafBody)\"/>\n      <circle cx=\"-1.5\" cy=\"-"}
+{"t":163.602,"c":"1.4\" r=\"1.3\" fill=\"#ffffff\" opacity=\"0.92\"/>\n    </"}
+{"t":163.799,"c":"g>\n    <g transform=\"translate(768, 728)\">\n      <ellipse cx"}
+{"t":164.007,"c":"=\"2\" cy=\"3.5\" rx=\"8.5\" ry=\"6.8\" fill=\"#08"}
+{"t":164.229,"c":"1204\" opacity=\"0.52\" filter=\"url(#microBlur)\"/>\n      <ellipse cx=\"0\""}
+{"t":164.464,"c":" cy=\"0\" rx=\"7.6\" ry=\"6.2\" fill=\"url(#dewLeafBody)\"/>"}
+{"t":164.637,"c":"\n      <ellipse cx=\"-2.6\" cy=\"-2\" rx=\"2.2\" ry=\"1."}
+{"t":164.924,"c":"3\" transform=\"rotate(-22 -2.6 -2)\" fill=\"#ffffff\" opacity=\"0.88\"/>\n      <circle cx"}
+{"t":165.449,"c":"=\"3\" cy=\"2.2\" r=\"1\" fill=\"#d9f2b3\" opacity=\"0.7"}
+{"t":165.451,"c":"5\"/>\n    </g>\n  </g>\n\n  <!-- Subtle Macro Lens Vignette -->\n  <"}
+{"t":165.524,"c":"rect width=\"1024\" height=\"1024\" fill=\"url(#vignette)\" pointer-"}
+{"t":165.561,"c":"events=\"none\"/>\n</svg>"}

@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "SVG Open Drawer Live"
+type: software
+authors:
+  - "name": "OverJK"
+version: 0.1.0
+date-released: 2026-12-09
+license: Apache-2.0
+repository-code: "https://github.com/GameOwerMedia/svg-open-drawer-live"
+abstract: "Record and replay language-model SVG drawings layer by layer, and compare several models on the same subject."

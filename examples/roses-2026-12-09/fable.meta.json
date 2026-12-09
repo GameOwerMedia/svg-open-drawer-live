@@ -1,0 +1,40 @@
+{
+ "tag": "fable",
+ "model": "anthropic/claude-fable-5.2",
+ "prompt": "a single photorealistic red rose in full bloom with dewdrops on the petals and two green leaves",
+ "reasoning_mode": {
+  "reasoning": {
+   "effort": "low"
+  }
+ },
+ "total_s": 127.463,
+ "first_content_s": 49.947,
+ "first_svg_s": 49.947,
+ "content_chars": 15969,
+ "reasoning_chars": 3224,
+ "complete_svg": true,
+ "usage": {
+  "prompt_tokens": 630,
+  "completion_tokens": 12805,
+  "total_tokens": 13435,
+  "cost": 0.51724,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.51724,
+   "upstream_inference_prompt_cost": 0.00504,
+   "upstream_inference_completions_cost": 0.5122
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3783,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "cost_usd": 0.51724
+}

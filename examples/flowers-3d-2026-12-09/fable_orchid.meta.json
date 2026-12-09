@@ -1,0 +1,40 @@
+{
+ "tag": "fable_orchid",
+ "model": "anthropic/claude-fable-5.2",
+ "prompt": "a single phalaenopsis orchid spray: three open white and magenta blooms on an arching stem, waxy petals with fine veins, unopened buds at the tip, blurred interior background with window light",
+ "reasoning_mode": {
+  "reasoning": {
+   "effort": "low"
+  }
+ },
+ "total_s": 170.464,
+ "first_content_s": 85.992,
+ "first_svg_s": 85.992,
+ "content_chars": 16927,
+ "reasoning_chars": 5318,
+ "complete_svg": true,
+ "usage": {
+  "prompt_tokens": 835,
+  "completion_tokens": 16478,
+  "total_tokens": 17313,
+  "cost": 0.6658,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.6658,
+   "upstream_inference_prompt_cost": 0.00668,
+   "upstream_inference_completions_cost": 0.65912
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 6953,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "cost_usd": 0.6658
+}

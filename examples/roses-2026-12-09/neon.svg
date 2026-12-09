@@ -1,0 +1,621 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <!-- Blur Filters -->
+    <filter id="bgBlur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="38"/>
+    </filter>
+    <filter id="bokehBlur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <filter id="medBlur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <filter id="softBlur" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="4.5"/>
+    </filter>
+    <filter id="microBlur" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="1.6"/>
+    </filter>
+    <!-- Velvety Petal Grain -->
+    <filter id="velvetGrain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="11" result="noise"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.1  0 0 0 0 0.02  0 0 0 0 0.03  0 0 0 0.07 0" in="noise" result="coloredNoise"/>
+      <feComposite operator="in" in="coloredNoise" in2="SourceGraphic" result="clippedNoise"/>
+      <feBlend mode="multiply" in="SourceGraphic" in2="clippedNoise"/>
+    </filter>
+
+    <!-- Background Gradients -->
+    <radialGradient id="bgMain" cx="30%" cy="22%" r="85%">
+      <stop offset="0%" stop-color="#2c3d28"/>
+      <stop offset="35%" stop-color="#192519"/>
+      <stop offset="70%" stop-color="#0e1612"/>
+      <stop offset="100%" stop-color="#060a09"/>
+    </radialGradient>
+    <radialGradient id="warmLight" cx="20%" cy="15%" r="55%">
+      <stop offset="0%" stop-color="#d8e09e" stop-opacity="0.28"/>
+      <stop offset="40%" stop-color="#8fa35e" stop-opacity="0.14"/>
+      <stop offset="75%" stop-color="#3c522d" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="coolFill" cx="88%" cy="75%" r="50%">
+      <stop offset="0%" stop-color="#385b66" stop-opacity="0.22"/>
+      <stop offset="50%" stop-color="#1e353d" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Stem & Leaf Gradients -->
+    <linearGradient id="stemGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7c9e45"/>
+      <stop offset="22%" stop-color="#5a7d32"/>
+      <stop offset="55%" stop-color="#34521c"/>
+      <stop offset="85%" stop-color="#1c3010"/>
+      <stop offset="100%" stop-color="#324f28"/>
+    </linearGradient>
+    <linearGradient id="leafLeftTop" x1="10%" y1="10%" x2="90%" y2="90%">
+      <stop offset="0%" stop-color="#7fa346"/>
+      <stop offset="30%" stop-color="#4e7528"/>
+      <stop offset="68%" stop-color="#2d4c17"/>
+      <stop offset="100%" stop-color="#192e0d"/>
+    </linearGradient>
+    <linearGradient id="leafLeftBot" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#496b24"/>
+      <stop offset="40%" stop-color="#2c4a16"/>
+      <stop offset="80%" stop-color="#172b0c"/>
+      <stop offset="100%" stop-color="#0e1b08"/>
+    </linearGradient>
+    <linearGradient id="leafRightTop" x1="0%" y1="15%" x2="100%" y2="85%">
+      <stop offset="0%" stop-color="#3a591e"/>
+      <stop offset="35%" stop-color="#4d7328"/>
+      <stop offset="75%" stop-color="#2e4d18"/>
+      <stop offset="100%" stop-color="#4a6e38"/>
+    </linearGradient>
+    <linearGradient id="leafRightBot" x1="10%" y1="0%" x2="95%" y2="100%">
+      <stop offset="0%" stop-color="#1d330f"/>
+      <stop offset="45%" stop-color="#2c4917"/>
+      <stop offset="85%" stop-color="#1c3310"/>
+      <stop offset="100%" stop-color="#36522c"/>
+    </linearGradient>
+    <linearGradient id="sepalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6b8f38"/>
+      <stop offset="45%" stop-color="#3f5e1f"/>
+      <stop offset="80%" stop-color="#233811"/>
+      <stop offset="100%" stop-color="#4c231a"/>
+    </linearGradient>
+
+    <!-- Rose Petal Gradients -->
+    <!-- Sunlit Upper-Left Petals -->
+    <radialGradient id="petalSunlit" cx="32%" cy="22%" r="78%">
+      <stop offset="0%" stop-color="#ff4d5a"/>
+      <stop offset="22%" stop-color="#d9162d"/>
+      <stop offset="55%" stop-color="#9e081c"/>
+      <stop offset="82%" stop-color="#5e0310"/>
+      <stop offset="100%" stop-color="#330108"/>
+    </radialGradient>
+    <!-- Rich Midtone Crimson -->
+    <radialGradient id="petalMid" cx="42%" cy="28%" r="75%">
+      <stop offset="0%" stop-color="#e31b33"/>
+      <stop offset="28%" stop-color="#b50a20"/>
+      <stop offset="60%" stop-color="#7a0414"/>
+      <stop offset="88%" stop-color="#45010a"/>
+      <stop offset="100%" stop-color="#260005"/>
+    </radialGradient>
+    <!-- Shaded Lower-Right Petals -->
+    <radialGradient id="petalShade" cx="65%" cy="35%" r="78%">
+      <stop offset="0%" stop-color="#a80d22"/>
+      <stop offset="32%" stop-color="#780515"/>
+      <stop offset="68%" stop-color="#47020c"/>
+      <stop offset="90%" stop-color="#290006"/>
+      <stop offset="100%" stop-color="#3d0914"/>
+    </radialGradient>
+    <!-- Deep Velvet Core Petals -->
+    <radialGradient id="petalCore" cx="50%" cy="25%" r="80%">
+      <stop offset="0%" stop-color="#d4152b"/>
+      <stop offset="25%" stop-color="#8c0618"/>
+      <stop offset="58%" stop-color="#4f020d"/>
+      <stop offset="85%" stop-color="#260005"/>
+      <stop offset="100%" stop-color="#140003"/>
+    </radialGradient>
+    <!-- Translucent Backlit Edge -->
+    <linearGradient id="petalRimWarm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff8a92" stop-opacity="0.85"/>
+      <stop offset="35%" stop-color="#ff3b4d" stop-opacity="0.55"/>
+      <stop offset="75%" stop-color="#c40e24" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#800414" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="petalRimCool" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ff6b81" stop-opacity="0.45"/>
+      <stop offset="40%" stop-color="#b81430" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#4a020e" stop-opacity="0"/>
+    </linearGradient>
+    <!-- Cup Inner Shadow -->
+    <radialGradient id="cupShadow" cx="50%" cy="75%" r="65%">
+      <stop offset="0%" stop-color="#170003" stop-opacity="0.88"/>
+      <stop offset="45%" stop-color="#360108" stop-opacity="0.55"/>
+      <stop offset="80%" stop-color="#5e0310" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#5e0310" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Dewdrop Gradients -->
+    <radialGradient id="dewBody" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#240106" stop-opacity="0.58"/>
+      <stop offset="42%" stop-color="#7a0918" stop-opacity="0.22"/>
+      <stop offset="72%" stop-color="#ff4d60" stop-opacity="0.38"/>
+      <stop offset="88%" stop-color="#ff9ea8" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.45"/>
+    </radialGradient>
+    <radialGradient id="dewLeafBody" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#0d1a07" stop-opacity="0.55"/>
+      <stop offset="45%" stop-color="#2c4a16" stop-opacity="0.2"/>
+      <stop offset="75%" stop-color="#99c75a" stop-opacity="0.45"/>
+      <stop offset="90%" stop-color="#d7f2a7" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.5"/>
+    </radialGradient>
+    <radialGradient id="dewCaustic" cx="72%" cy="74%" r="40%">
+      <stop offset="0%" stop-color="#ffd4d9" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#ff6b7a" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#ff3b4d" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vignette" cx="50%" cy="46%" r="65%">
+      <stop offset="55%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="85%" stop-color="#050806" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#020403" stop-opacity="0.72"/>
+    </radialGradient>
+  </defs>
+
+  <!-- LAYER 1: OUT-OF-FOCUS MACRO BACKGROUND -->
+  <g id="layer-bg">
+    <rect width="1024" height="1024" fill="url(#bgMain)"/>
+    <!-- Soft blurred foliage patches -->
+    <g filter="url(#bgBlur)">
+      <ellipse cx="180" cy="180" rx="220" ry="170" fill="#465e32" opacity="0.45"/>
+      <ellipse cx="860" cy="210" rx="210" ry="160" fill="#213324" opacity="0.5"/>
+      <ellipse cx="140" cy="820" rx="240" ry="180" fill="#1b2b18" opacity="0.55"/>
+      <ellipse cx="870" cy="850" rx="260" ry="200" fill="#17292e" opacity="0.45"/>
+      <circle cx="310" cy="110" r="110" fill="#899e56" opacity="0.22"/>
+      <circle cx="760" cy="390" r="130" fill="#3a1c20" opacity="0.24"/>
+      <circle cx="240" cy="480" r="120" fill="#354d27" opacity="0.3"/>
+      <circle cx="620" cy="120" r="95" fill="#5e7540" opacity="0.2"/>
+    </g>
+    <!-- Bokeh light circles -->
+    <g filter="url(#bokehBlur)">
+      <circle cx="155" cy="135" r="52" fill="#d9e6a8" opacity="0.16"/>
+      <circle cx="245" cy="88" r="34" fill="#eef5c6" opacity="0.18"/>
+      <circle cx="95" cy="260" r="42" fill="#a8bd73" opacity="0.13"/>
+      <circle cx="330" cy="175" r="28" fill="#c7d98c" opacity="0.14"/>
+      <circle cx="790" cy="145" r="46" fill="#7aa18c" opacity="0.1"/>
+      <circle cx="885" cy="275" r="36" fill="#63878c" opacity="0.11"/>
+      <circle cx="140" cy="590" r="58" fill="#758f4c" opacity="0.11"/>
+      <circle cx="880" cy="540" r="48" fill="#4d6e6e" opacity="0.1"/>
+      <circle cx="745" cy="895" r="64" fill="#4f6e5c" opacity="0.1"/>
+      <circle cx="215" cy="910" r="50" fill="#5c733d" opacity="0.12"/>
+      <circle cx="430" cy="85" r="22" fill="#e6edb4" opacity="0.13"/>
+      <circle cx="680" cy="220" r="30" fill="#8fa86a" opacity="0.09"/>
+      <circle cx="920" cy="720" r="38" fill="#587c82" opacity="0.1"/>
+      <circle cx="80" cy="430" r="26" fill="#9ab366" opacity="0.12"/>
+    </g>
+    <rect width="1024" height="1024" fill="url(#warmLight)"/>
+    <rect width="1024" height="1024" fill="url(#coolFill)"/>
+  </g>
+
+  <!-- LAYER 2: SOFT CONTACT & DEPTH SHADOWS -->
+  <g id="layer-shadows" filter="url(#bgBlur)">
+    <ellipse cx="525" cy="500" rx="275" ry="260" fill="#090204" opacity="0.58"/>
+    <ellipse cx="360" cy="755" rx="185" ry="75" transform="rotate(-14 360 755)" fill="#060c05" opacity="0.55"/>
+    <ellipse cx="690" cy="745" rx="190" ry="75" transform="rotate(16 690 745)" fill="#050b07" opacity="0.55"/>
+  </g>
+
+  <!-- LAYER 3: STEM, SEPALS, AND TWO GREEN LEAVES -->
+  <g id="layer-foliage">
+    <!-- Main Stem -->
+    <path d="M494,615 C490,715 482,840 468,1024 L506,1024 C516,845 524,720 532,615 Z" fill="url(#stemGrad)"/>
+    <!-- Stem sunlit highlight & right rim -->
+    <path d="M497,620 C493,720 485,845 473,1024 L481,1024 C492,845 500,720 503,620 Z" fill="#a2c462" opacity="0.38" filter="url(#microBlur)"/>
+    <path d="M525,620 C518,720 510,845 500,1024 L505,1024 C515,845 523,720 530,620 Z" fill="#6b9470" opacity="0.22"/>
+    <!-- Thorns on stem -->
+    <path d="M487,785 C474,784 464,778 458,770 C467,782 474,793 485,808 Z" fill="#4f3322"/>
+    <path d="M486,787 C475,785 466,779 460,772 C469,781 477,788 485,797 Z" fill="#8f5d3e" opacity="0.6"/>
+    <path d="M518,865 C532,866 544,872 552,882 C540,874 528,874 516,888 Z" fill="#3b2316"/>
+    <path d="M479,925 C467,926 456,920 448,912 C458,925 466,936 477,950 Z" fill="#472d1d"/>
+
+    <!-- LEFT GREEN LEAF (sunlit, detailed veins, serrated edge) -->
+    <g id="leaf-left">
+      <!-- Petiole / leaf stalk -->
+      <path d="M492,722 C462,728 435,734 405,742 L408,751 C438,742 465,736 493,733 Z" fill="#4c6e26"/>
+      <!-- Upper-half of left leaf (brighter, catching upper-left light) -->
+      <path d="M412,744 C388,708 355,686 324,678 L314,685 L296,675 L288,683 L266,677 L260,687 L238,686 L234,697 L212,702 L211,713 L188,724 L190,735 L165,752 C215,755 295,752 412,744 Z" fill="url(#leafLeftTop)"/>
+      <!-- Lower-half of left leaf (shaded fold) -->
+      <path d="M412,744 C295,752 215,755 165,752 L182,765 L178,775 L202,784 L200,795 L226,801 L226,812 L254,813 L257,822 L286,818 L292,825 L322,814 L331,819 L360,801 C385,786 402,766 412,744 Z" fill="url(#leafLeftBot)"/>
+      <!-- Subtle specular sheen on upper leaf surface -->
+      <path d="M368,706 C322,692 268,696 218,722 C264,715 316,716 368,728 Z" fill="#b4d973" opacity="0.18" filter="url(#softBlur)"/>
+      <!-- Midrib vein -->
+      <path d="M412,744 C340,747 252,750 172,752" fill="none" stroke="#8ab04b" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M412,746 C340,749 252,752 172,753" fill="none" stroke="#1e330e" stroke-width="1.4" opacity="0.7"/>
+      <!-- Lateral veins (upper half) -->
+      <g fill="none" stroke="#7da340" stroke-width="1.4" opacity="0.65" stroke-linecap="round">
+        <path d="M380,745 C365,722 346,702 325,688"/>
+        <path d="M350,746 C334,721 312,701 290,686"/>
+        <path d="M318,747 C302,723 280,704 256,692"/>
+        <path d="M286,748 C270,727 248,712 224,704"/>
+        <path d="M252,749 C238,732 220,722 198,720"/>
+        <path d="M218,750 C206,740 194,734 178,736"/>
+      </g>
+      <!-- Lateral veins (lower half) -->
+      <g fill="none" stroke="#4f7325" stroke-width="1.3" opacity="0.65" stroke-linecap="round">
+        <path d="M378,746 C362,768 345,786 325,802"/>
+        <path d="M346,747 C330,770 310,790 288,808"/>
+        <path d="M312,748 C295,771 275,792 252,806"/>
+        <path d="M278,749 C262,770 242,786 220,795"/>
+        <path d="M244,750 C230,766 214,776 196,780"/>
+        <path d="M210,751 C198,760 188,765 176,766"/>
+      </g>
+      <!-- Cast shadow from rose onto left leaf base -->
+      <path d="M412,744 C385,708 355,688 326,680 C340,715 352,755 362,798 C388,782 404,764 412,744 Z" fill="#0d1706" opacity="0.42" filter="url(#softBlur)"/>
+    </g>
+
+    <!-- RIGHT GREEN LEAF (angled, cool rim light, rose shadow) -->
+    <g id="leaf-right">
+      <!-- Petiole -->
+      <path d="M522,748 C552,746 580,748 612,754 L610,763 C578,758 550,756 520,758 Z" fill="#2f4a18"/>
+      <!-- Upper-half of right leaf -->
+      <path d="M606,755 C634,714 670,688 706,676 L716,683 L736,672 L744,681 L766,674 L773,685 L796,683 L800,695 L824,699 L825,712 L848,722 L846,734 L872,752 C818,758 730,758 606,755 Z" fill="url(#leafRightTop)"/>
+      <!-- Lower-half of right leaf -->
+      <path d="M606,755 C730,758 818,758 872,752 L852,768 L856,778 L830,789 L832,800 L804,807 L802,818 L774,820 L770,830 L738,826 L732,834 L700,822 L690,828 L658,808 C632,792 616,774 606,755 Z" fill="url(#leafRightBot)"/>
+      <!-- Cool rim highlight on right outer edge -->
+      <path d="M744,681 C782,684 824,704 868,750 C835,716 792,692 744,681 Z" fill="#8cc296" opacity="0.28" filter="url(#microBlur)"/>
+      <!-- Midrib -->
+      <path d="M606,755 C684,757 776,756 864,752" fill="none" stroke="#648a34" stroke-width="3" stroke-linecap="round"/>
+      <path d="M606,757 C684,759 776,758 864,754" fill="none" stroke="#132109" stroke-width="1.4" opacity="0.75"/>
+      <!-- Lateral veins -->
+      <g fill="none" stroke="#5d8230" stroke-width="1.35" opacity="0.6" stroke-linecap="round">
+        <path d="M640,756 C656,728 678,704 702,686"/>
+        <path d="M674,756 C692,728 716,704 740,686"/>
+        <path d="M708,756 C726,729 750,708 775,692"/>
+        <path d="M744,756 C762,733 785,716 810,705"/>
+        <path d="M780,755 C796,738 815,726 838,722"/>
+        <path d="M816,754 C828,743 842,738 858,738"/>
+      </g>
+      <g fill="none" stroke="#3c591c" stroke-width="1.25" opacity="0.6" stroke-linecap="round">
+        <path d="M644,757 C662,780 682,798 704,812"/>
+        <path d="M680,757 C698,782 720,802 744,818"/>
+        <path d="M716,757 C734,782 756,802 780,814"/>
+        <path d="M752,756 C770,778 790,794 812,802"/>
+        <path d="M788,755 C804,772 820,782 840,786"/>
+      </g>
+      <!-- Cast shadow from rose bloom -->
+      <path d="M606,755 C636,712 672,688 710,676 C694,718 680,762 666,812 C636,794 618,775 606,755 Z" fill="#081205" opacity="0.48" filter="url(#softBlur)"/>
+    </g>
+
+    <!-- Sepals peeking beneath the rose -->
+    <g id="sepals">
+      <path d="M475,610 C442,638 408,656 368,662 C406,668 446,662 485,638 Z" fill="url(#sepalGrad)"/>
+      <path d="M548,608 C584,634 622,652 664,655 C626,664 584,660 542,636 Z" fill="url(#sepalGrad)"/>
+      <path d="M502,620 C495,656 485,686 472,714 C495,692 512,664 522,625 Z" fill="url(#sepalGrad)"/>
+    </g>
+  </g>
+
+  <!-- LAYER 4: THE PHOTOREALISTIC RED ROSE IN FULL BLOOM -->
+  <g id="layer-rose" filter="url(#velvetGrain)">
+
+    <!-- RING 1: OUTERMOST REFLEXED PETALS (8 large petals) -->
+    <g id="ring-1">
+      <!-- Outer Top-Left -->
+      <path d="M465,335 C380,220 265,245 250,340 C238,415 310,485 425,475 Z" fill="url(#petalSunlit)"/>
+      <path d="M465,335 C380,220 265,245 250,340 C272,272 365,248 455,332 Z" fill="url(#petalRimWarm)"/>
+      <path d="M430,455 C355,445 305,395 288,335" fill="none" stroke="#ff7a85" stroke-width="1.2" opacity="0.22"/>
+      <!-- Outer Top -->
+      <path d="M420,310 C435,175 565,155 628,242 C675,308 610,400 490,395 Z" fill="url(#petalSunlit)"/>
+      <path d="M420,310 C435,175 565,155 628,242 C572,180 462,195 432,308 Z" fill="url(#petalRimWarm)"/>
+      <!-- Outer Top-Right -->
+      <path d="M565,320 C675,215 785,265 780,368 C776,450 685,505 570,475 Z" fill="url(#petalMid)"/>
+      <path d="M565,320 C675,215 785,265 780,368 C768,288 672,240 572,324 Z" fill="url(#petalRimCool)"/>
+      <!-- Outer Right -->
+      <path d="M595,435 C740,390 820,475 780,572 C742,662 622,660 545,575 Z" fill="url(#petalShade)"/>
+      <path d="M595,435 C740,390 820,475 780,572 C795,492 728,418 602,442 Z" fill="url(#petalRimCool)"/>
+      <!-- Outer Bottom-Right -->
+      <path d="M555,515 C680,555 715,675 630,722 C548,768 452,705 460,590 Z" fill="url(#petalShade)"/>
+      <path d="M680,655 C648,712 565,738 498,700 C562,722 638,700 680,655 Z" fill="url(#petalRimCool)" opacity="0.6"/>
+      <!-- Outer Bottom -->
+      <path d="M485,540 C545,675 460,765 365,725 C282,690 278,582 380,520 Z" fill="url(#petalMid)"/>
+      <path d="M365,725 C305,692 292,612 355,548 C312,612 325,682 375,716 Z" fill="url(#petalRimWarm)" opacity="0.45"/>
+      <!-- Outer Bottom-Left -->
+      <path d="M425,495 C305,595 210,555 215,455 C220,365 320,335 435,415 Z" fill="url(#petalSunlit)"/>
+      <path d="M215,455 C220,378 302,350 402,400 C312,366 238,395 224,462 Z" fill="url(#petalRimWarm)" opacity="0.7"/>
+      <!-- Outer Left -->
+      <path d="M430,395 C300,340 225,415 245,505 C265,590 368,605 462,530 Z" fill="url(#petalMid)"/>
+      <path d="M245,505 C235,432 295,368 405,398 C310,382 255,435 256,502 Z" fill="url(#petalRimWarm)" opacity="0.55"/>
+    </g>
+
+    <!-- Soft ambient occlusion shadow between Ring 1 and Ring 2 -->
+    <ellipse cx="512" cy="465" rx="205" ry="195" fill="url(#cupShadow)" filter="url(#medBlur)"/>
+
+    <!-- RING 2: LARGE FULL OUTER-MID PETALS (9 petals) -->
+    <g id="ring-2">
+      <!-- R2 Top-Left -->
+      <path d="M485,355 C415,245 305,275 305,368 C305,442 382,495 478,468 Z" fill="url(#petalSunlit)"/>
+      <path d="M485,355 C415,245 305,275 305,368 C322,295 410,268 480,352 Z" fill="url(#petalRimWarm)"/>
+      <!-- R2 Top -->
+      <path d="M450,335 C475,212 595,205 632,292 C662,362 595,435 495,418 Z" fill="url(#petalSunlit)"/>
+      <path d="M450,335 C475,212 595,205 632,292 C588,225 490,232 458,332 Z" fill="url(#petalRimWarm)"/>
+      <!-- R2 Top-Right -->
+      <path d="M555,345 C655,260 742,315 728,408 C715,485 628,522 540,480 Z" fill="url(#petalMid)"/>
+      <path d="M555,345 C655,260 742,315 728,408 C725,332 652,282 562,348 Z" fill="url(#petalRimCool)"/>
+      <!-- R2 Right -->
+      <path d="M578,438 C698,415 758,495 712,578 C668,655 568,645 515,560 Z" fill="url(#petalShade)"/>
+      <path d="M578,438 C698,415 758,495 712,578 C734,508 688,438 584,445 Z" fill="url(#petalRimCool)"/>
+      <!-- R2 Bottom-Right -->
+      <path d="M538,505 C640,548 655,652 575,688 C498,722 425,658 448,562 Z" fill="url(#petalShade)"/>
+      <path d="M622,625 C592,678 518,698 465,658 C518,682 585,668 622,625 Z" fill="url(#petalRimCool)" opacity="0.5"/>
+      <!-- R2 Bottom -->
+      <path d="M485,522 C522,638 438,712 358,672 C288,638 298,542 392,495 Z" fill="url(#petalMid)"/>
+      <path d="M358,672 C308,642 308,568 372,515 C325,568 328,635 368,664 Z" fill="url(#petalRimWarm)" opacity="0.45"/>
+      <!-- R2 Bottom-Left -->
+      <path d="M438,488 C332,568 258,525 272,438 C285,362 372,345 458,418 Z" fill="url(#petalSunlit)"/>
+      <path d="M272,438 C285,375 358,360 438,410 C364,375 298,392 282,444 Z" fill="url(#petalRimWarm)" opacity="0.72"/>
+      <!-- R2 Left-Mid -->
+      <path d="M448,408 C345,358 282,418 302,495 C322,568 408,582 480,515 Z" fill="url(#petalMid)"/>
+      <path d="M302,495 C292,432 342,380 432,408 C355,394 308,438 312,492 Z" fill="url(#petalRimWarm)" opacity="0.55"/>
+    </g>
+
+    <!-- Cup shadow between Ring 2 and Ring 3 -->
+    <ellipse cx="512" cy="458" rx="168" ry="158" fill="url(#cupShadow)" filter="url(#medBlur)"/>
+
+    <!-- RING 3: CUPPING MID PETALS (8 petals) -->
+    <g id="ring-3">
+      <!-- R3 Top-Left -->
+      <path d="M495,375 C442,282 348,308 352,388 C355,452 422,492 498,465 Z" fill="url(#petalSunlit)"/>
+      <path d="M495,375 C442,282 348,308 352,388 C366,326 438,304 492,372 Z" fill="url(#petalRimWarm)"/>
+      <!-- R3 Top -->
+      <path d="M468,358 C495,255 595,252 622,328 C642,388 582,445 502,428 Z" fill="url(#petalSunlit)"/>
+      <path d="M468,358 C495,255 595,252 622,328 C586,272 505,274 475,356 Z" fill="url(#petalRimWarm)"/>
+      <!-- R3 Top-Right -->
+      <path d="M548,368 C632,302 702,352 685,432 C670,498 595,522 528,482 Z" fill="url(#petalMid)"/>
+      <path d="M548,368 C632,302 702,352 685,432 C682,366 628,322 554,370 Z" fill="url(#petalRimCool)"/>
+      <!-- R3 Right -->
+      <path d="M565,445 C662,432 705,502 662,568 C622,628 538,615 500,542 Z" fill="url(#petalShade)"/>
+      <path d="M565,445 C662,432 705,502 662,568 C682,510 648,452 570,450 Z" fill="url(#petalRimCool)"/>
+      <!-- R3 Bottom-Right -->
+      <path d="M528,498 C608,538 612,622 542,648 C478,672 422,615 448,538 Z" fill="url(#petalMid)"/>
+      <!-- R3 Bottom -->
+      <path d="M482,508 C508,602 435,658 372,622 C318,590 332,512 408,478 Z" fill="url(#petalMid)"/>
+      <path d="M372,622 C332,595 338,535 392,492 C352,535 352,590 382,615 Z" fill="url(#petalRimWarm)" opacity="0.5"/>
+      <!-- R3 Bottom-Left -->
+      <path d="M448,478 C365,538 308,498 325,428 C340,368 412,358 475,422 Z" fill="url(#petalSunlit)"/>
+      <path d="M325,428 C338,378 398,370 462,416 C402,382 348,392 334,434 Z" fill="url(#petalRimWarm)" opacity="0.75"/>
+      <!-- R3 Left -->
+      <path d="M458,418 C378,378 332,425 348,488 C365,548 432,558 492,502 Z" fill="url(#petalMid)"/>
+    </g>
+
+    <!-- Deep inner shadow before Ring 4 -->
+    <ellipse cx="510" cy="454" rx="130" ry="122" fill="url(#cupShadow)" filter="url(#softBlur)"/>
+
+    <!-- RING 4: INNER-MID CURLING PETALS (7 petals) -->
+    <g id="ring-4">
+      <!-- R4 Top-Left -->
+      <path d="M502,392 C462,318 388,342 392,408 C396,462 452,492 508,466 Z" fill="url(#petalSunlit)"/>
+      <path d="M502,392 C462,318 388,342 392,408 C406,356 460,338 500,390 Z" fill="url(#petalRimWarm)"/>
+      <!-- R4 Top -->
+      <path d="M482,378 C508,298 592,300 610,362 C625,412 572,455 508,438 Z" fill="url(#petalMid)"/>
+      <path d="M482,378 C508,298 592,300 610,362 C582,318 515,316 488,376 Z" fill="url(#petalRimWarm)" opacity="0.8"/>
+      <!-- R4 Right -->
+      <path d="M542,392 C612,345 660,392 640,458 C622,512 558,525 512,482 Z" fill="url(#petalCore)"/>
+      <path d="M542,392 C612,345 660,392 640,458 C640,404 604,362 546,394 Z" fill="url(#petalRimCool)" opacity="0.85"/>
+      <!-- R4 Bottom-Right -->
+      <path d="M542,458 C615,465 632,535 582,575 C532,612 468,582 472,515 Z" fill="url(#petalCore)"/>
+      <path d="M598,552 C565,588 505,592 480,552 C512,578 562,578 598,552 Z" fill="url(#petalRimCool)" opacity="0.5"/>
+      <!-- R4 Bottom -->
+      <path d="M492,492 C515,568 455,612 402,578 C358,548 372,482 432,462 Z" fill="url(#petalMid)"/>
+      <path d="M402,578 C370,552 378,500 422,472 C388,502 386,548 410,570 Z" fill="url(#petalRimWarm)" opacity="0.6"/>
+      <!-- R4 Left -->
+      <path d="M465,468 C398,508 358,472 375,418 C392,372 448,372 492,425 Z" fill="url(#petalSunlit)"/>
+      <path d="M375,418 C390,382 438,380 482,420 C438,392 396,396 382,424 Z" fill="url(#petalRimWarm)" opacity="0.85"/>
+    </g>
+
+    <!-- Deep velvet shadow before Ring 5 -->
+    <ellipse cx="508" cy="452" rx="95" ry="90" fill="#170003" opacity="0.65" filter="url(#softBlur)"/>
+
+    <!-- RING 5: TIGHT INNER PETALS (6 petals) -->
+    <g id="ring-5">
+      <!-- R5 Top-Left -->
+      <path d="M506,408 C476,356 422,374 426,422 C430,462 472,482 512,462 Z" fill="url(#petalMid)"/>
+      <path d="M506,408 C476,356 422,374 426,422 C438,384 475,370 504,406 Z" fill="url(#petalRimWarm)" opacity="0.9"/>
+      <!-- R5 Top-Right -->
+      <path d="M495,396 C522,344 585,352 592,402 C598,442 555,472 508,452 Z" fill="url(#petalCore)"/>
+      <path d="M495,396 C522,344 585,352 592,402 C574,364 526,358 500,396 Z" fill="url(#petalRimWarm)" opacity="0.65"/>
+      <!-- R5 Right -->
+      <path d="M535,418 C588,392 618,432 595,480 C575,522 522,522 498,482 Z" fill="url(#petalCore)"/>
+      <path d="M535,418 C588,392 618,432 595,480 C602,438 580,406 538,420 Z" fill="url(#petalRimCool)" opacity="0.75"/>
+      <!-- R5 Bottom -->
+      <path d="M518,468 C552,518 502,562 452,535 C412,512 418,462 468,452 Z" fill="url(#petalCore)"/>
+      <path d="M452,535 C422,515 426,475 462,458 C436,478 434,512 458,528 Z" fill="url(#petalRimWarm)" opacity="0.55"/>
+      <!-- R5 Left -->
+      <path d="M478,462 C432,488 402,458 418,418 C432,385 475,390 502,432 Z" fill="url(#petalSunlit)"/>
+      <path d="M418,418 C432,392 468,396 496,428 C466,404 436,404 424,424 Z" fill="url(#petalRimWarm)" opacity="0.9"/>
+    </g>
+
+    <!-- Deep core cavity shadow -->
+    <circle cx="508" cy="448" r="62" fill="#120002" opacity="0.82" filter="url(#softBlur)"/>
+
+    <!-- RING 6: SPIRAL HEART / CORE OF THE ROSE -->
+    <g id="ring-6">
+      <path d="M508,418 C484,386 448,402 454,436 C460,466 494,478 522,458 Z" fill="url(#petalCore)"/>
+      <path d="M508,418 C484,386 448,402 454,436 C462,408 486,398 506,418 Z" fill="url(#petalRimWarm)" opacity="0.9"/>
+
+      <path d="M502,412 C526,382 565,396 562,432 C560,462 526,478 498,458 Z" fill="url(#petalCore)"/>
+      <path d="M502,412 C526,382 565,396 562,432 C554,404 526,394 505,412 Z" fill="url(#petalRimWarm)" opacity="0.7"/>
+
+      <path d="M524,432 C558,425 568,460 542,484 C518,505 482,492 482,462 Z" fill="url(#petalCore)"/>
+      <path d="M524,432 C558,425 568,460 542,484 C554,462 548,436 526,435 Z" fill="url(#petalRimCool)" opacity="0.65"/>
+
+      <path d="M498,462 C472,486 448,462 462,435 C474,412 505,418 518,442 Z" fill="url(#petalMid)"/>
+      <path d="M462,435 C474,418 498,422 512,440 C496,426 476,426 466,438 Z" fill="url(#petalRimWarm)" opacity="0.95"/>
+
+      <!-- Innermost tight spiral bud -->
+      <circle cx="508" cy="446" r="24" fill="#170003"/>
+      <path d="M508,426 C526,426 534,444 522,458 C510,470 490,464 488,448 C486,434 500,426 512,432 C522,438 522,452 512,456 C502,460 494,450 498,442" fill="none" stroke="#c91229" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M508,426 C524,426 532,442 522,456" fill="none" stroke="#ff6b78" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+      <path d="M488,448 C486,435 498,426 512,432" fill="none" stroke="#ff7a85" stroke-width="1.6" stroke-linecap="round" opacity="0.9"/>
+      <circle cx="507" cy="445" r="7" fill="#140002"/>
+    </g>
+
+    <!-- Fine Petal Creases & Translucent Veining Accents -->
+    <g fill="none" stroke-linecap="round" opacity="0.22">
+      <path d="M325,315 C355,342 385,375 412,415" stroke="#ff8a94" stroke-width="1.4"/>
+      <path d="M525,210 C522,252 518,295 512,338" stroke="#ff8a94" stroke-width="1.3"/>
+      <path d="M685,312 C652,345 620,378 588,412" stroke="#ff6b7d" stroke-width="1.2"/>
+      <path d="M725,525 C680,522 638,518 595,512" stroke="#ff6b7d" stroke-width="1.2"/>
+      <path d="M385,685 C405,642 425,602 442,560" stroke="#ff8a94" stroke-width="1.3"/>
+      <path d="M265,455 C308,458 352,462 395,468" stroke="#ff8a94" stroke-width="1.4"/>
+    </g>
+  </g>
+
+  <!-- LAYER 5: PHOTOREALISTIC DEWDROPS & MACRO FINISH -->
+  <g id="layer-dewdrops">
+    <!-- Dewdrop 1: Large prominent drop on sunlit upper-left outer petal -->
+    <g transform="translate(328, 324)">
+      <ellipse cx="3" cy="5" rx="13" ry="11" fill="#1a0004" opacity="0.58" filter="url(#microBlur)"/>
+      <ellipse cx="0" cy="0" rx="12" ry="10.5" fill="url(#dewBody)"/>
+      <ellipse cx="2" cy="2" rx="10" ry="8.5" fill="url(#dewCaustic)"/>
+      <ellipse cx="-4.2" cy="-3.8" rx="3.4" ry="2.2" transform="rotate(-28 -4.2 -3.8)" fill="#ffffff" opacity="0.94"/>
+      <circle cx="4.8" cy="4.2" r="1.4" fill="#ffd9de" opacity="0.85"/>
+    </g>
+
+    <!-- Dewdrop 2: Medium drop on upper sunlit petal -->
+    <g transform="translate(495, 248)">
+      <ellipse cx="2.5" cy="4" rx="10.5" ry="9" fill="#1a0004" opacity="0.55" filter="url(#microBlur)"/>
+      <ellipse cx="0" cy="0" rx="9.5" ry="8.5" fill="url(#dewBody)"/>
+      <ellipse cx="1.8" cy="1.8" rx="8" ry="7" fill="url(#dewCaustic)"/>
+      <ellipse cx="-3.4" cy="-3" rx="2.8" ry="1.8" transform="rotate(-25 -3.4 -3)" fill="#ffffff" opacity="0.95"/>
+      <circle cx="3.8" cy="3.4" r="1.1" fill="#ffd9de" opacity="0.8"/>
+    </g>
+
+    <!-- Dewdrop 3: Large drop on left-mid petal -->
+    <g transform="translate(342, 468)">
+      <ellipse cx="3" cy="5" rx="14" ry="11.5" fill="#1a0004" opacity="0.6" filter="url(#microBlur)"/>
+      <ellipse cx="0" cy="0" rx="12.5" ry="10.5" fill="url(#dewBody)"/>
+      <ellipse cx="2.2" cy="2.2" rx="10.5" ry="8.5" fill="url(#dewCaustic)"/>
+      <ellipse cx="-4.5" cy="-3.8" rx="3.6" ry="2.2" transform="rotate(-22 -4.5 -3.8)" fill="#ffffff" opacity="0.95"/>
+      <circle cx="5" cy="4.2" r="1.5" fill="#ffd9de" opacity="0.85"/>
+    </g>
+
+    <!-- Dewdrop 4: Medium drop on top-right mid petal -->
+    <g transform="translate(652, 338)">
+      <ellipse cx="2.5" cy="4" rx="10" ry="8.8" fill="#140003" opacity="0.58" filter="url(#microBlur)"/>
+      <ellipse cx="0" cy="0" rx="9" ry="8" fill="url(#dewBody)"/>
+      <ellipse cx="1.6" cy="1.6" rx="7.5" ry="6.5" fill="url(#dewCaustic)"/>
+      <ellipse cx="-3.2" cy="-2.8" rx="2.6" ry="1.7" transform="rotate(-25 -3.2 -2.8)" fill="#ffffff" opacity="0.9"/>
+      <circle cx="3.5" cy="3.2" r="1.1" fill="#ffd9de" opacity="0.75"/>
+    </g>
+
+    <!-- Dewdrop 5: Medium-large drop on right outer petal -->
+    <g transform="translate(714, 512)">
+      <ellipse cx="3" cy="4.5" rx="11.5" ry="9.8" fill="#140003" opacity="0.6" filter="url(#microBlur)"/>
+      <ellipse cx="0" cy="0" rx="10.5" ry="9" fill="url(#dewBody)"/>
+      <ellipse cx="2" cy="2" rx="8.5" ry="7.2" fill="url(#dewCaustic)"/>
+      <ellipse cx="-3.8" cy="-3.2" rx="3" ry="1.9" transform="rotate(-26 -3.8 -3.2)" fill="#ffffff" opacity="0.88"/>
+      <circle cx="4.2" cy="3.6" r="1.2" fill="#ffd9de" opacity="0.75"/>
+    </g>
+
+    <!-- Dewdrop 6: Large clinging drop near bottom-left petal edge -->
+    <g transform="translate(382, 618)">
+      <ellipse cx="3" cy="5.5" rx="13.5" ry="12" fill="#1a0004" opacity="0.62" filter="url(#microBlur)"/>
+      <ellipse cx="0" cy="0" rx="12" ry="11" fill="url(#dewBody)"/>
+      <ellipse cx="2" cy="2.5" rx="10" ry="9" fill="url(#dewCaustic)"/>
+      <ellipse cx="-4.2" cy="-4" rx="3.4" ry="2.2" transform="rotate(-30 -4.2 -4)" fill="#ffffff" opacity="0.94"/>
+      <circle cx="4.5" cy="4.8" r="1.4" fill="#ffd9de" opacity="0.85"/>
+    </g>
+
+    <!-- Dewdrop 7: Medium drop on bottom-right petal -->
+    <g transform="translate(572, 635)">
+      <ellipse cx="2.5" cy="4" rx="10" ry="8.5" fill="#120002" opacity="0.6" filter="url(#microBlur)"/>
+      <ellipse cx="0" cy="0" rx="9" ry="7.8" fill="url(#dewBody)"/>
+      <ellipse cx="1.8" cy="1.8" rx="7.5" ry="6.2" fill="url(#dewCaustic)"/>
+      <ellipse cx="-3.2" cy="-2.8" rx="2.6" ry="1.6" transform="rotate(-24 -3.2 -2.8)" fill="#ffffff" opacity="0.88"/>
+      <circle cx="3.6" cy="3" r="1" fill="#ffd9de" opacity="0.75"/>
+    </g>
+
+    <!-- Dewdrop 8: Small crisp drop on inner-mid petal -->
+    <g transform="translate(445, 362)">
+      <ellipse cx="2" cy="3" rx="7.5" ry="6.5" fill="#1a0004" opacity="0.55" filter="url(#microBlur)"/>
+      <ellipse cx="0" cy="0" rx="6.8" ry="6" fill="url(#dewBody)"/>
+      <ellipse cx="1.2" cy="1.2" rx="5.5" ry="4.8" fill="url(#dewCaustic)"/>
+      <ellipse cx="-2.4" cy="-2.2" rx="2" ry="1.3" transform="rotate(-25 -2.4 -2.2)" fill="#ffffff" opacity="0.95"/>
+    </g>
+
+    <!-- Dewdrop 9: Small crisp drop near inner curl -->
+    <g transform="translate(568, 412)">
+      <ellipse cx="2" cy="3" rx="7" ry="6.2" fill="#140003" opacity="0.55" filter="url(#microBlur)"/>
+      <ellipse cx="0" cy="0" rx="6.2" ry="5.5" fill="url(#dewBody)"/>
+      <ellipse cx="1.2" cy="1.2" rx="5" ry="4.4" fill="url(#dewCaustic)"/>
+      <ellipse cx="-2.2" cy="-2" rx="1.8" ry="1.2" transform="rotate(-25 -2.2 -2)" fill="#ffffff" opacity="0.92"/>
+    </g>
+
+    <!-- Dewdrop 10: Tiny beads cluster on sunlit upper-left petal -->
+    <g transform="translate(302, 348)">
+      <circle cx="1" cy="2" r="4.5" fill="#1a0004" opacity="0.5"/>
+      <circle cx="0" cy="0" r="4.2" fill="url(#dewBody)"/>
+      <circle cx="-1.5" cy="-1.5" r="1.3" fill="#ffffff" opacity="0.95"/>
+    </g>
+    <g transform="translate(352, 305)">
+      <circle cx="1" cy="1.8" r="3.8" fill="#1a0004" opacity="0.5"/>
+      <circle cx="0" cy="0" r="3.5" fill="url(#dewBody)"/>
+      <circle cx="-1.2" cy="-1.2" r="1.1" fill="#ffffff" opacity="0.95"/>
+    </g>
+    <g transform="translate(468, 268)">
+      <circle cx="1" cy="1.8" r="4.2" fill="#1a0004" opacity="0.5"/>
+      <circle cx="0" cy="0" r="3.8" fill="url(#dewBody)"/>
+      <circle cx="-1.3" cy="-1.3" r="1.2" fill="#ffffff" opacity="0.95"/>
+    </g>
+    <g transform="translate(538, 232)">
+      <circle cx="1.2" cy="2" r="5" fill="#1a0004" opacity="0.5"/>
+      <circle cx="0" cy="0" r="4.6" fill="url(#dewBody)"/>
+      <circle cx="-1.6" cy="-1.6" r="1.4" fill="#ffffff" opacity="0.95"/>
+    </g>
+    <g transform="translate(618, 365)">
+      <circle cx="1" cy="1.8" r="4" fill="#140003" opacity="0.5"/>
+      <circle cx="0" cy="0" r="3.6" fill="url(#dewBody)"/>
+      <circle cx="-1.2" cy="-1.2" r="1.1" fill="#ffffff" opacity="0.9"/>
+    </g>
+    <g transform="translate(678, 488)">
+      <circle cx="1.2" cy="2" r="4.8" fill="#140003" opacity="0.55"/>
+      <circle cx="0" cy="0" r="4.4" fill="url(#dewBody)"/>
+      <circle cx="-1.5" cy="-1.5" r="1.3" fill="#ffffff" opacity="0.9"/>
+    </g>
+    <g transform="translate(415, 588)">
+      <circle cx="1" cy="2" r="4.6" fill="#1a0004" opacity="0.52"/>
+      <circle cx="0" cy="0" r="4.2" fill="url(#dewBody)"/>
+      <circle cx="-1.4" cy="-1.4" r="1.3" fill="#ffffff" opacity="0.92"/>
+    </g>
+    <g transform="translate(278, 438)">
+      <circle cx="1.2" cy="2.2" r="5.5" fill="#1a0004" opacity="0.52"/>
+      <circle cx="0" cy="0" r="5.2" fill="url(#dewBody)"/>
+      <circle cx="-1.8" cy="-1.8" r="1.6" fill="#ffffff" opacity="0.95"/>
+    </g>
+    <g transform="translate(505, 532)">
+      <circle cx="1" cy="1.8" r="4.2" fill="#140003" opacity="0.52"/>
+      <circle cx="0" cy="0" r="3.8" fill="url(#dewBody)"/>
+      <circle cx="-1.3" cy="-1.3" r="1.2" fill="#ffffff" opacity="0.9"/>
+    </g>
+
+    <!-- Dewdrops on the green leaves -->
+    <g transform="translate(278, 722)">
+      <ellipse cx="2.5" cy="4" rx="10" ry="8" fill="#081204" opacity="0.55" filter="url(#microBlur)"/>
+      <ellipse cx="0" cy="0" rx="9" ry="7.2" fill="url(#dewLeafBody)"/>
+      <ellipse cx="-3.2" cy="-2.4" rx="2.6" ry="1.6" transform="rotate(-22 -3.2 -2.4)" fill="#ffffff" opacity="0.92"/>
+      <circle cx="3.6" cy="2.6" r="1.1" fill="#e6f7c6" opacity="0.8"/>
+    </g>
+    <g transform="translate(232, 742)">
+      <circle cx="1.2" cy="2" r="4.8" fill="#081204" opacity="0.5"/>
+      <circle cx="0" cy="0" r="4.4" fill="url(#dewLeafBody)"/>
+      <circle cx="-1.5" cy="-1.4" r="1.3" fill="#ffffff" opacity="0.92"/>
+    </g>
+    <g transform="translate(768, 728)">
+      <ellipse cx="2" cy="3.5" rx="8.5" ry="6.8" fill="#081204" opacity="0.52" filter="url(#microBlur)"/>
+      <ellipse cx="0" cy="0" rx="7.6" ry="6.2" fill="url(#dewLeafBody)"/>
+      <ellipse cx="-2.6" cy="-2" rx="2.2" ry="1.3" transform="rotate(-22 -2.6 -2)" fill="#ffffff" opacity="0.88"/>
+      <circle cx="3" cy="2.2" r="1" fill="#d9f2b3" opacity="0.75"/>
+    </g>
+  </g>
+
+  <!-- Subtle Macro Lens Vignette -->
+  <rect width="1024" height="1024" fill="url(#vignette)" pointer-events="none"/>
+</svg>

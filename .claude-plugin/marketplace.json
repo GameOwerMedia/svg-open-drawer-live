@@ -1,0 +1,15 @@
+{
+  "name": "svg-open-drawer-live",
+  "owner": {
+    "name": "OverJK"
+  },
+  "plugins": [
+    {
+      "name": "svg-open-drawer-live",
+      "source": "./",
+      "description": "Watch a language model paint SVG layer by layer through OpenRouter and compare models side by side.",
+      "license": "Apache-2.0"
+    }
+  ],
+  "description": "Watch a language model paint SVG layer by layer and compare models side by side."
+}

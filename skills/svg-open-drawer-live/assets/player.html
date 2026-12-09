@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SVG Open Drawer Live player</title>
+<style>
+:root[data-theme=dark]{color-scheme:dark}:root[data-theme=light]{color-scheme:light}
+:root{color-scheme:dark light;--bg:#101216;--fg:#e6e8ee;--bar:#181b21;--acc:#5aa0ff}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){--bg:#f2f3f5;--fg:#1b1e24;--bar:#e4e6ea;--acc:#1b63d6}}
+:root[data-theme=light]{--bg:#f2f3f5;--fg:#1b1e24;--bar:#e4e6ea;--acc:#1b63d6}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--fg);font:14px system-ui,Segoe UI,sans-serif}
+#wrap{display:flex;flex-direction:column;height:100vh}
+#stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+#art{height:100%;aspect-ratio:1/1;background:#fff}#art img{width:100%;height:100%;display:block}
+#bar{height:54px;background:var(--bar);display:flex;flex-direction:column;justify-content:center;padding:0 16px;gap:2px}
+#bar b{color:var(--acc)}#prog{height:3px;background:rgba(128,128,128,.3)}#prog i{display:block;height:3px;width:0;background:var(--acc)}
+</style><script>{const t=new URLSearchParams(location.search).get("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}</script></head>
+<body><div id="wrap"><div id="stage"><div id="art"></div></div><div id="bar"><div id="l1"></div><div id="l2"></div></div><div id="prog"><i></i></div></div>
+<script src="/svg-core.js"></script>
+<script src="/painter.js"></script>
+<script>
+// /player.html?tag=<tag>[&speed=2][&t=<seconds>][&title=<text>][&cursor=1]
+//   cursor=1 adds the decorative pointer and typed-script overlay (see painter.js).
+//   Replays /runs/<tag>.log.jsonl (written by draw.mjs). speed multiplies the original pace.
+//   t shows the state at stream time t without animating (for stills); window.__done is set when drawing has finished.
+const P = new URLSearchParams(location.search), tag = P.get("tag"), speed = Number(P.get("speed") || 1), only = P.get("t");
+const painter = P.get("cursor") === "1" ? new Painter(document.getElementById("art")) : null;
+(async () => {
+  const log = (await (await fetch(`/runs/${encodeURIComponent(tag)}.log.jsonl`)).text()).split("\n").filter(Boolean).map((l) => JSON.parse(l));
+  let meta = {}; try { meta = await (await fetch(`/runs/${encodeURIComponent(tag)}.meta.json`)).json(); } catch {}
+  const end = log.length ? log[log.length - 1].t : 0, art = document.getElementById("art");
+  let text = "", idx = 0, html = "", thinking = 0, url = null, busy = false;
+  function show(svg, done) {
+    const im = new Image(), u = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
+    busy = true;
+    im.onload = () => { const o = art.querySelector("img"); if (o) o.replaceWith(im); else art.prepend(im); if (url) URL.revokeObjectURL(url); url = u; busy = false; if (done) window.__done = true; };
+    im.onerror = () => { URL.revokeObjectURL(u); busy = false; if (done) window.__done = true; };
+    im.src = u;
+  }
+  function step(tt, final) {
+    while (idx < log.length && log[idx].t <= tt) { const e = log[idx++]; if (e.c) text += e.c; if (e.r) thinking += e.r; }
+    const svg = SvgCore.closeSvg(text);
+    if (svg && svg !== html && (!busy || final)) { html = svg; if (painter) painter.update(svg, final); show(svg, final); } else if (final && !busy) window.__done = true;
+    const l1 = document.getElementById("l1"), b = document.createElement("b");
+    b.textContent = meta.model || "model";
+    l1.replaceChildren(b, " \u00a0 " + (P.get("title") || meta.prompt || "").slice(0, 90));
+    document.getElementById("l2").textContent = `${Math.min(tt, end).toFixed(1)} s of ${end.toFixed(1)} s | ${text.length} chars | ${SvgCore.countShapes(svg || "")} shapes` + (thinking && !text ? " | thinking" : "") + (speed !== 1 ? ` | x${speed}` : "");
+    document.querySelector("#prog i").style.width = Math.min(100, (tt / Math.max(end, 1)) * 100) + "%";
+  }
+  if (only !== null) return step(Number(only), true);
+  const t0 = performance.now();
+  (function tick() { const tt = ((performance.now() - t0) / 1000) * speed; const fin = tt >= end + 1; step(fin ? end : tt, fin); if (!fin) requestAnimationFrame(tick); })();
+})();
+</script></body></html>

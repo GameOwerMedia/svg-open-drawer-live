@@ -1,0 +1,11 @@
+{
+  "name": "svg-open-drawer-live",
+  "version": "0.1.0",
+  "description": "Watch a language model paint a picture as SVG, layer by layer, and compare several models on the same subject.",
+  "license": "Apache-2.0",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  }
+}

@@ -1,0 +1,40 @@
+{
+ "tag": "astra_peony",
+ "model": "openai/gpt-6.2-astra",
+ "prompt": "a single full pink peony in bloom seen from a three-quarter angle: dozens of ruffled silky layered petals with translucent edges, a few green leaves, soft blurred garden bokeh behind it",
+ "reasoning_mode": {
+  "reasoning": {
+   "effort": "low"
+  }
+ },
+ "total_s": 47.912,
+ "first_content_s": 1.298,
+ "first_svg_s": 1.298,
+ "content_chars": 6817,
+ "reasoning_chars": 0,
+ "complete_svg": true,
+ "usage": {
+  "prompt_tokens": 543,
+  "completion_tokens": 2633,
+  "total_tokens": 3176,
+  "cost": 0.109664,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.109664,
+   "upstream_inference_prompt_cost": 0.004344,
+   "upstream_inference_completions_cost": 0.10532
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "cost_usd": 0.109664
+}

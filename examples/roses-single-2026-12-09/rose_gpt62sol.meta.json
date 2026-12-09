@@ -1,0 +1,40 @@
+{
+ "tag": "rose_gpt62sol",
+ "model": "openai/gpt-6.2-sol",
+ "prompt": "a single realistic red rose in full bloom with two green leaves and dewdrops on the petals, soft studio background",
+ "reasoning_mode": {
+  "reasoning": {
+   "effort": "low"
+  }
+ },
+ "total_s": 124.541,
+ "first_content_s": 4.963,
+ "first_svg_s": 4.963,
+ "content_chars": 13048,
+ "reasoning_chars": 0,
+ "complete_svg": true,
+ "usage": {
+  "prompt_tokens": 197,
+  "completion_tokens": 5543,
+  "total_tokens": 5740,
+  "cost": 0.055824,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.055824,
+   "upstream_inference_prompt_cost": 0.000394,
+   "upstream_inference_completions_cost": 0.05543
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "cost_usd": 0.055824
+}

@@ -1,0 +1,40 @@
+{
+ "tag": "rose_kimi_k31",
+ "model": "moonshotai/kimi-k3.1-pro",
+ "prompt": "a single realistic red rose in full bloom with two green leaves and dewdrops on the petals, soft studio background",
+ "reasoning_mode": {
+  "reasoning": {
+   "enabled": false
+  }
+ },
+ "total_s": 59.09,
+ "first_content_s": 0.002,
+ "first_svg_s": 0.002,
+ "content_chars": 34298,
+ "reasoning_chars": 0,
+ "complete_svg": true,
+ "usage": {
+  "prompt_tokens": 215,
+  "completion_tokens": 13879,
+  "total_tokens": 14094,
+  "cost": 0.13922,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.13922,
+   "upstream_inference_prompt_cost": 0.00043,
+   "upstream_inference_completions_cost": 0.13879
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "cost_usd": 0.13922
+}

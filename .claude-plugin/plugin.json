@@ -1,0 +1,9 @@
+{
+  "name": "svg-open-drawer-live",
+  "version": "0.1.0",
+  "description": "Watch a language model paint SVG layer by layer through OpenRouter and compare models side by side.",
+  "author": { "name": "OverJK" },
+  "license": "Apache-2.0",
+  "repository": "https://github.com/GameOwerMedia/svg-open-drawer-live",
+  "keywords": ["svg", "openrouter", "drawing", "visualization", "model-comparison"]
+}

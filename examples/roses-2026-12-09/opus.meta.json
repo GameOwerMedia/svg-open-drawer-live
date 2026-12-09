@@ -1,0 +1,40 @@
+{
+ "tag": "opus",
+ "model": "anthropic/claude-opus-5.5",
+ "prompt": "a single photorealistic red rose in full bloom with dewdrops on the petals and two green leaves",
+ "reasoning_mode": {
+  "reasoning": {
+   "effort": "low"
+  }
+ },
+ "total_s": 33.236,
+ "first_content_s": 0.846,
+ "first_svg_s": 0.846,
+ "content_chars": 6634,
+ "reasoning_chars": 0,
+ "complete_svg": true,
+ "usage": {
+  "prompt_tokens": 630,
+  "completion_tokens": 3641,
+  "total_tokens": 4271,
+  "cost": 0.07534,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.07534,
+   "upstream_inference_prompt_cost": 0.00252,
+   "upstream_inference_completions_cost": 0.07282
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "cost_usd": 0.07534
+}
