@@ -6,6 +6,6 @@
   "private": true,
   "engines": { "node": ">=20" },
   "scripts": {
-    "test": "node --test tests/draw.test.mjs tests/sanitize.test.mjs tests/serve-batch.test.mjs tests/svg-core.test.mjs"
+    "test": "node --test tests/draw.test.mjs tests/paint-core.test.mjs tests/sanitize.test.mjs tests/serve-batch.test.mjs tests/svg-core.test.mjs"
   }
 }

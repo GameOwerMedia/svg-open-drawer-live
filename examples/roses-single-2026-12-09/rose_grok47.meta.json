@@ -1,0 +1,40 @@
+{
+ "tag": "rose_grok47",
+ "model": "x-ai/grok-4.7",
+ "prompt": "a single realistic red rose in full bloom with two green leaves and dewdrops on the petals, soft studio background",
+ "reasoning_mode": {
+  "reasoning": {
+   "effort": "low"
+  }
+ },
+ "total_s": 133.249,
+ "first_content_s": 7.63,
+ "first_svg_s": 7.63,
+ "content_chars": 23650,
+ "reasoning_chars": 599,
+ "complete_svg": true,
+ "usage": {
+  "prompt_tokens": 1617,
+  "completion_tokens": 11000,
+  "total_tokens": 12617,
+  "cost": 0.067506,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 1152,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.067506,
+   "upstream_inference_prompt_cost": 0.001506,
+   "upstream_inference_completions_cost": 0.066
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 522,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "cost_usd": 0.067506
+}

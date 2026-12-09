@@ -13,15 +13,17 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 </style><script>{const t=new URLSearchParams(location.search).get("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}</script></head>
 <body><div id="w"><div id="g"></div><div id="t"></div></div>
 <script src="/svg-core.js"></script>
+<script src="/paint-core.js"></script>
 <script src="/painter.js"></script>
 <script>
-// /grid.html?tags=a,b,c,d,e,f[&cols=3][&dur=40][&title=<text>][&t=<0..1>][&cursor=1]
+// /grid.html?tags=a,b,c,d,e,f[&cols=3][&dur=40][&title=<text>][&t=<0..1>][&cursor=1][&rec=1]
 //   Plays several runs side by side. Every panel is stretched to the same duration (dur seconds), so panels end together.
 //   Each panel is an isolated <img>: inline SVGs in one document share filter and gradient ids and corrupt each other.
-//   cursor=1 adds the decorative pointer and typed-script overlay (see painter.js); it is not produced by a real script.
+//   cursor=1: a brush cursor paints every element of each drawing, timed by that panel's recorded stream (see painter.js).
 //   title is the only text on screen. t shows a still at that fraction; window.__done is set when drawing has finished.
+//   rec=1 does not play: window.__frame(f) renders fraction f (0..1) and resolves when every panel is on screen.
 const P = new URLSearchParams(location.search), tags = (P.get("tags") || "").split(",").filter(Boolean);
-const dur = Number(P.get("dur") || 40), still = P.get("t"), withCursor = P.get("cursor") === "1";
+const dur = Number(P.get("dur") || 40), still = P.get("t"), withCursor = P.get("cursor") === "1", rec = P.get("rec") === "1";
 const cols = Number(P.get("cols") || Math.min(3, tags.length)), rows = Math.ceil(tags.length / cols);
 document.getElementById("t").textContent = P.get("title") || "";
 const g = document.getElementById("g");
@@ -38,7 +40,10 @@ g.style.gridTemplateColumns = `repeat(${cols},1fr)`; g.style.gridTemplateRows = 
     const fi = SvgCore.firstShapeIndex(acc); if (fi >= 0) tShape = (at.find((x) => x[0] > fi) || at[at.length - 1])[1];
     const lo = tc.length ? tc[0] : 0, hi = tc.length ? tc[tc.length - 1] : 1;
     const start = tShape === null ? lo : Math.max(lo, tShape - Math.min(1.5, 0.04 * (hi - lo)));
-    pan.push({ painter: withCursor ? new Painter(d) : null, d, log, t0: start, t1: hi, i: 0, text: "", html: "", busy: false, u: null });
+    // With the cursor, a short tail after the last token lets the final elements be painted within the same dur.
+    const end = withCursor ? hi + Math.max(0.8, 0.03 * (hi - start)) : hi;
+    const painter = withCursor ? new Painter(d, log, { end, scale: (end - start) / dur }) : null;
+    pan.push({ painter, d, log, t0: start, t1: end, i: 0, text: "", html: "", busy: false, u: null });
   }
   function show(p, svg, cb) {
     const im = new Image(), u = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
@@ -52,12 +57,18 @@ g.style.gridTemplateColumns = `repeat(${cols},1fr)`; g.style.gridTemplateRows = 
     let pending = 0;
     for (const p of pan) {
       const tt = p.t0 + (p.t1 - p.t0) * f;
+      if (p.painter) { p.painter.render(tt); continue; }
       while (p.i < p.log.length && p.log[p.i].t <= tt) { if (p.log[p.i].c) p.text += p.log[p.i].c; p.i++; }
       if (p.busy && !final) continue;
       const sv = SvgCore.closeSvg(p.text);
-      if (sv && sv !== p.html) { p.html = sv; if (p.painter) p.painter.update(sv, final); pending++; show(p, sv, () => { if (final && --pending === 0) window.__done = true; }); }
+      if (sv && sv !== p.html) { p.html = sv; pending++; show(p, sv, () => { if (final && --pending === 0) window.__done = true; }); }
     }
     if (final && pending === 0) window.__done = true;
+  }
+  if (withCursor && (still !== null || rec)) {
+    window.__frame = (f) => Promise.all(pan.map((p) => p.painter.frame(p.t0 + (p.t1 - p.t0) * f)));
+    if (still !== null) { await window.__frame(Number(still)); window.__done = true; }
+    return;
   }
   if (still !== null) return update(Number(still), true);
   const a = performance.now();

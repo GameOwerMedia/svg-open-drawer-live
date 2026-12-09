@@ -3,6 +3,20 @@
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+### Changed
+- `cursor=1` is now a painting cursor instead of a decorative overlay. A brush traces each drawable element's outline (positions from `getPointAtLength`), then hatches across its bounding box for filled elements; the element is revealed only where the brush has passed, through a mask over rasters of the stream prefix, so gradients and filters look as the model wrote them. Elements are painted in document order, never before their tags arrived; budgets come from outline and hatch length and are compressed by one common factor when needed, so every panel still ends on time (on `grid.html` within `dur`, with a short painting tail). The typed Python-looking script was removed.
+- The painted page contains only a canvas and the cursor icon; the sanitised copy used for measuring is removed after measuring, and `painter.js` builds its DOM without HTML strings.
+- Contact points only to GitHub: issues, private vulnerability reporting and the maintainer's profile (`README.md`, `SECURITY.md`, `TRADEMARKS.md`, `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`).
+
+### Added
+- `assets/paint-core.js` (scheduling, ordering, length budgets, hatch geometry) and `SvgCore.drawableSpans`, which lists the painted elements with their position in the stream from the same pass as `sanitizeSvg`. Tests in `tests/paint-core.test.mjs`.
+- `rec=1` and `window.__frame()` on both viewer pages for frame-by-frame recording.
+- Grok 4.7 (`x-ai/grok-4.7`) runs for the rose grid, the single rose and the three 3D flowers, with its numbers in the README tables (0.247 USD for the five runs).
+- Painting-cursor recordings: `roses-7-painting`, `flowers-3d-painting` and `rose-single-grok-4-7-painting` (GIF in the README, MP4 linked), and `assets/painting-cursor.png`.
+
+### Removed
+- `flowers-3d-cursor-overlay` (GIF and MP4) and `assets/cursor-mode.png`, which showed the old decorative overlay.
+
 ### Fixed
 - `npm test` lists the test files explicitly instead of using the glob `tests/*.test.mjs`. On Windows with Node.js 20 the glob is not expanded, so the test runner looked for a file literally named `*.test.mjs` and CI failed on that one combination.
 

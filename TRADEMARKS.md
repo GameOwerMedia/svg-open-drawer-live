@@ -13,4 +13,4 @@ The source code is licensed under the Apache License, Version 2.0 (see `LICENSE`
 
 ## Contact
 
-Questions about trademark use: https://github.com/GameOwerMedia, or open an issue or see [SECURITY.md](SECURITY.md).
+Questions about trademark use: open an issue at https://github.com/GameOwerMedia/svg-open-drawer-live/issues. The maintainer's profile is https://github.com/GameOwerMedia. Contact goes through GitHub only.

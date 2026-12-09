@@ -90,12 +90,14 @@ test("sanitizeSvg keeps every shape of the recorded example drawings and leaves 
   assert.ok(files >= 12, `expected at least 12 example drawings, found ${files}`);
 });
 
-test("the viewer pages load svg-core.js before painter.js and the overlay only parses sanitised markup", () => {
+test("the viewer pages load svg-core.js and paint-core.js before painter.js, and the cursor only parses sanitised markup", () => {
   const painter = fs.readFileSync(path.join(skill, "assets", "painter.js"), "utf8");
   assert.match(painter, /SvgCore\.sanitizeSvg\(text\)/);
   assert.ok(painter.indexOf("sanitizeSvg") < painter.indexOf("parseFromString"), "sanitise first, parse second");
+  assert.ok(!/innerHTML|outerHTML|insertAdjacentHTML|document\.write/.test(painter), "painter.js builds its DOM without HTML strings");
   for (const page of ["player.html", "grid.html"]) {
     const html = fs.readFileSync(path.join(skill, "assets", page), "utf8");
-    assert.ok(html.indexOf("/svg-core.js") >= 0 && html.indexOf("/svg-core.js") < html.indexOf("/painter.js"), page);
+    const core = html.indexOf("/svg-core.js"), paint = html.indexOf("/paint-core.js"), cursor = html.indexOf("/painter.js");
+    assert.ok(core >= 0 && core < paint && paint < cursor, page);
   }
 });

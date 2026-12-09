@@ -1,0 +1,40 @@
+{
+ "tag": "grok_orchid",
+ "model": "x-ai/grok-4.7",
+ "prompt": "a single phalaenopsis orchid spray: three open white and magenta blooms on an arching stem, waxy petals with fine veins, unopened buds at the tip, blurred interior background with window light",
+ "reasoning_mode": {
+  "reasoning": {
+   "effort": "low"
+  }
+ },
+ "total_s": 68.677,
+ "first_content_s": 5.385,
+ "first_svg_s": 5.385,
+ "content_chars": 13476,
+ "reasoning_chars": 688,
+ "complete_svg": true,
+ "usage": {
+  "prompt_tokens": 1751,
+  "completion_tokens": 6213,
+  "total_tokens": 7964,
+  "cost": 0.039052,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 1152,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.039052,
+   "upstream_inference_prompt_cost": 0.001774,
+   "upstream_inference_completions_cost": 0.037278
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 362,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "cost_usd": 0.039052
+}

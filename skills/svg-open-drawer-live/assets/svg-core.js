@@ -54,7 +54,7 @@
     return (String(svg).match(/<(path|circle|ellipse|rect|polygon|polyline|line)\b/g) || []).length;
   }
 
-  // Elements and attributes the decorative overlay needs to read geometry. Everything else is dropped.
+  // Elements and attributes the painting cursor needs to read geometry. Everything else is dropped.
   const KEEP_ELEMENTS = ["svg", "g", "defs", "clipPath", "mask", "pattern", "symbol", "marker", "filter", "linearGradient", "radialGradient",
     "stop", "path", "circle", "ellipse", "rect", "polygon", "polyline", "line", "feTurbulence", "feGaussianBlur"];
   const KEEP_ATTRIBUTES = ["viewBox", "preserveAspectRatio", "width", "height", "transform", "d", "points", "cx", "cy", "r", "rx", "ry", "x", "y",
@@ -63,6 +63,9 @@
   const STYLE_PROPS = ["fill", "fill-opacity", "opacity", "stop-color", "stop-opacity"];
   const ELEMENT_MAP = new Map(KEEP_ELEMENTS.map((n) => [n.toLowerCase(), n]));
   const ATTRIBUTE_MAP = new Map(KEEP_ATTRIBUTES.map((n) => [n.toLowerCase(), n]));
+  // Shapes the cursor paints, and containers whose content is never painted directly.
+  const DRAWABLE = new Set(["path", "circle", "ellipse", "rect", "polygon", "polyline", "line"]);
+  const HIDDEN = new Set(["defs", "clipPath", "mask", "pattern", "symbol", "marker", "filter"]);
 
   /** True when an attribute value cannot load anything or carry markup: no entities, no quotes, only same-document url(#id). */
   function safeValue(v) {
@@ -73,21 +76,19 @@
   }
 
   /**
-   * Rebuild model-written SVG from an allow-list so it is safe to import into a live page.
-   * Kept: drawable shapes, groups, gradients and the two filter primitives the overlay reads, with geometry and paint
-   * attributes only. Dropped with their whole subtree: script, style, foreignObject, image, use, text, animation, links
-   * and every element not listed. Dropped attributes: ids, classes, event handlers, hrefs, filters, masks, clip paths,
-   * and any value containing markup, an entity, "javascript:", "data:", "@import" or an url() that is not "#fragment".
-   * A style attribute is reduced to the paint properties above. Returns null before an <svg> start tag has arrived.
+   * One pass over model-written SVG: the allow-list rebuild (svg) and, for every drawable shape it keeps outside
+   * defs, clip paths, masks, patterns, symbols, markers and filters, the shape's span in the INPUT text
+   * (shapes: [{tag, start, end}], end is after the self-closing tag or after the matching end tag).
+   * The spans and the shapes of the rebuilt copy come from the same pass, so they are in the same order and count.
    */
-  function sanitizeSvg(text) {
+  function rebuild(text) {
     const s = String(text);
     const start = s.search(/<svg[\s>/]/i);
-    if (start < 0) return null;
+    if (start < 0) return { svg: null, shapes: [] };
     const re = /<!--[\s\S]*?-->|<!\[CDATA\[[\s\S]*?\]\]>|<\?[\s\S]*?\?>|<![^>]*>|<(\/?)([A-Za-z_][\w:.-]*)((?:"[^"]*"|'[^']*'|[^>"'])*?)(\/?)>/g;
     re.lastIndex = start;
-    const out = [], stack = [];
-    let skip = 0, m;
+    const out = [], stack = [], spans = [], shapes = [];
+    let skip = 0, hidden = 0, m;
     while ((m = re.exec(s))) {
       if (m[2] === undefined) continue;
       const closing = m[1] === "/", selfClosing = m[4] === "/", name = ELEMENT_MAP.get(m[2].toLowerCase());
@@ -98,7 +99,12 @@
       if (closing) {
         const k = name ? stack.lastIndexOf(name) : -1;
         if (k < 0) continue;
-        while (stack.length > k) out.push("</" + stack.pop() + ">");
+        while (stack.length > k) {
+          const n = stack.pop(), sp = spans.pop();
+          if (HIDDEN.has(n)) hidden--;
+          if (sp) sp.end = re.lastIndex;
+          out.push("</" + n + ">");
+        }
         if (!stack.length) break;
         continue;
       }
@@ -123,13 +129,32 @@
       let tag = "<" + name;
       if (name === "svg" && !stack.length) tag += ' xmlns="http://www.w3.org/2000/svg"';
       for (const [k, v] of attrs) tag += " " + k + '="' + v + '"';
+      const span = DRAWABLE.has(name) && !hidden ? { tag: name, start: m.index, end: re.lastIndex } : null;
+      if (span) shapes.push(span);
       if (selfClosing) out.push(tag + "/>");
-      else { out.push(tag + ">"); stack.push(name); }
+      else { out.push(tag + ">"); stack.push(name); spans.push(span); if (HIDDEN.has(name)) hidden++; }
       if (selfClosing && name === "svg" && !stack.length) break;
     }
     while (stack.length) out.push("</" + stack.pop() + ">");
-    return out.length ? out.join("") : null;
+    return { svg: out.length ? out.join("") : null, shapes };
   }
 
-  return { extractSvg, closeSvg, countShapes, firstShapeIndex, sanitizeSvg };
+  /**
+   * Rebuild model-written SVG from an allow-list so it is safe to import into a live page.
+   * Kept: drawable shapes, groups, gradients and the two filter primitives the cursor reads, with geometry and paint
+   * attributes only. Dropped with their whole subtree: script, style, foreignObject, image, use, text, animation, links
+   * and every element not listed. Dropped attributes: ids, classes, event handlers, hrefs, filters, masks, clip paths,
+   * and any value containing markup, an entity, "javascript:", "data:", "@import" or an url() that is not "#fragment".
+   * A style attribute is reduced to the paint properties above. Returns null before an <svg> start tag has arrived.
+   */
+  function sanitizeSvg(text) {
+    return rebuild(text).svg;
+  }
+
+  /** Spans in the input text of the shapes the painting cursor paints, in document order (see rebuild). */
+  function drawableSpans(text) {
+    return rebuild(text).shapes;
+  }
+
+  return { extractSvg, closeSvg, countShapes, firstShapeIndex, sanitizeSvg, drawableSpans };
 });

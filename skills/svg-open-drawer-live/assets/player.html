@@ -14,18 +14,23 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 </style><script>{const t=new URLSearchParams(location.search).get("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}</script></head>
 <body><div id="wrap"><div id="stage"><div id="art"></div></div><div id="bar"><div id="l1"></div><div id="l2"></div></div><div id="prog"><i></i></div></div>
 <script src="/svg-core.js"></script>
+<script src="/paint-core.js"></script>
 <script src="/painter.js"></script>
 <script>
-// /player.html?tag=<tag>[&speed=2][&t=<seconds>][&title=<text>][&cursor=1]
-//   cursor=1 adds the decorative pointer and typed-script overlay (see painter.js).
+// /player.html?tag=<tag>[&speed=2][&t=<seconds>][&title=<text>][&cursor=1][&rec=1]
 //   Replays /runs/<tag>.log.jsonl (written by draw.mjs). speed multiplies the original pace.
+//   cursor=1: a brush cursor paints every element of the drawing in the order and at the time its tags arrived (see painter.js).
 //   t shows the state at stream time t without animating (for stills); window.__done is set when drawing has finished.
+//   rec=1 does not play: window.__frame(seconds) renders one stream time and resolves when it is on screen (frame-by-frame recording).
 const P = new URLSearchParams(location.search), tag = P.get("tag"), speed = Number(P.get("speed") || 1), only = P.get("t");
-const painter = P.get("cursor") === "1" ? new Painter(document.getElementById("art")) : null;
+const withCursor = P.get("cursor") === "1", rec = P.get("rec") === "1";
 (async () => {
   const log = (await (await fetch(`/runs/${encodeURIComponent(tag)}.log.jsonl`)).text()).split("\n").filter(Boolean).map((l) => JSON.parse(l));
   let meta = {}; try { meta = await (await fetch(`/runs/${encodeURIComponent(tag)}.meta.json`)).json(); } catch {}
-  const end = log.length ? log[log.length - 1].t : 0, art = document.getElementById("art");
+  const last = log.length ? log[log.length - 1].t : 0, art = document.getElementById("art");
+  // With the cursor, painting may run a little past the last token: a short tail lets the final elements be painted too.
+  const end = withCursor ? last + Math.max(0.8 * speed, 0.03 * last) : last;
+  const painter = withCursor ? new Painter(art, log, { end, scale: speed }) : null;
   let text = "", idx = 0, html = "", thinking = 0, url = null, busy = false;
   function show(svg, done) {
     const im = new Image(), u = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
@@ -34,18 +39,33 @@ const painter = P.get("cursor") === "1" ? new Painter(document.getElementById("a
     im.onerror = () => { URL.revokeObjectURL(u); busy = false; if (done) window.__done = true; };
     im.src = u;
   }
-  function step(tt, final) {
+  function status(tt) {
     while (idx < log.length && log[idx].t <= tt) { const e = log[idx++]; if (e.c) text += e.c; if (e.r) thinking += e.r; }
     const svg = SvgCore.closeSvg(text);
-    if (svg && svg !== html && (!busy || final)) { html = svg; if (painter) painter.update(svg, final); show(svg, final); } else if (final && !busy) window.__done = true;
     const l1 = document.getElementById("l1"), b = document.createElement("b");
     b.textContent = meta.model || "model";
     l1.replaceChildren(b, " \u00a0 " + (P.get("title") || meta.prompt || "").slice(0, 90));
-    document.getElementById("l2").textContent = `${Math.min(tt, end).toFixed(1)} s of ${end.toFixed(1)} s | ${text.length} chars | ${SvgCore.countShapes(svg || "")} shapes` + (thinking && !text ? " | thinking" : "") + (speed !== 1 ? ` | x${speed}` : "");
+    document.getElementById("l2").textContent = `${Math.min(tt, last).toFixed(1)} s of ${last.toFixed(1)} s | ${text.length} chars | ${SvgCore.countShapes(svg || "")} shapes` + (thinking && !text ? " | thinking" : "") + (speed !== 1 ? ` | x${speed}` : "");
     document.querySelector("#prog i").style.width = Math.min(100, (tt / Math.max(end, 1)) * 100) + "%";
+    return svg;
+  }
+  function step(tt, final) {
+    const svg = status(tt);
+    if (painter) { painter.render(tt); return; }
+    if (svg && svg !== html && (!busy || final)) { html = svg; show(svg, final); } else if (final && !busy) window.__done = true;
+  }
+  if (painter && (only !== null || rec)) {
+    window.__frame = async (tt) => { status(tt); await painter.frame(tt); };
+    if (only !== null) { await window.__frame(Number(only)); window.__done = true; }
+    return;
   }
   if (only !== null) return step(Number(only), true);
   const t0 = performance.now();
-  (function tick() { const tt = ((performance.now() - t0) / 1000) * speed; const fin = tt >= end + 1; step(fin ? end : tt, fin); if (!fin) requestAnimationFrame(tick); })();
+  (function tick() {
+    const tt = ((performance.now() - t0) / 1000) * speed, fin = tt >= end + speed;
+    step(fin ? end : tt, fin);
+    if (fin && painter) window.__done = true;
+    if (!fin) requestAnimationFrame(tick);
+  })();
 })();
 </script></body></html>
