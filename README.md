@@ -143,6 +143,81 @@ For safety the cursor never reads the model's SVG directly. `SvgCore.sanitizeSvg
 
 For recording, `rec=1` stops the page from playing on its own and exposes `window.__frame(x)` (stream seconds on `player.html`, fraction 0 to 1 on `grid.html`), which resolves once that moment is fully on screen.
 
+## Image compression mode (experimental)
+
+[![Four JSC reconstructions painted splat by splat by the cursor](assets/videos/jsc-painting.gif)](bench/results/example-2026-12-10/results.md)
+
+*Grok 4.7 redraws four source images as JSC (left to right: a rose and a sunflower rendered from this repository's examples, NASA's Earthrise, a public-domain meadow photo). The replay uses `grid.html?...&cursor=1`: every splat grows under the brush in the order the model wrote it. GIF at 12 fps, 960x300, last frame held for 2.5 s.*
+
+The same stream recorder can work as a **parametric, non-pixel image coder**: give the model a reference image (`--image`) and it writes a compact description that a browser renders back. Two output formats:
+
+- **SVG** (`--format svg`, default): the model writes an SVG document; the viewer shows it as an isolated `<img>`, exactly like the drawing mode.
+- **JSC, "JavaScript Splatted Canvas"** (`--format jsc`): a declarative, versioned JSON list of soft elliptical splats (position, radii, rotation, colour, opacity, hardness), rectangles, paths and gradients on a canvas of a given size. Despite the name, **no model-written JavaScript is ever run**: JSC is data. `assets/jsc-core.js` validates it against an allow-list (known op kinds and keys only, hex colours only, SVG path letters and numbers only, every number clamped, at most 20,000 ops, 4096 px per side, 2 MB per document) and renders it with the Canvas 2D API. It uses `filter: blur()`, blend modes, `OffscreenCanvas` (for the replay's bake layer), `colorSpace: "display-p3"` on wide-gamut screens and `willReadFrequently` for read-back, each behind feature detection with a fallback. Batches of splats are stored as rows (`{"o":"E","d":[[x,y,rx,ry,deg,"#hex",a],...]}`), which keeps documents small.
+
+```
+# one image, one format (vision model required; Grok 4.7 accepts images on OpenRouter)
+node skills/svg-open-drawer-live/scripts/draw.mjs --model x-ai/grok-4.7 --image photo.jpg --format jsc --tag photo_jsc --out runs
+# replay it, splat by splat
+node skills/svg-open-drawer-live/scripts/serve.mjs --runs runs --port 8372
+# http://localhost:8372/player.html?tag=photo_jsc&cursor=1
+```
+
+### Benchmark
+
+```
+npm run bench -- photo1.jpg photo2.png --formats svg,jsc --budget-usd 2
+npm run bench -- --prompt "a red rose"            # no source image: size, cost and render time only
+npm run bench -- photo1.jpg --reuse --no-generate  # measure again without calling the model
+```
+
+`bench/bench.mjs` runs every source image in every format and writes `bench/results/<run>/results.json`, `results.md` and side-by-side PNGs (`sbs/`: source | reconstruction). It is plain Node (no npm dependencies). Rendering and quality need Playwright with Firefox (default, as Mozilla's engine) or Chromium (fallback, noted in the results); without Playwright the size and generation columns are still filled. It stops generating before the worst case of the next run would pass `--budget-usd` (default 2).
+
+| Column | Definition |
+|---|---|
+| output, gzip | Bytes of the SVG as written by the model, or of the validated JSC document written back compactly (`JscCore.stringify`); gzip level 9 in brackets, which is what a server would send. |
+| bpp | Bits per pixel of the gzip output at the source's pixel count. |
+| saved | 1 - gzip output bytes / source file bytes (the source as stored: PNG, WebP or JPEG). `results.json` also has the savings in bits and for the raw output. |
+| SSIM | Luma SSIM, 11x11 Gaussian window, sigma 1.5, K1 0.01, K2 0.03 (Wang et al. 2004), in plain JavaScript (`bench/metrics.js`, tested). 1 is identical. |
+| PSNR | Over R, G and B, in dB. |
+| LPIPS | Optional: `bench/lpips.py` with `pip install lpips torch torchvision pillow` (AlexNet, Zhang et al. 2018, [PerceptualSimilarity](https://github.com/richzhang/PerceptualSimilarity)). Lower is better. Skipped, with a note, when the packages are missing. |
+| gen s, tokens, cost | Wall time of the stream, prompt and completion tokens and cost from OpenRouter's `usage` field. Completion tokens include reasoning tokens (mandatory for Grok 4.7). |
+| render ms | Mean of the warm renders (decode and draw at the source size) in the headless browser; the first, cold render is in `results.json`. Browsers coarsen timers, so treat single digits as rough. |
+| FLOPs (est.) | **Estimate**: 2 x active parameters x (prompt + completion tokens) ([Kaplan et al. 2020](https://arxiv.org/abs/2001.08361)). xAI does not publish Grok 4.7's size; the default of 1e11 active parameters is a placeholder (`--active-params`). |
+| H100 / CPU Wh (est.) | **Estimate**: FLOPs / (peak x 30 % utilisation) x power. [H100 SXM](https://www.nvidia.com/en-us/data-center/h100/): 989 TFLOPS dense BF16, 700 W. CPU: a Dell laptop with an Intel Core Ultra 7 165H, 28 W base power, assumed 1 TFLOPS peak (hypothetical: such a model does not run on a laptop). |
+| phone mJ (est.) | **Estimate**: LTE download energy of the original file versus the gzip output plus rendering on the phone. LTE uses the power model of [Huang et al., MobiSys 2012](https://feng-qian.github.io/paper/lte_mobisys12.pdf) (Table 4: 51.97 mW/Mbps x throughput + 1288.04 mW) at an assumed 10 Mbps. Rendering is the measured render time x 3 (assumed phone slowdown) x 2 W (assumed busy CPU core). The LTE tail and promotion energy (about 12.6 J per download in the same paper) is the same for both and is not added. |
+
+All assumptions live in `bench/estimates.mjs` and are copied into every `results.json`.
+
+### Example run (2026-12-10, Grok 4.7)
+
+Four 512 px inputs (`bench/inputs/`, sources below), both formats, Firefox 155 headless for rendering, LPIPS skipped (torch not installed on the test machine). Full table with FLOP and energy estimates: [`bench/results/example-2026-12-10/results.md`](bench/results/example-2026-12-10/results.md).
+
+| input (source size) | format | output (gzip) | bpp | saved | SSIM | PSNR dB | gen s | tokens in / out | cost USD | render ms | phone mJ original / vector (est.) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| rose (PNG, 468 KB) | SVG | 6,504 B (1,818 B) | 0.056 | 99.6 % | 0.660 | 15.7 | 25 | 1,749 / 3,005 | 0.020 | 12.7 | 694 / 79 |
+| rose (PNG, 468 KB) | JSC | 5,571 B (2,012 B) | 0.061 | 99.6 % | 0.624 | 16.8 | 130 | 2,155 / 10,919 | 0.068 | 8.3 | 694 / 53 |
+| sunflower (WebP, 23 KB) | SVG | 5,404 B (1,296 B) | 0.040 | 94.5 % | 0.695 | 14.4 | 15 | 1,749 / 2,122 | 0.015 | 19.4 | 34 / 118 |
+| sunflower (WebP, 23 KB) | JSC | 5,249 B (1,753 B) | 0.053 | 92.5 % | 0.697 | 15.3 | 163 | 2,155 / 14,384 | 0.089 | 20.9 | 34 / 128 |
+| Earthrise (JPEG, 18 KB) | SVG | 3,130 B (1,081 B) | 0.033 | 94.2 % | render failed | - | 17 | 1,749 / 1,772 | 0.012 | - | - |
+| Earthrise (JPEG, 18 KB) | JSC | 4,205 B (1,522 B) | 0.046 | 91.9 % | 0.816 | 17.5 | 89 | 2,155 / 7,327 | 0.047 | 3.6 | 27 / 24 |
+| meadow (JPEG, 84 KB, 384x512) | SVG | 6,550 B (2,083 B) | 0.085 | 97.6 % | 0.133 | 11.8 | 43 | 1,685 / 4,421 | 0.028 | 15.5 | 125 / 96 |
+| meadow (JPEG, 84 KB, 384x512) | JSC | 6,198 B (2,244 B) | 0.091 | 97.4 % | 0.153 | 13.2 | 54 | 2,091 / 5,073 | 0.033 | 6.9 | 125 / 44 |
+
+Total for the eight generations: **0.311 USD**, 15,488 prompt and 49,023 completion tokens. Estimated generation compute was 7e14 to 3.3e15 FLOPs per image, about 0.5 to 2.2 Wh on an H100 under the stated assumptions (see the full table). The Earthrise SVG failed to render because the model wrote a wrong SVG namespace (`http0://...`); the output is kept as written and the row says so.
+
+| SVG | JSC |
+|---|---|
+| ![Rose: source and SVG reconstruction](bench/results/example-2026-12-10/sbs/rose-kimi_svg.jpg) | ![Rose: source and JSC reconstruction](bench/results/example-2026-12-10/sbs/rose-kimi_jsc.jpg) |
+| ![Meadow: source and SVG reconstruction](bench/results/example-2026-12-10/sbs/yellow-flowers-pd_svg.jpg) | ![Meadow: source and JSC reconstruction](bench/results/example-2026-12-10/sbs/yellow-flowers-pd_jsc.jpg) |
+
+*Each image: source on the left, reconstruction on the right, rendered at the source size by `bench/render.html`. Side-by-sides re-encoded as JPEG for the repository.*
+
+**What this shows, honestly.** The outputs are 1 to 2 KB after gzip, so the byte savings look huge, but the quality is that of a stylised redraw, not of a codec: SSIM 0.13 to 0.82 and PSNR 12 to 18 dB, with invented or missing detail (petal counts, tree trunks, the meadow's rocks). The cases that look best are the two sources that were vector renders to begin with. The run has no same-size JPEG or WebP baseline, which would be the fair comparison, and the estimates (FLOPs, Wh, phone energy) are order-of-magnitude figures built from the assumptions above, not measurements. Encoding costs seconds to minutes of a large model (JPEG encoding takes milliseconds), so the idea only pays off when one image is generated once and downloaded very many times. For small files the LTE tail energy (about 12.6 J per download) is larger than either transfer.
+
+**Inputs.** `rose-kimi.png` and `sunflower-astra.webp` are renders of `examples/roses-2026-12-09/kimi.svg` and `examples/flowers-3d-2026-12-09/astra_sunflower.svg` from this repository. `earthrise-nasa.jpg`: "Earthrise", Apollo 8, NASA (photo by Bill Anders), public domain, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:NASA-Apollo8-Dec24-Earthrise.jpg). `yellow-flowers-pd.jpg`: "Yellow flowers in Bloom", USDA Forest Service, Pacific Southwest Region 5 (photo by Lisa DeHart), public domain, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Yellow_flowers_in_Bloom_(8412660186).jpg). Both photos were downscaled to 512 px on the long side and re-encoded as JPEG without metadata (`bench/inputs/SOURCES.md`).
+
+**Related work.** CDN image optimisation such as [Cloudflare Polish](https://developers.cloudflare.com/images/polish/) and [Cloudflare Images](https://developers.cloudflare.com/images/) re-encodes and caches raster images (lossless or lossy, WebP and AVIF), which is the practical baseline for saving bytes. [GaussianImage](https://arxiv.org/abs/2403.08551) represents and compresses images with fitted 2D Gaussians, the optimised counterpart of JSC's splats. [primitive](https://github.com/fogleman/primitive) approximates images with geometric shapes by search instead of a language model. Gaussian splat viewers for 3D scenes, such as [antimatter15/splat](https://github.com/antimatter15/splat), [GaussianSplats3D](https://github.com/mkkellogg/GaussianSplats3D) and [SuperSplat](https://github.com/playcanvas/supersplat), render millions of splats on the GPU; JSC is a much smaller 2D, Canvas 2D format meant to be written by a model token by token.
+
 ## Configuration
 
 | Name | Where | Default | Meaning |
@@ -154,7 +229,11 @@ For recording, `rec=1` stops the page from playing on its own and exposes `windo
 | `--temperature` | draw, batch | 0.7 | sampling temperature |
 | `--timeout-s` | draw, batch | 900 | deadline for the whole run in seconds; the log received so far is kept and `meta.json` gets an `error` field |
 | `SVG_OPEN_DRAWER_RETRY_MS` | environment | 20000 | base wait in ms before a retry after HTTP 402 or 429 (waits grow linearly, six attempts); the same request is repeated, the reasoning ladder is not advanced |
-| `--system-file` | draw, batch | `references/realism.txt` | drawing brief |
+| `--system-file` | draw, batch | `references/realism.txt` (`jsc.txt`, `image-svg.txt` or `image-jsc.txt` for the other modes) | drawing brief |
+| `--format` | draw, batch | `svg` | `jsc` asks for a JSC document (splats and canvas ops, see [Image compression mode](#image-compression-mode-experimental)) |
+| `--image` | draw, batch | unset | reference JPEG, PNG or WebP (at most 20 MB) for image compression mode; `--prompt` becomes an optional note |
+| `PLAYWRIGHT_MODULE` | environment (bench) | `playwright` | path of a Playwright install used for rendering |
+| `LPIPS_PYTHON` | environment (bench) | `python3` (`python` on Windows) | interpreter with `lpips` and `torch` for the optional LPIPS column |
 | `--tag` | draw | model id with non-word characters replaced by `_` | output name; letters, digits, `_`, `-`, `.` only |
 | `--port` | serve | 8372 | `0` picks a free port; binds to the loopback interface only |
 | `runs`, `cursor`, `rec`, `theme`, `dur`, `cols`, `speed`, `t`, `title` | page query | see SKILL.md | viewer options (`cursor=1`: painting cursor; `rec=1`: frame-by-frame recording) |
@@ -225,6 +304,7 @@ Not measured: any automatic image-quality score, human preference across several
 - Heavy filters (`feTurbulence`, large blurs) make some pictures slow to paint; the page waits for each image to decode, so very large outputs replay below real time. With the cursor, every element needs one raster of its stream prefix, so a live replay of many heavy panels can lag behind; frame-by-frame recording (`rec=1`) is not affected.
 - Model output is untrusted. Panels use `<img>`, which does not run script. The painting cursor measures a reduced copy of the SVG rebuilt from an allow-list (`sanitizeSvg`; see [Painting cursor](#painting-cursor)) and inserts no model markup into the page. The server binds to the loopback interface and refuses path traversal (tested).
 - **Test coverage of the browser layer.** The Node scripts, the server, `closeSvg`, `sanitizeSvg`, `drawableSpans` and the cursor's timing and geometry helpers (`paint-core.js`: scheduling, ordering, length budgets, hatch coverage) are covered by automated tests. `player.html`, `grid.html` and `painter.js` have no automated browser tests. After the last change to them they were opened in headless Chromium (Playwright 1.63) with `cursor=1`: `grid.html` on the flower runs (six and nine panels) and the rose run (seven panels), `player.html` on a single rose. There were no page errors, the page held only the canvases and the cursor icons (no model shapes), and frames were inspected by eye. That check is manual and not part of the test suite; after changing these files, open both pages on an example run yourself.
+- **Image compression mode is experimental.** Reconstructions are stylised redraws, not faithful codecs; the benchmark has no same-size JPEG or WebP baseline yet, and its FLOP and energy columns are labelled estimates built from stated assumptions (see [Image compression mode](#image-compression-mode-experimental)). JSC documents are data: the validator and renderer (`jsc-core.js`) are unit-tested, the JSC replay (`jsc-painter.js`) was checked by hand in headless Chromium and Firefox like the other pages.
 - The key is read from the environment and sent only in the `Authorization` header; tests assert that it does not appear in any output file, console stream or error text.
 - A run that stalls ends at `--timeout-s` with exit code 1; what arrived before that stays on disk.
 
@@ -252,7 +332,7 @@ This project differs in scope: it does not generate vectors itself, it records a
 
 ## Roadmap
 
-A bundled recorder script built on `rec=1`; browser-level tests for the viewer pages; a fixed evaluation set with human ratings; seeded sampling where providers allow it.
+A same-size JPEG and WebP baseline and LPIPS by default in the compression benchmark; a bundled recorder script built on `rec=1`; browser-level tests for the viewer pages; a fixed evaluation set with human ratings; seeded sampling where providers allow it.
 
 ## Contact
 

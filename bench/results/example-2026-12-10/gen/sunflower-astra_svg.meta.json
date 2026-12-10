@@ -1,0 +1,53 @@
+{
+ "tag": "sunflower-astra_svg",
+ "model": "x-ai/grok-4.7",
+ "prompt": null,
+ "format": "svg",
+ "image": {
+  "file": "sunflower-astra.webp",
+  "bytes": 23392,
+  "mime": "image/webp",
+  "w": 512,
+  "h": 512,
+  "canvas": {
+   "w": 512,
+   "h": 512
+  }
+ },
+ "reasoning_mode": {
+  "reasoning": {
+   "effort": "low"
+  }
+ },
+ "total_s": 14.853,
+ "first_content_s": 0.054,
+ "first_svg_s": 0.054,
+ "content_chars": 5404,
+ "reasoning_chars": 201,
+ "complete_svg": true,
+ "complete": true,
+ "usage": {
+  "prompt_tokens": 1749,
+  "completion_tokens": 2122,
+  "total_tokens": 3871,
+  "cost": 0.014502,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 1152,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.014502,
+   "upstream_inference_prompt_cost": 0.00177,
+   "upstream_inference_completions_cost": 0.012732
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 78,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "cost_usd": 0.014502
+}

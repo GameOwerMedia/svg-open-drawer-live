@@ -1,0 +1,57 @@
+{
+ "tag": "yellow-flowers-pd_jsc",
+ "model": "x-ai/grok-4.7",
+ "prompt": null,
+ "format": "jsc",
+ "image": {
+  "file": "yellow-flowers-pd.jpg",
+  "bytes": 86208,
+  "mime": "image/jpeg",
+  "w": 384,
+  "h": 512,
+  "canvas": {
+   "w": 384,
+   "h": 512
+  }
+ },
+ "reasoning_mode": {
+  "reasoning": {
+   "effort": "low"
+  }
+ },
+ "total_s": 53.637,
+ "first_content_s": 15.116,
+ "first_svg_s": null,
+ "content_chars": 6234,
+ "reasoning_chars": 1539,
+ "complete_svg": false,
+ "complete": true,
+ "jsc": {
+  "ops": 180,
+  "warnings": []
+ },
+ "usage": {
+  "prompt_tokens": 2091,
+  "completion_tokens": 5073,
+  "total_tokens": 7164,
+  "cost": 0.032892,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 1152,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.032892,
+   "upstream_inference_prompt_cost": 0.002454,
+   "upstream_inference_completions_cost": 0.030438
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1219,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "cost_usd": 0.032892
+}

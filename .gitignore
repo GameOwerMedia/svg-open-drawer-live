@@ -9,3 +9,7 @@ runs/
 Thumbs.db
 dist/
 .vscode/
+bench/results/*
+!bench/results/example-2026-12-10/
+bench/results/example-2026-12-10/sbs/*.png
+__pycache__/

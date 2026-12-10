@@ -1,0 +1,57 @@
+{
+ "tag": "sunflower-astra_jsc",
+ "model": "x-ai/grok-4.7",
+ "prompt": null,
+ "format": "jsc",
+ "image": {
+  "file": "sunflower-astra.webp",
+  "bytes": 23392,
+  "mime": "image/webp",
+  "w": 512,
+  "h": 512,
+  "canvas": {
+   "w": 512,
+   "h": 512
+  }
+ },
+ "reasoning_mode": {
+  "reasoning": {
+   "effort": "low"
+  }
+ },
+ "total_s": 162.524,
+ "first_content_s": 140.825,
+ "first_svg_s": null,
+ "content_chars": 5319,
+ "reasoning_chars": 15157,
+ "complete_svg": false,
+ "complete": true,
+ "jsc": {
+  "ops": 145,
+  "warnings": []
+ },
+ "usage": {
+  "prompt_tokens": 2155,
+  "completion_tokens": 14384,
+  "total_tokens": 16539,
+  "cost": 0.088886,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 1152,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.088886,
+   "upstream_inference_prompt_cost": 0.002582,
+   "upstream_inference_completions_cost": 0.086304
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 11227,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "cost_usd": 0.088886
+}

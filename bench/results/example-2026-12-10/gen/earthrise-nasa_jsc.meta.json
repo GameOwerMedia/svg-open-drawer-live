@@ -1,0 +1,57 @@
+{
+ "tag": "earthrise-nasa_jsc",
+ "model": "x-ai/grok-4.7",
+ "prompt": null,
+ "format": "jsc",
+ "image": {
+  "file": "earthrise-nasa.jpg",
+  "bytes": 18746,
+  "mime": "image/jpeg",
+  "w": 512,
+  "h": 512,
+  "canvas": {
+   "w": 512,
+   "h": 512
+  }
+ },
+ "reasoning_mode": {
+  "reasoning": {
+   "effort": "low"
+  }
+ },
+ "total_s": 88.813,
+ "first_content_s": 63.524,
+ "first_svg_s": null,
+ "content_chars": 4172,
+ "reasoning_chars": 6287,
+ "complete_svg": false,
+ "complete": true,
+ "jsc": {
+  "ops": 122,
+  "warnings": []
+ },
+ "usage": {
+  "prompt_tokens": 2155,
+  "completion_tokens": 7327,
+  "total_tokens": 9482,
+  "cost": 0.046544,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 1152,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.046544,
+   "upstream_inference_prompt_cost": 0.002582,
+   "upstream_inference_completions_cost": 0.043962
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4646,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "cost_usd": 0.046544
+}

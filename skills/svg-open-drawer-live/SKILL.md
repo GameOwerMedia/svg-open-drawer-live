@@ -37,6 +37,17 @@ node scripts/serve.mjs --runs <runs-dir> --port 8372
 - Add `&t=<seconds>` (player) or `&t=<0..1>` (grid) for a still; `window.__done` is true when painting has finished.
 - `rec=1` (with `cursor=1`) stops autoplay and exposes `window.__frame(x)` (stream seconds on the player, fraction on the grid), which resolves when that moment is on screen.
 
+## Image compression mode (experimental)
+```
+node scripts/draw.mjs --model x-ai/grok-4.7 --image <photo.jpg|png|webp> --format svg|jsc --tag <name> --out <runs-dir>
+npm run bench -- <image> [<image> ...] [--formats svg,jsc] [--budget-usd 2] [--reuse --no-generate]
+```
+- `--image` sends a reference image (vision models only) and asks for a faithful, compact reconstruction (`references/image-svg.txt` or `image-jsc.txt`). `--format jsc` asks for JSC: JSON splats, rectangles, paths and gradients (`assets/jsc-core.js` documents the format). The output is `<tag>.jsc.json` (validated and written back compactly) next to the usual log and meta files.
+- JSC is data, never code: do not add any op that evaluates text, loads a URL or inserts markup. Widen the allow-list only with clamps and tests.
+- The player and grid detect JSC runs and replay them op by op (`cursor=1`: splat by splat under the brush).
+- `bench/bench.mjs` writes `results.json`, `results.md` and side-by-sides under `bench/results/<run>/`: bytes, bpp, savings, SSIM and PSNR (plain JS), LPIPS if python has `lpips` and `torch`, tokens, cost, render time (Firefox, else Chromium, through Playwright) and labelled estimates of FLOPs, H100 and laptop-CPU energy and phone LTE energy. Say "estimate" whenever you quote those, and quote the assumptions in `bench/estimates.mjs`.
+- Keep to the user's budget: `--budget-usd` (default 2) stops before the worst case of the next generation would pass it. The example run (8 generations, Grok 4.7) cost 0.31 USD.
+
 ## Recording
 Best: frame by frame. Open the page with `cursor=1&rec=1` in a headless browser, call `window.__frame(x)` for each frame at a fixed rate, screenshot after it resolves, and encode with ffmpeg (no dropped frames, even for heavy pictures). A plain screen recording also works; cut the page load. Check a few frames before delivering (viewer only, no desktop, address bar or paths).
 

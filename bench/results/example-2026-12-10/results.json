@@ -1,0 +1,613 @@
+{
+ "run": "example-2026-12-10",
+ "created": "2026-12-10T04:53:04.057Z",
+ "model": "x-ai/grok-4.7",
+ "formats": [
+  "svg",
+  "jsc"
+ ],
+ "budget_usd": 2,
+ "assumptions": {
+  "activeParams": 100000000000,
+  "h100": {
+   "name": "NVIDIA H100 SXM",
+   "peakFlops": 989000000000000,
+   "utilisation": 0.3,
+   "watts": 700
+  },
+  "cpu": {
+   "name": "Intel Core Ultra 7 165H (Dell laptop class)",
+   "peakFlops": 1000000000000,
+   "utilisation": 0.3,
+   "watts": 28
+  },
+  "phone": {
+   "renderSlowdown": 3,
+   "cpuWatts": 2
+  },
+  "lte": {
+   "alphaD_mW_per_Mbps": 51.97,
+   "beta_mW": 1288.04,
+   "throughputMbps": 10,
+   "tail_mW": 1060,
+   "tail_s": 11.576,
+   "promo_mW": 1210.7,
+   "promo_s": 0.2601
+  }
+ },
+ "browser": {
+  "name": "firefox",
+  "version": "155.0",
+  "fallback": false
+ },
+ "lpips": "skipped: lpips unavailable: ModuleNotFoundError",
+ "node": "v24.22.1",
+ "total": {
+  "cost_usd": 0.31129,
+  "tokens_in": 15488,
+  "tokens_out": 49023
+ },
+ "rows": [
+  {
+   "input": "rose-kimi.png",
+   "prompt": null,
+   "format": "svg",
+   "model": "x-ai/grok-4.7",
+   "tag": "rose-kimi_svg",
+   "source": {
+    "bytes": 479654,
+    "mime": "image/png",
+    "w": 512,
+    "h": 512,
+    "bpp": 14.6379
+   },
+   "output": {
+    "bytes": 6504,
+    "gzip_bytes": 1818,
+    "bpp": 0.1985,
+    "gzip_bpp": 0.0555,
+    "ops": null
+   },
+   "savings": {
+    "bits": 3785200,
+    "fraction": 0.9864,
+    "gzip_bits": 3822688,
+    "gzip_fraction": 0.9962
+   },
+   "quality": {
+    "ssim": 0.6598,
+    "psnr_db": 15.73,
+    "lpips": null
+   },
+   "generation": {
+    "duration_ms": 25334,
+    "tokens_in": 1749,
+    "tokens_out": 3005,
+    "reasoning_tokens": 175,
+    "cost_usd": 0.0198,
+    "complete": true,
+    "reused": true
+   },
+   "estimates": {
+    "label": "ESTIMATE (assumptions in bench/estimates.mjs)",
+    "flops": 950800000000000,
+    "h100_joules": 2243.2,
+    "h100_wh": 0.6231,
+    "cpu_joules": 88741,
+    "cpu_wh": 24.65
+   },
+   "render": {
+    "ms_mean": 12.714,
+    "ms_median": 12,
+    "ms_first": 12,
+    "runs": 15,
+    "browser": {
+     "name": "firefox",
+     "version": "155.0",
+     "fallback": false
+    },
+    "canvas_features": {
+     "filter": true,
+     "blend": true
+    }
+   },
+   "phone_estimate": {
+    "label": "ESTIMATE (LTE model of Huang et al. 2012; render time x slowdown x phone CPU power)",
+    "lte_download_original_mj": 693.67,
+    "lte_download_vector_mj": 2.63,
+    "phone_render_vector_mj": 76.28,
+    "vector_total_mj": 78.91,
+    "lte_fixed_overhead_mj_each": 12585
+   },
+   "skipped": null
+  },
+  {
+   "input": "rose-kimi.png",
+   "prompt": null,
+   "format": "jsc",
+   "model": "x-ai/grok-4.7",
+   "tag": "rose-kimi_jsc",
+   "source": {
+    "bytes": 479654,
+    "mime": "image/png",
+    "w": 512,
+    "h": 512,
+    "bpp": 14.6379
+   },
+   "output": {
+    "bytes": 5571,
+    "gzip_bytes": 2012,
+    "bpp": 0.17,
+    "gzip_bpp": 0.0614,
+    "ops": 139
+   },
+   "savings": {
+    "bits": 3792664,
+    "fraction": 0.9884,
+    "gzip_bits": 3821136,
+    "gzip_fraction": 0.9958
+   },
+   "quality": {
+    "ssim": 0.6237,
+    "psnr_db": 16.81,
+    "lpips": null
+   },
+   "generation": {
+    "duration_ms": 129646,
+    "tokens_in": 2155,
+    "tokens_out": 10919,
+    "reasoning_tokens": 7755,
+    "cost_usd": 0.068096,
+    "complete": true,
+    "reused": true
+   },
+   "estimates": {
+    "label": "ESTIMATE (assumptions in bench/estimates.mjs)",
+    "flops": 2614800000000000,
+    "h100_joules": 6169.1,
+    "h100_wh": 1.7136,
+    "cpu_joules": 244048,
+    "cpu_wh": 67.79
+   },
+   "render": {
+    "ms_mean": 8.286,
+    "ms_median": 8.5,
+    "ms_first": 9,
+    "runs": 15,
+    "browser": {
+     "name": "firefox",
+     "version": "155.0",
+     "fallback": false
+    },
+    "canvas_features": {
+     "filter": true,
+     "blend": true
+    }
+   },
+   "phone_estimate": {
+    "label": "ESTIMATE (LTE model of Huang et al. 2012; render time x slowdown x phone CPU power)",
+    "lte_download_original_mj": 693.67,
+    "lte_download_vector_mj": 2.91,
+    "phone_render_vector_mj": 49.72,
+    "vector_total_mj": 52.63,
+    "lte_fixed_overhead_mj_each": 12585
+   },
+   "skipped": null
+  },
+  {
+   "input": "sunflower-astra.webp",
+   "prompt": null,
+   "format": "svg",
+   "model": "x-ai/grok-4.7",
+   "tag": "sunflower-astra_svg",
+   "source": {
+    "bytes": 23392,
+    "mime": "image/webp",
+    "w": 512,
+    "h": 512,
+    "bpp": 0.7139
+   },
+   "output": {
+    "bytes": 5404,
+    "gzip_bytes": 1296,
+    "bpp": 0.1649,
+    "gzip_bpp": 0.0396,
+    "ops": null
+   },
+   "savings": {
+    "bits": 143904,
+    "fraction": 0.769,
+    "gzip_bits": 176768,
+    "gzip_fraction": 0.9446
+   },
+   "quality": {
+    "ssim": 0.6945,
+    "psnr_db": 14.36,
+    "lpips": null
+   },
+   "generation": {
+    "duration_ms": 14853,
+    "tokens_in": 1749,
+    "tokens_out": 2122,
+    "reasoning_tokens": 78,
+    "cost_usd": 0.014502,
+    "complete": true,
+    "reused": true
+   },
+   "estimates": {
+    "label": "ESTIMATE (assumptions in bench/estimates.mjs)",
+    "flops": 774200000000000,
+    "h100_joules": 1826.6,
+    "h100_wh": 0.5074,
+    "cpu_joules": 72259,
+    "cpu_wh": 20.07
+   },
+   "render": {
+    "ms_mean": 19.357,
+    "ms_median": 19.5,
+    "ms_first": 20,
+    "runs": 15,
+    "browser": {
+     "name": "firefox",
+     "version": "155.0",
+     "fallback": false
+    },
+    "canvas_features": {
+     "filter": true,
+     "blend": true
+    }
+   },
+   "phone_estimate": {
+    "label": "ESTIMATE (LTE model of Huang et al. 2012; render time x slowdown x phone CPU power)",
+    "lte_download_original_mj": 33.83,
+    "lte_download_vector_mj": 1.87,
+    "phone_render_vector_mj": 116.14,
+    "vector_total_mj": 118.02,
+    "lte_fixed_overhead_mj_each": 12585
+   },
+   "skipped": null
+  },
+  {
+   "input": "sunflower-astra.webp",
+   "prompt": null,
+   "format": "jsc",
+   "model": "x-ai/grok-4.7",
+   "tag": "sunflower-astra_jsc",
+   "source": {
+    "bytes": 23392,
+    "mime": "image/webp",
+    "w": 512,
+    "h": 512,
+    "bpp": 0.7139
+   },
+   "output": {
+    "bytes": 5249,
+    "gzip_bytes": 1753,
+    "bpp": 0.1602,
+    "gzip_bpp": 0.0535,
+    "ops": 145
+   },
+   "savings": {
+    "bits": 145144,
+    "fraction": 0.7756,
+    "gzip_bits": 173112,
+    "gzip_fraction": 0.9251
+   },
+   "quality": {
+    "ssim": 0.6972,
+    "psnr_db": 15.3,
+    "lpips": null
+   },
+   "generation": {
+    "duration_ms": 162524,
+    "tokens_in": 2155,
+    "tokens_out": 14384,
+    "reasoning_tokens": 11227,
+    "cost_usd": 0.088886,
+    "complete": true,
+    "reused": true
+   },
+   "estimates": {
+    "label": "ESTIMATE (assumptions in bench/estimates.mjs)",
+    "flops": 3307800000000000,
+    "h100_joules": 7804,
+    "h100_wh": 2.1678,
+    "cpu_joules": 308728,
+    "cpu_wh": 85.76
+   },
+   "render": {
+    "ms_mean": 20.929,
+    "ms_median": 21,
+    "ms_first": 19,
+    "runs": 15,
+    "browser": {
+     "name": "firefox",
+     "version": "155.0",
+     "fallback": false
+    },
+    "canvas_features": {
+     "filter": true,
+     "blend": true
+    }
+   },
+   "phone_estimate": {
+    "label": "ESTIMATE (LTE model of Huang et al. 2012; render time x slowdown x phone CPU power)",
+    "lte_download_original_mj": 33.83,
+    "lte_download_vector_mj": 2.54,
+    "phone_render_vector_mj": 125.57,
+    "vector_total_mj": 128.11,
+    "lte_fixed_overhead_mj_each": 12585
+   },
+   "skipped": null
+  },
+  {
+   "input": "earthrise-nasa.jpg",
+   "prompt": null,
+   "format": "svg",
+   "model": "x-ai/grok-4.7",
+   "tag": "earthrise-nasa_svg",
+   "source": {
+    "bytes": 18746,
+    "mime": "image/jpeg",
+    "w": 512,
+    "h": 512,
+    "bpp": 0.5721
+   },
+   "output": {
+    "bytes": 3130,
+    "gzip_bytes": 1081,
+    "bpp": 0.0955,
+    "gzip_bpp": 0.033,
+    "ops": null
+   },
+   "savings": {
+    "bits": 124928,
+    "fraction": 0.833,
+    "gzip_bits": 141320,
+    "gzip_fraction": 0.9423
+   },
+   "quality": null,
+   "generation": {
+    "duration_ms": 17203,
+    "tokens_in": 1749,
+    "tokens_out": 1772,
+    "reasoning_tokens": 303,
+    "cost_usd": 0.012402,
+    "complete": true,
+    "reused": true
+   },
+   "estimates": {
+    "label": "ESTIMATE (assumptions in bench/estimates.mjs)",
+    "flops": 704200000000000,
+    "h100_joules": 1661.4,
+    "h100_wh": 0.4615,
+    "cpu_joules": 65725,
+    "cpu_wh": 18.26
+   },
+   "render": {
+    "error": "page.evaluate: image failed: <local URL>"
+   },
+   "phone_estimate": null,
+   "skipped": null
+  },
+  {
+   "input": "earthrise-nasa.jpg",
+   "prompt": null,
+   "format": "jsc",
+   "model": "x-ai/grok-4.7",
+   "tag": "earthrise-nasa_jsc",
+   "source": {
+    "bytes": 18746,
+    "mime": "image/jpeg",
+    "w": 512,
+    "h": 512,
+    "bpp": 0.5721
+   },
+   "output": {
+    "bytes": 4205,
+    "gzip_bytes": 1522,
+    "bpp": 0.1283,
+    "gzip_bpp": 0.0464,
+    "ops": 122
+   },
+   "savings": {
+    "bits": 116328,
+    "fraction": 0.7757,
+    "gzip_bits": 137792,
+    "gzip_fraction": 0.9188
+   },
+   "quality": {
+    "ssim": 0.816,
+    "psnr_db": 17.48,
+    "lpips": null
+   },
+   "generation": {
+    "duration_ms": 88813,
+    "tokens_in": 2155,
+    "tokens_out": 7327,
+    "reasoning_tokens": 4646,
+    "cost_usd": 0.046544,
+    "complete": true,
+    "reused": true
+   },
+   "estimates": {
+    "label": "ESTIMATE (assumptions in bench/estimates.mjs)",
+    "flops": 1896400000000000,
+    "h100_joules": 4474.1,
+    "h100_wh": 1.2428,
+    "cpu_joules": 176997,
+    "cpu_wh": 49.17
+   },
+   "render": {
+    "ms_mean": 3.571,
+    "ms_median": 3,
+    "ms_first": 4,
+    "runs": 15,
+    "browser": {
+     "name": "firefox",
+     "version": "155.0",
+     "fallback": false
+    },
+    "canvas_features": {
+     "filter": true,
+     "blend": true
+    }
+   },
+   "phone_estimate": {
+    "label": "ESTIMATE (LTE model of Huang et al. 2012; render time x slowdown x phone CPU power)",
+    "lte_download_original_mj": 27.11,
+    "lte_download_vector_mj": 2.2,
+    "phone_render_vector_mj": 21.43,
+    "vector_total_mj": 23.63,
+    "lte_fixed_overhead_mj_each": 12585
+   },
+   "skipped": null
+  },
+  {
+   "input": "yellow-flowers-pd.jpg",
+   "prompt": null,
+   "format": "svg",
+   "model": "x-ai/grok-4.7",
+   "tag": "yellow-flowers-pd_svg",
+   "source": {
+    "bytes": 86208,
+    "mime": "image/jpeg",
+    "w": 384,
+    "h": 512,
+    "bpp": 3.5078
+   },
+   "output": {
+    "bytes": 6550,
+    "gzip_bytes": 2083,
+    "bpp": 0.2665,
+    "gzip_bpp": 0.0848,
+    "ops": null
+   },
+   "savings": {
+    "bits": 637264,
+    "fraction": 0.924,
+    "gzip_bits": 673000,
+    "gzip_fraction": 0.9758
+   },
+   "quality": {
+    "ssim": 0.1331,
+    "psnr_db": 11.78,
+    "lpips": null
+   },
+   "generation": {
+    "duration_ms": 42545,
+    "tokens_in": 1685,
+    "tokens_out": 4421,
+    "reasoning_tokens": 1212,
+    "cost_usd": 0.028168,
+    "complete": true,
+    "reused": true
+   },
+   "estimates": {
+    "label": "ESTIMATE (assumptions in bench/estimates.mjs)",
+    "flops": 1221200000000000,
+    "h100_joules": 2881.2,
+    "h100_wh": 0.8003,
+    "cpu_joules": 113979,
+    "cpu_wh": 31.66
+   },
+   "render": {
+    "ms_mean": 15.5,
+    "ms_median": 15.5,
+    "ms_first": 15,
+    "runs": 15,
+    "browser": {
+     "name": "firefox",
+     "version": "155.0",
+     "fallback": false
+    },
+    "canvas_features": {
+     "filter": true,
+     "blend": true
+    }
+   },
+   "phone_estimate": {
+    "label": "ESTIMATE (LTE model of Huang et al. 2012; render time x slowdown x phone CPU power)",
+    "lte_download_original_mj": 124.67,
+    "lte_download_vector_mj": 3.01,
+    "phone_render_vector_mj": 93,
+    "vector_total_mj": 96.01,
+    "lte_fixed_overhead_mj_each": 12585
+   },
+   "skipped": null
+  },
+  {
+   "input": "yellow-flowers-pd.jpg",
+   "prompt": null,
+   "format": "jsc",
+   "model": "x-ai/grok-4.7",
+   "tag": "yellow-flowers-pd_jsc",
+   "source": {
+    "bytes": 86208,
+    "mime": "image/jpeg",
+    "w": 384,
+    "h": 512,
+    "bpp": 3.5078
+   },
+   "output": {
+    "bytes": 6198,
+    "gzip_bytes": 2244,
+    "bpp": 0.2522,
+    "gzip_bpp": 0.0913,
+    "ops": 180
+   },
+   "savings": {
+    "bits": 640080,
+    "fraction": 0.9281,
+    "gzip_bits": 671712,
+    "gzip_fraction": 0.974
+   },
+   "quality": {
+    "ssim": 0.1534,
+    "psnr_db": 13.19,
+    "lpips": null
+   },
+   "generation": {
+    "duration_ms": 53637,
+    "tokens_in": 2091,
+    "tokens_out": 5073,
+    "reasoning_tokens": 1219,
+    "cost_usd": 0.032892,
+    "complete": true,
+    "reused": true
+   },
+   "estimates": {
+    "label": "ESTIMATE (assumptions in bench/estimates.mjs)",
+    "flops": 1432800000000000,
+    "h100_joules": 3380.4,
+    "h100_wh": 0.939,
+    "cpu_joules": 133728,
+    "cpu_wh": 37.15
+   },
+   "render": {
+    "ms_mean": 6.857,
+    "ms_median": 7,
+    "ms_first": 6,
+    "runs": 15,
+    "browser": {
+     "name": "firefox",
+     "version": "155.0",
+     "fallback": false
+    },
+    "canvas_features": {
+     "filter": true,
+     "blend": true
+    }
+   },
+   "phone_estimate": {
+    "label": "ESTIMATE (LTE model of Huang et al. 2012; render time x slowdown x phone CPU power)",
+    "lte_download_original_mj": 124.67,
+    "lte_download_vector_mj": 3.25,
+    "phone_render_vector_mj": 41.14,
+    "vector_total_mj": 44.39,
+    "lte_fixed_overhead_mj_each": 12585
+   },
+   "skipped": null
+  }
+ ]
+}
