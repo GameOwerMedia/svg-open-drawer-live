@@ -2,10 +2,15 @@
 // Stream one SVG drawing from a chat model on OpenRouter and log every piece of it with its time.
 //   node draw.mjs --model <id> --prompt "<subject>" [--tag name] [--out dir] [--max-tokens N]
 //                 [--temperature T] [--system-file path] [--timeout-s N] [--no-reasoning-ladder]
+//                 [--format svg|jsc] [--image <file.jpg|png|webp>]
+// --format jsc asks for JSC (JSON splats and canvas ops, see assets/jsc-core.js) instead of SVG.
+// --image sends a reference image (vision models only) and asks for a faithful, compact reconstruction of it
+//         ("image compression mode"); --prompt is then optional and is added as a note.
 // Environment: OPENROUTER_API_KEY (required), OPENROUTER_BASE_URL (default https://openrouter.ai/api/v1),
 //              SVG_OPEN_DRAWER_COST_LOG (optional file; one line is appended per run).
 // Writes <out>/<tag>.log.jsonl  events {t: seconds, c: content chunk} or {t, r: reasoning chars}, appended as they arrive
-//        <out>/<tag>.svg        the extracted document (only when a complete one arrived)
+//        <out>/<tag>.svg        the extracted document (only when a complete one arrived; format svg)
+//        <out>/<tag>.jsc.json   the validated, normalised JSC document (format jsc)
 //        <out>/<tag>.meta.json  model, timings, sizes, usage and cost (also written after a timeout or a broken stream)
 // <tag> may contain letters, digits, "_", "-" and "." only (it becomes a file name inside <out>).
 // The key is read from the environment, sent only as an Authorization header and never printed or written.
@@ -15,7 +20,10 @@ import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const { extractSvg } = createRequire(import.meta.url)(path.join(here, "..", "assets", "svg-core.js"));
+const req = createRequire(import.meta.url);
+const { extractSvg } = req(path.join(here, "..", "assets", "svg-core.js"));
+const JscCore = req(path.join(here, "..", "assets", "jsc-core.js"));
+import { imageInfo, canvasFor } from "./image-info.mjs";
 
 const argv = process.argv.slice(2);
 const opt = (k, d) => { const i = argv.indexOf("--" + k); return i >= 0 && i + 1 < argv.length ? argv[i + 1] : d; };
@@ -23,7 +31,17 @@ const flag = (k) => argv.includes("--" + k);
 
 const model = opt("model");
 const prompt = opt("prompt");
-if (!model || !prompt) { console.error("usage: draw.mjs --model <id> --prompt <subject> [--tag t] [--out dir] [--timeout-s N]"); process.exit(2); }
+const format = opt("format", "svg");
+const imagePath = opt("image");
+if (!model || (!prompt && !imagePath) || !["svg", "jsc"].includes(format)) { console.error("usage: draw.mjs --model <id> (--prompt <subject> | --image <file>) [--format svg|jsc] [--tag t] [--out dir] [--timeout-s N]"); process.exit(2); }
+let image = null;
+if (imagePath) {
+  let buf;
+  try { buf = fs.readFileSync(imagePath); } catch { console.error("--image: cannot read the file"); process.exit(2); }
+  const info = imageInfo(buf);
+  if (!info || buf.length > 20 * 1024 * 1024) { console.error("--image must be a JPEG, PNG or WebP file of at most 20 MB"); process.exit(2); }
+  image = { file: path.basename(imagePath), bytes: buf.length, ...info, canvas: canvasFor(info.w, info.h), data: buf.toString("base64") };
+}
 const tag = opt("tag", model.replace(/[^\w]+/g, "_"));
 if (!/^[\w][\w.-]*$/.test(tag) || tag !== path.basename(tag)) { console.error("--tag may contain only letters, digits, _, - and . and must not start with a dot or dash"); process.exit(2); }
 const out = opt("out", "svg-open-drawer-runs");
@@ -31,7 +49,8 @@ const maxTokens = Number(opt("max-tokens", 32000));
 const temperature = Number(opt("temperature", 0.7));
 const timeoutS = Number(opt("timeout-s", 900));
 if (!(timeoutS > 0)) { console.error("--timeout-s must be a positive number of seconds"); process.exit(2); }
-const systemFile = opt("system-file", path.join(here, "..", "references", "realism.txt"));
+const defaultSystem = image ? (format === "jsc" ? "image-jsc.txt" : "image-svg.txt") : format === "jsc" ? "jsc.txt" : "realism.txt";
+const systemFile = opt("system-file", path.join(here, "..", "references", defaultSystem));
 const base = (process.env.OPENROUTER_BASE_URL || "https://openrouter.ai/api/v1").replace(/\/$/, "");
 const key = process.env.OPENROUTER_API_KEY;
 if (!key) { console.error("OPENROUTER_API_KEY is not set"); process.exit(2); }
@@ -41,8 +60,16 @@ fs.mkdirSync(out, { recursive: true });
 const system = fs.readFileSync(systemFile, "utf8").trim();
 const body = {
   model, stream: true, max_tokens: maxTokens, temperature, usage: { include: true },
-  messages: [{ role: "system", content: system }, { role: "user", content: `Draw: ${prompt}` }],
+  messages: [{ role: "system", content: system }, { role: "user", content: userContent() }],
 };
+
+function userContent() {
+  if (!image) return `Draw: ${prompt}`;
+  const c = image.canvas;
+  const how = format === "jsc" ? `a JSC document with "w":${c.w},"h":${c.h}` : `an SVG with viewBox="0 0 ${c.w} ${c.h}"`;
+  const text = `Reference image: ${image.w}x${image.h} pixels. Reconstruct it as ${how}.` + (prompt ? ` Note: ${prompt}` : "");
+  return [{ type: "text", text }, { type: "image_url", image_url: { url: `data:${image.mime};base64,${image.data}` } }];
+}
 
 // One deadline covers the whole run: connection, ladder retries and the stream.
 const controller = new AbortController();
@@ -124,16 +151,24 @@ clearTimeout(timer);
 fs.closeSync(logFd);
 
 const total = now();
-const svg = extractSvg(content);
-if (svg) fs.writeFileSync(path.join(out, `${tag}.svg`), svg);
+let svg = null, jsc = null;
+if (format === "jsc") {
+  const v = JscCore.validate(JscCore.extract(content));
+  if (v.ok && v.doc.ops.length) { jsc = { ops: v.doc.ops.length, warnings: v.warnings }; fs.writeFileSync(path.join(out, `${tag}.jsc.json`), JscCore.stringify(v.doc)); }
+  else jsc = { ops: 0, errors: v.errors };
+} else {
+  svg = extractSvg(content);
+  if (svg) fs.writeFileSync(path.join(out, `${tag}.svg`), svg);
+}
 const meta = {
-  tag, model, prompt, reasoning_mode: used, total_s: total, first_content_s: tFirst, first_svg_s: tSvg,
-  content_chars: content.length, reasoning_chars: reasoningChars, complete_svg: !!svg, usage, cost_usd: usage?.cost ?? null,
+  tag, model, prompt: prompt ?? null, format, ...(image ? { image: { file: image.file, bytes: image.bytes, mime: image.mime, w: image.w, h: image.h, canvas: image.canvas } } : {}),
+  reasoning_mode: used, total_s: total, first_content_s: tFirst, first_svg_s: tSvg,
+  content_chars: content.length, reasoning_chars: reasoningChars, complete_svg: !!svg, complete: format === "jsc" ? !!jsc?.ops : !!svg, ...(jsc ? { jsc } : {}), usage, cost_usd: usage?.cost ?? null,
   ...(failure ? { error: failure } : {}),
 };
 fs.writeFileSync(path.join(out, `${tag}.meta.json`), JSON.stringify(meta, null, 1));
 if (process.env.SVG_OPEN_DRAWER_COST_LOG) {
   fs.appendFileSync(process.env.SVG_OPEN_DRAWER_COST_LOG, `${new Date().toISOString().slice(0, 10)} openrouter ${model} ${tag} cost ${meta.cost_usd ?? "?"} USD\n`);
 }
-console.log(`[${tag}] ${total}s, first svg ${tSvg}s, ${content.length} chars, reasoning ${reasoningChars} chars, svg ${svg ? "ok" : "MISSING"}, cost ${meta.cost_usd}${failure ? ", ERROR " + failure : ""}`);
+console.log(`[${tag}] ${total}s, first content ${tFirst}s, ${content.length} chars, reasoning ${reasoningChars} chars, ${format} ${(format === "jsc" ? jsc?.ops : svg) ? "ok" : "MISSING"}, cost ${meta.cost_usd}${failure ? ", ERROR " + failure : ""}`);
 if (failure) process.exit(1);

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>bench render</title>
+<style>body{margin:0;background:#fff}canvas{display:block}</style></head><body>
+<script src="../skills/svg-open-drawer-live/assets/svg-core.js"></script>
+<script src="../skills/svg-open-drawer-live/assets/jsc-core.js"></script>
+<script src="metrics.js"></script>
+<script>
+// Benchmark page for bench.mjs (headless). Renders a source image and a reconstruction (SVG through an isolated
+// <img>, like the viewer; JSC through JscCore.render on a canvas) at the source size, times the render and returns
+// PSNR, SSIM and PNGs. Model output is never inserted into this document.
+"use strict";
+const load = (src) => new Promise((ok, bad) => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => bad(new Error("image failed: " + src)); im.src = src; });
+function canvas(w, h) { const c = document.createElement("canvas"); c.width = w; c.height = h; return c; }
+function ctx2d(c) { return JscCore.context2d(c, { p3: false, readback: true }); } // sRGB for comparable pixels
+const median = (a) => { const s = [...a].sort((x, y) => x - y); return s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2; };
+const r1 = (v) => Math.round(v * 1000) / 1000;
+
+async function renderOnce(kind, text, W, H) {
+  const c = canvas(W, H), x = ctx2d(c);
+  const t0 = performance.now();
+  x.fillStyle = "#fff"; x.fillRect(0, 0, W, H);
+  if (kind === "svg") {
+    const u = URL.createObjectURL(new Blob([text], { type: "image/svg+xml" }));
+    try { const im = await load(u); if (im.decode) await im.decode().catch(() => {}); x.drawImage(im, 0, 0, W, H); } finally { URL.revokeObjectURL(u); }
+  } else {
+    const v = JscCore.validate(JSON.parse(text));
+    if (!v.ok) throw new Error("invalid JSC: " + v.errors.join("; "));
+    x.setTransform(W / v.doc.w, 0, 0, H / v.doc.h, 0, 0);
+    JscCore.render(x, v.doc);
+    x.setTransform(1, 0, 0, 1, 0, 0);
+  }
+  x.getImageData(0, 0, 1, 1); // wait until the drawing is done
+  return { ms: performance.now() - t0, c, x };
+}
+
+window.bench = async ({ src, out, kind, reps, labels }) => {
+  const text = await (await fetch(out)).text();
+  let W = 512, H = 512, srcC = null;
+  if (src) {
+    const im = await load(src); W = im.naturalWidth; H = im.naturalHeight;
+    srcC = canvas(W, H); const sx = ctx2d(srcC); sx.fillStyle = "#fff"; sx.fillRect(0, 0, W, H); sx.drawImage(im, 0, 0);
+  } else if (kind === "jsc") { const v = JscCore.validate(JSON.parse(text)); if (v.ok) { W = v.doc.w; H = v.doc.h; } }
+  const times = [];
+  let last = null;
+  for (let i = 0; i < Math.max(1, reps); i++) { last = await renderOnce(kind, text, W, H); times.push(last.ms); }
+  const warm = times.length > 1 ? times.slice(1) : times; // the first, cold render is reported separately
+  const res = { w: W, h: H, renderMs: { first: r1(times[0]), median: r1(median(warm)), mean: r1(warm.reduce((x, y) => x + y, 0) / warm.length), runs: times.length }, feat: JscCore.features(last.x) };
+  res.recPng = last.c.toDataURL("image/png");
+  if (srcC) {
+    const a = srcC.getContext("2d").getImageData(0, 0, W, H).data, b = last.x.getImageData(0, 0, W, H).data;
+    const p = BenchMetrics.psnr(a, b);
+    res.psnr = Number.isFinite(p) ? Math.round(p * 100) / 100 : null;
+    res.ssim = Math.round(BenchMetrics.ssim(a, b, W, H) * 10000) / 10000;
+    res.srcPng = srcC.toDataURL("image/png");
+    const gap = 8, lab = 22, s = canvas(W * 2 + gap, H + lab), sx = s.getContext("2d");
+    sx.fillStyle = "#16181d"; sx.fillRect(0, 0, s.width, s.height);
+    sx.drawImage(srcC, 0, 0); sx.drawImage(last.c, W + gap, 0);
+    sx.fillStyle = "#e6e8ee"; sx.font = "13px sans-serif"; sx.textBaseline = "middle";
+    sx.fillText(labels[0], 6, H + lab / 2); sx.fillText(labels[1], W + gap + 6, H + lab / 2);
+    res.sbsPng = s.toDataURL("image/png");
+  }
+  return res;
+};
+window.ready = true;
+</script></body></html>

@@ -16,9 +16,12 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 <script src="svg-core.js"></script>
 <script src="paint-core.js"></script>
 <script src="painter.js"></script>
+<script src="jsc-core.js"></script>
+<script src="jsc-painter.js"></script>
 <script>
 // /player.html?tag=<tag>[&speed=2][&t=<seconds>][&title=<text>][&cursor=1][&rec=1][&runs=<relative folder>]
 //   Replays runs/<tag>.log.jsonl (written by draw.mjs; runs= picks another relative folder, e.g. ../../../examples/roses-2026-12-09/). speed multiplies the original pace.
+//   JSC runs (format "jsc") are detected from meta.json or the stream and replayed op by op (jsc-painter.js).
 //   cursor=1: a brush cursor paints every element of the drawing in the order and at the time its tags arrived (see painter.js).
 //   t shows the state at stream time t without animating (for stills); window.__done is set when drawing has finished.
 //   rec=1 does not play: window.__frame(seconds) renders one stream time and resolves when it is on screen (frame-by-frame recording).
@@ -31,7 +34,9 @@ const RUNS = (() => { const r = P.get("runs"); return r && /^(?:\.\.\/|[\w.-]+\/
   const last = log.length ? log[log.length - 1].t : 0, art = document.getElementById("art");
   // With the cursor, painting may run a little past the last token: a short tail lets the final elements be painted too.
   const end = withCursor ? last + Math.max(0.8 * speed, 0.03 * last) : last;
-  const painter = withCursor ? new Painter(art, log, { end, scale: speed }) : null;
+  // JSC streams (format "jsc", see jsc-core.js) are replayed op by op on a canvas, with or without the cursor.
+  const isJsc = meta.format === "jsc" || JscCore.looksLikeJsc(log.map((e) => e.c || "").join(""));
+  const painter = isJsc ? new JscPainter(art, log, { end, scale: speed, cursor: withCursor }) : withCursor ? new Painter(art, log, { end, scale: speed }) : null;
   let text = "", idx = 0, html = "", thinking = 0, url = null, busy = false;
   function show(svg, done) {
     const im = new Image(), u = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
@@ -46,7 +51,7 @@ const RUNS = (() => { const r = P.get("runs"); return r && /^(?:\.\.\/|[\w.-]+\/
     const l1 = document.getElementById("l1"), b = document.createElement("b");
     b.textContent = meta.model || "model";
     l1.replaceChildren(b, " \u00a0 " + (P.get("title") || meta.prompt || "").slice(0, 90));
-    document.getElementById("l2").textContent = `${Math.min(tt, last).toFixed(1)} s of ${last.toFixed(1)} s | ${text.length} chars | ${SvgCore.countShapes(svg || "")} shapes` + (thinking && !text ? " | thinking" : "") + (speed !== 1 ? ` | x${speed}` : "");
+    document.getElementById("l2").textContent = `${Math.min(tt, last).toFixed(1)} s of ${last.toFixed(1)} s | ${text.length} chars | ${isJsc ? painter.count() + " ops" : SvgCore.countShapes(svg || "") + " shapes"}` + (thinking && !text ? " | thinking" : "") + (speed !== 1 ? ` | x${speed}` : "");
     document.querySelector("#prog i").style.width = Math.min(100, (tt / Math.max(end, 1)) * 100) + "%";
     return svg;
   }

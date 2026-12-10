@@ -270,5 +270,6 @@
     ".pt-cur.on{opacity:1}",
   ].join("\n");
   const st = document.createElement("style"); st.textContent = CSS; (document.head || document.documentElement).appendChild(st);
+  Painter.brush = brush; // shared with jsc-painter.js
   root.Painter = Painter;
 })(typeof self !== "undefined" ? self : this);
